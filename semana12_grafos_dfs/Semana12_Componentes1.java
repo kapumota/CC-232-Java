@@ -1,5 +1,5 @@
 /*
- * CC-232 - Semana 12, viernes: componentes conexas mediante DFS.
+ * CC-232 - Semana 12: componentes conexas mediante DFS.
  * Cada llamada nueva a markComponent descubre exactamente un componente.
  */
 import java.util.ArrayDeque;
