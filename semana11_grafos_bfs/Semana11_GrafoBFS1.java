@@ -1,5 +1,5 @@
 /*
- * CC-232 - Semana 11, viernes: recorrido BFS y distancias no ponderadas.
+ * CC-232 - Semana 11: recorrido BFS y distancias no ponderadas.
  * Adaptación didáctica del BFS de Algorithms.java de Pat Morin.
  *
  * Invariante: un vértice se marca al entrar en la cola, por lo que se
