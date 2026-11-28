@@ -1,5 +1,5 @@
 /*
- * CC-232 - Semana 10, lunes: Map para contar frecuencias.
+ * CC-232 - Semana 10 : Map para contar frecuencias.
  * No se introduce una estructura nueva: se usa una tabla hash como Map.
  */
 import java.util.LinkedHashMap;
