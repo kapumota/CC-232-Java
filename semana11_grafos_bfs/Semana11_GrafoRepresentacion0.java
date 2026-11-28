@@ -1,5 +1,5 @@
 /*
- * CC-232 - Semana 11, lunes: representaciones de grafos.
+ * CC-232 - Semana 11: representaciones de grafos.
  * Adaptación didáctica de Graph, AdjacencyLists y AdjacencyMatrix de Pat Morin.
  *
  * Los vértices se identifican con enteros 0, 1, ..., nVertices()-1.
