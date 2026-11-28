@@ -1,5 +1,5 @@
 /*
- * CC-232 - Semana 10, viernes: Set, duplicados y selección de implementación.
+ * CC-232 - Semana 10: Set, duplicados y selección de implementación.
  */
 import java.util.HashSet;
 import java.util.Set;
