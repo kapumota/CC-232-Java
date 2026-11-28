@@ -1,5 +1,5 @@
 /*
- * CC-232 - Semana 12, lunes: recorrido DFS con tres estados.
+ * CC-232 - Semana 12: recorrido DFS con tres estados.
  * Adaptación didáctica del DFS recursivo de Pat Morin.
  */
 import java.util.ArrayList;
