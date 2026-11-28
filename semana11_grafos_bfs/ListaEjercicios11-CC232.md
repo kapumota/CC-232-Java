@@ -1,522 +1,106 @@
-### Ejercicios de la Semana 11
+### Ejercicios de la Semana 11: Grafos, representaciones y BFS
 
-Estos ejercicios son opcionales y no requieren entrega obligatoria.
+Los ejercicios son opcionales y no requieren entrega obligatoria. Elige aquellos que te permitan fortalecer los conceptos que todavía no dominas. Consulta la [Lectura 11](Lectura11.md) y los archivos [Semana11_GrafoRepresentacion0.java](Semana11_GrafoRepresentacion0.java) y [Semana11_GrafoBFS1.java](Semana11_GrafoBFS1.java).
 
-No se presupone que todos deban resolverse. La sección de consolidación es deliberadamente breve. La mayor parte de la lista contiene problemas retadores que combinan conceptos de las Semanas 1 a 11.
+Razona antes de ejecutar código. Cuando se solicite diseñar un algoritmo, identifica su contrato, los invariantes relevantes, su correctitud y su complejidad. Utiliza Java sin bibliotecas externas cuando se pida implementar una solución. No se requieren algoritmos de grafos posteriores a BFS.
 
-El objetivo no es repetir la actividad de clase ni volver a resolver exactamente los mismos ejemplos utilizados para introducir:
+### A. Consolidación conceptual
 
-```text
-Graph
-AdjacencyListGraph
-AdjacencyMatrixGraph
-addEdge(...)
-bfsOrder(...)
-bfsDistances(...)
-```
+#### Ejercicio 1. Dos estados físicos, ¿un mismo grafo lógico?
 
-Tampoco se busca volver a pedir únicamente:
+Se tienen dos representaciones de un grafo dirigido sobre los vértices 0 a 5. El contrato no permite aristas duplicadas.
 
 ```text
-dibujar una lista de adyacencia de un ejemplo ya visto
-dibujar una matriz del mismo ejemplo
-trazar el BFS utilizado en clase
-obtener nuevamente [0, 1, 2, 3, 4, 5]
-obtener nuevamente [0, 1, 1, 2, 2, 3, -1]
-implementar literalmente los dos TODO de los archivos de la semana
+Lista                       Matriz (filas: origen; columnas: destino)
+0 -> [1,4]                     0 1 2 3 4 5
+1 -> [2]                   0   0 1 0 0 1 0
+2 -> []                    1   0 0 1 0 0 0
+3 -> [1,5]                 2   0 0 0 0 0 0
+4 -> [5]                   3   0 1 0 0 0 1
+5 -> []                    4   0 0 0 0 1 0
+                           5   0 0 0 0 0 0
 ```
 
-Esos problemas ya cumplen su función introductoria en la lectura, la clase y los archivos de la Semana 11.
+1. Identifica todas las diferencias entre los conjuntos de aristas. Si la lista es la especificación de referencia, determina qué posiciones de la matriz deben cambiar.
+2. Formula la función de abstracción y el invariante de representación de cada estructura. Explica por qué ambas pueden satisfacer sus propios invariantes y representar grafos distintos.
+3. Calcula los grados de salida y distingue los vértices aislados de aquellos que solamente carecen de aristas salientes, usando el grafo de referencia.
+4. Si reordenamos la lista de vecinos de 0 a `[4,1]`, ¿qué propiedades lógicas permanecen y qué resultados de un recorrido podrían cambiar? Justifica sin confundir igualdad de conjuntos con igualdad de secuencias.
 
-La mayoría de los problemas de esta lista exige:
+#### Ejercicio 2. Elegir la representación según el patrón de operaciones
+
+Una aplicación mantiene un grafo dirigido sin duplicados. Considera tres cargas de trabajo independientes:
+
+| Sistema | Vértices | Características |
+|---|---:|---|
+| A | 500 | Grafo denso, millones de consultas `hasEdge`, pocas modificaciones. |
+| B | 100 000 | Grado de salida promedio de 3, recorridos frecuentes de vecinos. |
+| C | 2 000 | Grafo disperso, BFS repetidos desde distintos orígenes; el número de vértices alcanzados varía. |
+
+1. Elige lista o matriz para cada sistema. Justifica mediante la operación dominante y el espacio, no mediante una preferencia general.
+2. Compara `hasEdge`, `addEdge` sin duplicados y `outEdges` en ambas representaciones. Distingue obtener una vista de recorrer sus elementos.
+3. En C, formula el costo de BFS en función de n, r y A_R, donde r es la cantidad de vértices alcanzados y A_R el número de entradas de adyacencia examinadas. Considera un origen aislado y otro que alcanza todos los vértices.
+4. Describe un cambio concreto en la carga de trabajo de A o B que podría justificar cambiar de representación. Explica qué información adicional necesitarías para tomar una decisión práctica.
+
+#### Ejercicio 3. Traza BFS con ciclos, rutas alternativas y vértices aislados
+
+Grafo no dirigido de ocho vértices. Las aristas se agregan en el orden indicado y las listas conservan ese orden.
 
 ```text
-razonar antes de ejecutar
-reconstruir grafos a partir de estados físicos parciales
-separar ADT de implementación
-formular invariantes
-detectar código que compila pero es incorrecto
-diseñar contraejemplos
-comparar representaciones del mismo grafo lógico
-analizar orden lógico frente a orden de almacenamiento
-razonar sobre dirigido frente a no dirigido
-combinar arreglos, listas, Queue, Map y Set con grafos
-combinar estructuras de semanas anteriores
-analizar compromisos entre tiempo y memoria
-distinguir costo por vértice de costo global
-usar deg(u) cuando proporciona una cota más informativa que V
-justificar O(V+E) a partir del trabajo realmente realizado
-comparar O(V+E) frente a O(V^2)
-formular invariantes de seen y de la Queue
-razonar sobre alcanzabilidad y ciclos
-diseñar pruebas que revelen errores de representación
-diseñar pruebas que revelen errores de recorrido
-distinguir correctitud de eficiencia
-distinguir orden BFS de distancia BFS
-distinguir camino de menor número de aristas de camino de menor peso
-elegir una estructura a partir del patrón de operaciones
+0-2, 0-1, 2-3, 1-3, 1-4, 3-5, 4-5, 5-6
+7 aislado
 ```
 
-Los temas centrales de la Semana 11 utilizados son:
+1. Traza BFS desde 0 indicando, después de cada iteración, el vértice procesado, la cola, los nuevos descubrimientos y sus distancias.
+2. Identifica dos momentos en los que el recorrido examina una arista hacia un vértice ya descubierto. Explica por qué no debe volver a encolarlo.
+3. Repite únicamente el orden final y el arreglo de distancias si se intercambian las dos primeras inserciones. Justifica qué resultados son independientes del orden de vecinos.
+4. Si el origen pasa a ser 7, ¿qué trabajo realiza el algoritmo y qué resultado debe devolver? Distingue no descubierto durante la ejecución de inalcanzable al finalizar.
 
-```text
-problema de representar relaciones entre objetos
+### B. Retos de representación e invariantes
 
-grafo G = (V,E)
-vértices
-aristas
-grafo dirigido
-grafo no dirigido
-source
-destination
-vértices 0..n-1
-rango válido
+#### Reto 1. Validar antes de modificar
 
-ADT Graph
-nVertices
-addEdge
-removeEdge
-hasEdge
-outEdges
-outDegree
-
-lista de adyacencia
-List<List<Integer>>
-lista externa indexada por vértice
-lista de vecinos
-invariante de rango
-invariante de adyacencia
-unicidad de aristas en la representación estudiada
-grado de salida
-deg(u)
-O(deg(u))
-espacio O(V+E)
-
-matriz de adyacencia
-boolean[][]
-matrix[u][v]
-invariante de matriz
-addEdge O(1)
-removeEdge O(1)
-hasEdge O(1)
-outEdges O(V)
-outDegree O(V) en la implementación estudiada
-espacio O(V^2)
-
-lista frente a matriz
-grafo disperso
-grafo denso
-tiempo frente a espacio
-elección de representación según las operaciones
-
-grafo no dirigido como relación simétrica
-addUndirectedEdge
-
-camino
-alcanzabilidad
-ciclo
-
-vértice origen
-vértices descubiertos
-vértices pendientes
-vértices procesados
-
-seen
-pertenencia de vértices descubiertos
-boolean[] como representación directa
-
-Queue
-FIFO
-
-BFS
-inicialización
-marcar source
-encolar source
-retirar de la cola
-explorar vecinos
-descubrir vecinos no vistos
-marcar antes de encolar
-cada vértice se encola como máximo una vez
-exploración por niveles
-
-distance
-distance[source] = 0
-distance[v] = distance[u] + 1
--1 para no alcanzables
-distancia mínima en número de aristas
-grafo no ponderado
-
-O(V+E) con listas de adyacencia
-O(V^2) con matriz
-espacio auxiliar O(V)
-
-relación entre representación, invariante y costo
-```
-
-También se reutilizan ideas anteriores cuando son necesarias:
-
-```text
-Semana 1
-arreglos dinámicos
-acceso por índice
-tamaño y capacidad
-resize
-costo amortizado
-boolean[]
-int[]
-
-Semana 2
-listas
-recorridos
-colecciones locales
-modificación local
-
-Semana 3
-Stack
-Queue
-Deque
-FIFO
-LIFO
-
-Semanas 4 y 5
-BST
-orden
-find
-add
-remove
-altura
-invariantes
-
-Semana 6
-AVL
-balance
-O(log n)
-orden global
-
-Semana 7
-Priority Queue
-BinaryHeap
-mínimo
-peek
-búsqueda arbitraria O(n)
-
-Semana 8
-hashing
-buckets
-colisiones
-búsqueda local
-O(k)
-
-Semana 9
-capacidad
-crecimiento
-rehashing
-esperado frente a amortizado
-
-Semana 10
-Map
-Set
-HashSet
-TreeSet
-pertenencia
-unicidad
-clave -> valor
-memoria auxiliar para evitar trabajo repetido
-
-trazas
-contraejemplos
-correctitud
-complejidad
-```
-
-Para los ejercicios de esta semana se pueden utilizar, cuando el enunciado lo permita:
+Dos estudiantes implementan operaciones de grafos de cinco vértices:
 
 ```java
-List<T>
-ArrayList<T>
-Queue<T>
-ArrayDeque<T>
-Map<K,V>
-HashMap<K,V>
-Set<T>
-HashSet<T>
-boolean[]
-int[]
-```
-
-`TreeSet`, `AVL` y `BinaryHeap` pueden aparecer en comparaciones o diseños integradores cuando sus propiedades ya hayan sido estudiadas.
-
-No se requiere utilizar:
-
-```text
-Streams
-Collectors
-GraphStream
-JGraphT
-TreeMap
-LinkedHashSet
-PriorityQueue como sustitución automática de un algoritmo de grafos
-matrices dispersas especializadas
-CSR
-CSC
-```
-
-Tampoco se requiere estudiar ni implementar:
-
-```text
-DFS
-componentes conexas como algoritmo completo
-componentes fuertemente conexas
-clasificación de aristas de DFS
-ordenamiento topológico
-Prim
-Kruskal
-Dijkstra
-Bellman-Ford
-Floyd-Warshall
-A*
-flujos
-caminos eulerianos
-caminos hamiltonianos
-coloración de grafos
-```
-
-Los ejercicios de la sección C son ampliaciones opcionales. Pueden introducir una operación auxiliar nueva, pero deben poder razonarse a partir de los conceptos disponibles hasta la Semana 11.
-
-### A. Consolidación esencial
-
-#### Ejercicio 1. Un mismo grafo lógico, dos estados físicos
-
-Se afirma que dos objetos implementan el mismo `Graph` dirigido sobre:
-
-```text
-V = {0,1,2,3,4,5}
-```
-
-La representación por lista muestra:
-
-```text
-0 -> [1,4]
-1 -> [2]
-2 -> []
-3 -> [1,5]
-4 -> [5]
-5 -> []
-```
-
-La representación por matriz muestra:
-
-```text
-      0 1 2 3 4 5
-    +------------
-0   | 0 1 0 0 1 0
-1   | 0 0 1 0 0 0
-2   | 0 0 0 0 0 0
-3   | 0 1 0 0 0 1
-4   | 0 0 0 0 0 1
-5   | 0 0 0 0 0 0
-```
-
-Sin ejecutar código:
-
-1. escribe el conjunto lógico `E`,
-2. verifica si ambas representaciones describen exactamente el mismo grafo,
-3. calcula `outDegree(v)` para cada vértice,
-4. identifica los vértices con grado de salida cero,
-5. determina `hasEdge(3,5)`,
-6. determina `hasEdge(5,3)`,
-7. explica por qué esas dos consultas no expresan lo mismo,
-8. formula el invariante de rango,
-9. formula el invariante de adyacencia para la lista,
-10. formula el invariante de matriz,
-11. determina el costo de `hasEdge(3,5)` en ambas implementaciones,
-12. determina el costo de enumerar los vecinos de `3` en ambas,
-13. explica qué parte del estado es lógica,
-14. explica qué parte pertenece únicamente a la representación,
-15. cambia el orden de `adjacency[0]` a `[4,1]` y decide si el grafo lógico cambió,
-16. explica qué algoritmo posterior sí podría observar ese cambio de orden.
-
-Concluye distinguiendo:
-
-```text
-mismo Graph
-misma colección de aristas
-distinto estado físico
-distinto costo de operaciones
-```
-
-#### Ejercicio 2. Elegir representación antes de escribir BFS
-
-Se deben construir cinco sistemas distintos sobre grafos con vértices `0..V-1`.
-
-Sistema A:
-
-```text
-V = 500
-el grafo cambia poco
-se realizan millones de consultas hasEdge(u,v)
-el grafo es relativamente denso
-```
-
-Sistema B:
-
-```text
-V = 100000
-cada vértice tiene en promedio 3 vecinos
-se recorren vecinos constantemente
-```
-
-Sistema C:
-
-```text
-V = 2000
-se ejecutan BFS repetidamente
-el grafo es disperso
-```
-
-Sistema D:
-
-```text
-V = 200
-se consulta hasEdge con mucha frecuencia
-también se recorren vecinos ocasionalmente
-la memoria no es un problema importante
-```
-
-Sistema E:
-
-```text
-V = 50000
-E es del mismo orden que V
-se necesita calcular alcanzabilidad desde distintos orígenes
-```
-
-Para cada sistema:
-
-1. elige lista de adyacencia o matriz,
-2. justifica la decisión,
-3. indica la operación dominante,
-4. expresa el espacio de la representación,
-5. expresa el costo de `hasEdge`,
-6. expresa el costo de recorrer vecinos,
-7. estima el costo de un BFS,
-8. identifica qué decisión cambiarías si el patrón de operaciones cambiara,
-9. explica por qué "la lista de adyacencia siempre es mejor" es una afirmación incorrecta,
-10. explica por qué "la matriz es más rápida" también es una afirmación incompleta.
-
-### B. Retos integradores
-
-#### Reto 1. `addEdge` valida solo el origen
-
-Un estudiante implementa:
-
-```java
-public void addEdge(int source, int destination) {
-    checkVertex(source);
-
-    if (!adjacency.get(source).contains(destination)) {
-        adjacency.get(source).add(destination);
+// Grafo dirigido
+void addEdge(int u, int v) {
+    checkVertex(u);
+    if (!adjacency.get(u).contains(v)) {
+        adjacency.get(u).add(v);
     }
 }
-```
 
-Se ejecuta sobre un grafo de 5 vértices:
-
-```text
-addEdge(0, 2)
-addEdge(1, 4)
-addEdge(3, 7)
-```
-
-1. identifica qué invariante intenta proteger `checkVertex(source)`,
-2. explica qué invariante deja sin proteger,
-3. reconstruye el estado físico después de las tres llamadas si `ArrayList` acepta el entero `7`,
-4. explica por qué el programa puede no fallar inmediatamente,
-5. muestra una operación posterior donde el defecto sí pueda hacerse observable,
-6. explica por qué una estructura puede contener un valor físicamente almacenable pero lógicamente inválido,
-7. corrige la secuencia conceptual de validaciones,
-8. diseña el contraejemplo mínimo que detecte el defecto,
-9. explica por qué una prueba que solo use vértices válidos no puede detectar este error,
-10. relaciona el problema con la validación de índices de la Semana 1.
-
-#### Reto 2. Una arista duplicada no rompe todo, pero sí cambia la representación
-
-Se utiliza una lista de adyacencia que permite:
-
-```text
-0 -> [1,1,1,2]
-1 -> []
-2 -> []
-```
-
-El contenido lógico esperado era:
-
-```text
-0 -> 1
-0 -> 2
-```
-
-Analiza:
-
-1. qué propiedad del `Graph` estudiado se ha roto,
-2. si `hasEdge(0,1)` puede seguir retornando correctamente `true`,
-3. si `outDegree(0)` seguirá representando el grado lógico esperado,
-4. qué resultado podría producir `outEdges(0)`,
-5. si BFS con `seen` seguirá descubriendo al vértice `1` más de una vez,
-6. cuántas veces puede examinarse la entrada redundante `1`,
-7. por qué la correctitud del descubrimiento puede mantenerse aunque la representación sea peor,
-8. por qué el costo real de BFS puede aumentar por redundancia,
-9. formula un invariante que elimine este problema,
-10. compara este caso con duplicados dentro de un `Set` de la Semana 10.
-
-Concluye distinguiendo:
-
-```text
-correctitud de una consulta
-correctitud completa de la representación
-eficiencia
-```
-
-#### Reto 3. Dos implementaciones de `outDegree`, mismo resultado, costo distinto
-
-Se proponen dos diseños para una lista de adyacencia.
-
-Diseño A:
-
-```java
-int outDegree(int vertex) {
-    return adjacency.get(vertex).size();
+// Grafo no dirigido
+void addUndirectedEdge(int a, int b) {
+    adjacency.get(a).add(b);
+    adjacency.get(b).add(a);
 }
 ```
 
-Diseño B mantiene además:
+1. Partiendo de grafos vacíos, analiza respectivamente las llamadas `addEdge(0,7)` y `addUndirectedEdge(0,7)`. Describe el estado que queda, si se produce una excepción y qué invariante se viola.
+2. Construye una secuencia de operaciones posteriores que haga observable cada defecto. No basta afirmar que el argumento es inválido.
+3. Especifica las precondiciones, la postcondición normal y la garantía de que el estado no cambia al rechazar argumentos inválidos. Explica cómo ordenar las validaciones para obtener esa garantía.
+4. Diseña pruebas para rango negativo, rango superior y simetría. Indica por qué una excepción, por sí sola, no demuestra que el estado siga siendo válido.
 
-```java
-int[] degree;
+#### Reto 2. Unicidad, grado y estado redundante
+
+El contrato del grafo dirigido establece que cada arista aparece una sola vez. Sin embargo, se observa el siguiente estado:
+
+```text
+adjacency[0] = [1,1,1,2]
+adjacency[1] = []
+adjacency[2] = []
+degree = [2,0,0]
 ```
 
-y retorna:
+1. Determina qué respuestas darían `hasEdge(0,1)`, `outEdges(0)` y dos versiones de `outDegree(0)`: una que consulta `size()` y otra que usa `degree[0]`. ¿Qué respuestas serían compatibles con el grafo lógico y cuáles con su estado físico?
+2. Formula los invariantes necesarios para garantizar unicidad y coherencia entre `degree` y las listas. Explica por qué mantener el contador no resuelve por sí mismo la presencia de duplicados.
+3. Compara el BFS desde 0 sobre este estado y sobre el mismo conjunto lógico de aristas sin redundancia. Cuenta encolados y entradas examinadas, y explica qué propiedad puede mantenerse aunque el RI del ADT se haya violado.
+4. ¿Conviene mantener `degree[]` si `ArrayList.size()` ya cuesta Θ(1)? Contrasta con la altura almacenada en un AVL y explica cuándo una metadata adicional sí aporta valor.
 
-```java
-int outDegree(int vertex) {
-    return degree[vertex];
-}
-```
+#### Reto 3. Conversiones y costo de inicialización
 
-En el Diseño B, `addEdge` y `removeEdge` deben actualizar `degree`.
-
-1. compara el costo de `outDegree` en ambos diseños,
-2. explica por qué ambos pueden ser `O(1)`,
-3. formula el nuevo invariante necesario en el Diseño B,
-4. construye una ejecución donde olvidar `degree[source]++` deje el grafo físicamente conectado pero la metadata sea incorrecta,
-5. construye otra donde se actualice `degree` pero no la lista,
-6. explica por qué almacenar información redundante puede acelerar consultas y aumentar el número de invariantes,
-7. indica qué diseño elegirías si `size()` de la lista ya es `O(1)`,
-8. relaciona este problema con mantener altura almacenada en AVL.
-
-#### Reto 4. Convertir lista a matriz sin cambiar el Graph lógico
-
-Se recibe una lista de adyacencia dirigida:
+Se recibe una lista de adyacencia válida de un grafo dirigido:
 
 ```text
 0 -> [2,5]
@@ -527,746 +111,208 @@ Se recibe una lista de adyacencia dirigida:
 5 -> [4]
 ```
 
-Diseña conceptualmente:
+Diseña las operaciones `toMatrix` y `toAdjacencyLists`, que construyen representaciones nuevas sin alterar la entrada.
 
-```java
-boolean[][] toMatrix(List<List<Integer>> adjacency)
-```
+1. Formula el contrato común de preservación de aristas y construye manualmente la matriz del ejemplo.
+2. Escribe pseudocódigo para ambas conversiones. Indica qué debe ocurrir con una entrada inválida, una fila vacía o una dimensión incorrecta.
+3. Deriva el costo temporal y espacial de cada conversión en función de n y m. En particular, distingue inicializar `new boolean[n][n]` de recorrer las aristas existentes.
+4. Diseña una prueba de ida y vuelta que detecte pérdida de aristas, inversión de dirección y duplicados indebidos. ¿Por qué la igualdad de conjuntos de aristas no garantiza la igualdad del orden de enumeración?
 
-No escribas primero el código.
+#### Reto 4. Dos representaciones sincronizadas
 
-1. determina `V`,
-2. formula el invariante que debe cumplir la matriz resultante,
-3. construye manualmente la matriz,
-4. diseña el algoritmo,
-5. analiza el tiempo en función de `V` y `E`,
-6. analiza el espacio de salida,
-7. explica por qué no es necesario probar todas las `V^2` parejas para construir la matriz a partir de las aristas existentes,
-8. determina si el algoritmo cambia si las listas contienen vecinos en otro orden,
-9. explica qué debe ocurrir si aparece un vecino fuera de rango,
-10. diseña una prueba que compare sistemáticamente ambos grafos mediante `hasEdge`.
+Un sistema mantiene simultáneamente `List<List<Integer>> adjacency` y `boolean[][] matrix` para responder consultas de aristas y recorrer vecinos. El grafo es dirigido, de tamaño fijo y sin duplicados.
 
-#### Reto 5. Convertir matriz a lista y explicar por qué el costo cambia
+1. Formula un RI que relacione las dos representaciones, incluyendo rango, dimensiones y unicidad.
+2. Diseña `addEdge` y `removeEdge` de modo que las dos representaciones permanezcan sincronizadas al retornar normalmente. Considera inserciones repetidas y eliminaciones de aristas ausentes; valida los argumentos antes de modificar.
+3. Construye dos ejecuciones defectuosas, una que modifica solo la lista y otra que modifica solo la matriz. Indica qué combinación de consultas permite distinguirlas.
+4. Analiza el tiempo de consulta, inserción, eliminación y enumeración de vecinos, así como el espacio total. ¿Puede la matriz evitar la búsqueda de duplicados al insertar? ¿Elimina también el costo de localizar y borrar un vecino de un `ArrayList`?
+5. Justifica en qué carga de trabajo aceptarías la memoria y el mantenimiento adicionales. Limita tu análisis a ejecución secuencial normal y rechazo de argumentos inválidos; no se requiere recuperación ante fallos de memoria ni concurrencia.
 
-Se recibe una matriz de `V x V`.
+#### Reto 5. Identificadores externos y estructuras de búsqueda
 
-Diseña:
-
-```java
-List<List<Integer>> toAdjacencyLists(boolean[][] matrix)
-```
-
-1. formula el invariante de salida,
-2. explica por qué debes examinar las `V^2` posiciones de entrada,
-3. analiza el tiempo,
-4. analiza el espacio adicional en función de `V` y `E`,
-5. determina qué ocurre con filas sin ningún `true`,
-6. explica por qué el resultado puede ser mucho más pequeño que la matriz,
-7. compara este proceso con el reto anterior,
-8. construye un ejemplo disperso donde la diferencia de memoria sea conceptualmente grande,
-9. explica por qué crear una matriz completa puede implicar trabajo relacionado con `V^2` aunque solo existan pocas aristas,
-10. distingue costo de inicializar la representación de costo de recorrer las aristas existentes.
-
-#### Reto 6. Mantener lista y matriz simultáneamente
-
-Un sistema decide mantener las dos representaciones al mismo tiempo:
-
-```java
-List<List<Integer>> adjacency;
-boolean[][] matrix;
-```
-
-El objetivo es obtener:
+Un sistema recibe módulos identificados por nombres y dependencias dirigidas:
 
 ```text
-hasEdge O(1)
-+
-recorrido eficiente de vecinos
+UNI -> FC
+FC  -> CC
+FC  -> MAT
+UNI -> FIS
+MAT -> CC
 ```
 
-1. formula un invariante que relacione ambas representaciones,
-2. diseña conceptualmente `addEdge`,
-3. diseña conceptualmente `removeEdge`,
-4. explica qué debe ocurrir si la arista ya existe,
-5. construye un error donde se actualiza la matriz pero no la lista,
-6. construye otro donde se actualiza la lista pero no la matriz,
-7. identifica qué operaciones revelarían cada inconsistencia,
-8. compara el espacio con usar solo lista,
-9. compara el espacio con usar solo matriz,
-10. explica por qué mejorar varias operaciones puede exigir más memoria y más invariantes,
-11. relaciona el diseño con problemas anteriores donde se mantenían dos estructuras para propiedades diferentes.
+Se desea conservar internamente identificadores consecutivos desde 0. La lista de nombres es fija una vez construido el grafo.
 
-#### Reto 7. Representar vértices con nombres sin abandonar 0..n-1 internamente
+1. Diseña una representación que combine `Map<String,Integer>`, `List<String>` y `Graph`. Formula los invariantes de correspondencia entre las tres estructuras y asigna identificadores a los módulos.
+2. Explica cómo convertir una consulta BFS desde un nombre a identificadores internos y transformar las distancias y el orden resultantes nuevamente en nombres. Especifica el comportamiento para un nombre desconocido.
+3. Compara los costos de consultar un nombre mediante búsqueda lineal, `HashMap` y una estructura de búsqueda balanceada. Distingue costo esperado y peor caso; indica qué supuesto haces sobre el costo de comparar o calcular el hash de un nombre.
+4. Analiza qué ocurriría si dos nombres distintos se asignaran al mismo identificador. Diseña una prueba que detecte esa inconsistencia incluso cuando el grafo de enteros tenga vecinos válidos.
 
-La entrada de una aplicación utiliza nombres:
+#### Reto 6. Vecinos mediante listas, HashSet o TreeSet
 
-```text
-"UNI"
-"FC"
-"CC"
-"MAT"
-"FIS"
-```
+Se propone que cada vértice almacene sus vecinos en un `ArrayList<Integer>`, un `HashSet<Integer>` o un `TreeSet<Integer>`. El contrato lógico es el mismo: aristas únicas, sin un orden obligatorio. Supón que los identificadores enteros tienen operaciones de igualdad, comparación y hash de costo constante.
 
-Las aristas llegan como:
+1. Compara consulta de arista, inserción sin duplicados, eliminación y enumeración de vecinos en función de k, el número de vecinos del origen. Para `HashSet`, considera el costo esperado bajo una distribución adecuada y que recorrerlo puede depender también de su capacidad interna.
+2. Explica cómo cambia la preservación de unicidad en cada diseño y qué adaptaciones necesita la firma `List<Integer> outEdges(int u)` si se usan conjuntos.
+3. Determina qué garantías de orden ofrece cada representación y cómo pueden afectar a `bfsOrder`, pero no a las distancias mínimas.
+4. Elige una representación para dos escenarios: muchas consultas exactas con pocas enumeraciones, y recorridos repetidos que requieren orden creciente de vecinos. Justifica tiempo, memoria e invariantes, incluyendo el costo de construir una lista de salida cuando sea necesario.
 
-```text
-"UNI" -> "FC"
-"FC"  -> "CC"
-"FC"  -> "MAT"
-"UNI" -> "FIS"
-```
+### C. Retos de correctitud, complejidad y verificación de BFS
 
-Pero se desea que el grafo interno continúe utilizando vértices compactos:
+#### Reto 7. Marcar tarde: correctitud no equivale a eficiencia
 
-```text
-0..n-1
-```
-
-Puedes utilizar:
-
-```java
-Map<String,Integer>
-List<String>
-Graph
-```
-
-Diseña la representación completa.
-
-1. explica qué información almacena el `Map<String,Integer>`,
-2. explica qué información almacena la `List<String>`,
-3. explica qué información almacena `Graph`,
-4. asigna identificadores concretos a los cinco nombres,
-5. convierte las aristas de entrada a enteros,
-6. formula el invariante entre el Map y la List,
-7. formula el invariante entre los ids y `Graph`,
-8. explica cómo convertir un resultado BFS de enteros nuevamente a nombres,
-9. analiza el costo esperado de localizar un id por nombre usando hashing,
-10. explica qué idea de Semana 10 se combina con Semana 11,
-11. explica por qué usar directamente cadenas como índices de `boolean[]` no es posible.
-
-#### Reto 8. Lista de adyacencia con `HashSet` en cada vértice
-
-Se propone reemplazar:
-
-```java
-List<List<Integer>>
-```
-
-por conceptualmente:
-
-```java
-List<Set<Integer>>
-```
-
-con `HashSet<Integer>` como colección de vecinos.
-
-Analiza esta alternativa.
-
-1. qué invariante de unicidad queda incorporado naturalmente,
-2. cuál sería el costo esperado de `hasEdge(u,v)`,
-3. cuál sería el costo esperado de evitar duplicados en `addEdge`,
-4. cuál sería el costo esperado de `removeEdge`,
-5. cuál sería el costo de recorrer todos los vecinos,
-6. cómo cambia el espacio respecto de una lista simple,
-7. qué propiedad de orden podría perderse,
-8. cómo podría cambiar el orden concreto producido por BFS,
-9. qué partes del Graph lógico no cambian,
-10. explica por qué esta alternativa no es automáticamente mejor,
-11. relaciona la decisión con `HashSet` frente a `TreeSet` de Semana 10.
-
-#### Reto 9. `addUndirectedEdge` actualiza solo un extremo
-
-Se implementa:
-
-```java
-void addUndirectedEdge(int a, int b) {
-    adjacency.get(a).add(b);
-}
-```
-
-Sobre un grafo inicialmente vacío se ejecuta:
-
-```text
-addUndirectedEdge(0,1)
-addUndirectedEdge(1,2)
-addUndirectedEdge(2,3)
-```
-
-1. construye el estado físico resultante,
-2. dibuja el grafo dirigido que realmente representa,
-3. dibuja el grafo no dirigido que se pretendía representar,
-4. formula el invariante de simetría faltante,
-5. determina `outEdges(1)`,
-6. determina si `0` es alcanzable desde `3` en la representación defectuosa,
-7. determina si `3` es alcanzable desde `0`,
-8. explica por qué esas respuestas revelan que ya no se representa una relación no dirigida,
-9. corrige conceptualmente la operación,
-10. diseña una prueba mínima que detecte inmediatamente el defecto.
-
-#### Reto 10. Un BFS que marca al retirar
-
-Un estudiante escribe conceptualmente:
+Considera esta variante conceptual, con `seen` inicialmente falso:
 
 ```java
 queue.add(source);
-
 while (!queue.isEmpty()) {
     int u = queue.remove();
-
     if (seen[u]) continue;
-
     seen[u] = true;
-
     for (int v : graph.outEdges(u)) {
-        if (!seen[v]) {
-            queue.add(v);
-        }
+        if (!seen[v]) queue.add(v);
     }
 }
 ```
 
-Considera el grafo:
+Utiliza primero el rombo no dirigido con aristas `0-1, 0-2, 1-3, 2-3`, en ese orden.
+
+1. Traza las inserciones y extracciones desde 0. Compara con el marcado al descubrir, incluyendo el número de entradas repetidas. ¿Qué significa `seen` en cada variante?
+2. Construye una familia de grafos con un origen, k vértices de nivel 1 y k vértices de nivel 2, donde cada vértice del nivel 1 se conecta a todos los del nivel 2 y el origen se conecta a cada vértice del nivel 1. Cuenta las inserciones hasta terminar de procesar el nivel 1 para ambas variantes y analiza el máximo tamaño de la cola.
+3. Argumenta por qué la variante dada termina y alcanza los vértices correctos, aun cuando no conserva la unicidad de entradas pendientes.
+4. Si se incorpora `distance[v]` y se sobrescribe cada vez que se encola un vecino no marcado, construye un contraejemplo que produzca una distancia errónea. Explica qué debe garantizar una variante de marcado tardío para obtener distancias correctas.
+
+#### Reto 8. ¿Es suficiente tener una cola? ¿Y si usamos una pila?
+
+Considera estas entradas:
 
 ```text
-    0
-   / \
-  1   2
-   \ /
-    3
+A: árbol dirigido desde la raíz
+   0->1, 0->2, 1->3, 2->4
+B: grafo dirigido acíclico con rutas convergentes
+   0->1, 0->2, 1->3, 2->3
+C: grafo dirigido con ciclo
+   0->1, 1->2, 2->0
+D: grafo dirigido con caminos de longitudes distintas
+   0->1, 0->2, 1->4, 2->3, 3->4
 ```
 
-1. traza completamente la Queue,
-2. determina cuántas veces puede entrar `3`,
-3. explica por qué el algoritmo puede seguir terminando,
-4. explica por qué no mantiene el invariante de la Semana 11,
-5. compara el número de inserciones a la Queue con la versión que marca antes de encolar,
-6. construye un grafo donde el exceso de inserciones sea mayor,
-7. modifica conceptualmente el orden de instrucciones,
-8. formula el invariante corregido,
-9. explica por qué "termina y produce los mismos vértices" no basta para considerar ambas implementaciones equivalentes.
+1. Analiza qué ocurre al recorrer A, B y C con una cola pero sin marcas de descubrimiento. Distingue procesamiento único, repetición finita y no terminación.
+2. En D sustituye la cola por una pila, agrega los vecinos en el orden indicado y marca al introducirlos en la pila. Asigna el nivel de un vecino nuevo como el nivel del vértice que lo descubre más uno. Traza el resultado desde 0 y compáralo con BFS.
+3. Identifica el invariante que deja de cumplirse al usar LIFO. Explica por qué la existencia de un camino que justifica una distancia no basta para demostrar que es mínima.
+4. Formula las condiciones bajo las cuales un recorrido sin `seen` sería suficiente en un árbol dirigido. Explica por qué no puedes trasladar directamente esas condiciones a cualquier grafo.
 
-#### Reto 11. BFS sin `seen` sobre un árbol y sobre un grafo
+#### Reto 9. Demostrar una propiedad de BFS, no repetir la prueba de la lectura
 
-Un estudiante afirma:
+Sea d[v] el nivel definitivo calculado por BFS desde s y δ(s,v) la distancia mínima real. El grafo no se modifica durante el recorrido. Se cumple que cada nivel se fija una sola vez y que la cola procesa niveles no decrecientes.
 
-> "Si Queue ya contiene los pendientes, `seen` es redundante."
+1. Formula un invariante de bucle que relacione los vértices descubiertos, los procesados y los pendientes. Indica exactamente en qué momento de una iteración se evalúa.
+2. Demuestra que al finalizar, para toda arista `u -> v` cuyo origen sea alcanzable, se cumple `d[v] ≤ d[u] + 1`. Trata por separado el caso en que `v` ya estaba descubierto al examinar esa arista.
+3. Un estudiante propone verificar solo esa desigualdad, `d[s] = 0` y que todos los vértices alcanzables tienen niveles no negativos. Construye un arreglo incorrecto que satisfaga esas propiedades en algún grafo pequeño.
+4. Determina qué garantía adicional sobre caminos testigo permite descartar tu contraejemplo. Explica cómo combinar ambas propiedades para probar igualdad con δ(s,v) y qué argumento independiente asegura la terminación.
 
-Analiza dos entradas.
+#### Reto 10. Complejidad ajustada y medición mediante contadores
 
-Entrada A:
+Se tiene un grafo no dirigido con n = 10 000 y m = 20 000 aristas lógicas distintas, sin lazos. Desde un origen s se alcanzan r = 100 vértices, cuyas listas contienen en conjunto 300 entradas. Las demás aristas se encuentran fuera de esa región. Compara con una matriz booleana del mismo grafo.
+
+1. Determina cuántas entradas de vecinos examina BFS con la lista y cuántas posiciones examina con la matriz. Separa este trabajo del costo de inicializar `distance` y de las operaciones de cola.
+2. Deriva cotas ajustadas en función de n, r y A_R. Contrasta con las cotas generales O(n + m) y O(n²), indicando sus supuestos.
+3. Si se duplican todas las entradas de adyacencia en las listas, calcula el nuevo número de entradas examinadas desde s. Explica qué ocurre con el número de encolados y las distancias.
+4. Diseña una instrumentación Java que cuente inserciones, extracciones y entradas examinadas. Indica dónde colocar cada contador, cómo comprobar los valores teóricos en grafos pequeños y por qué estos conteos no equivalen necesariamente a tiempos de reloj.
+
+#### Reto 11. Diseñar un verificador de distancias
+
+Se recibe un grafo dirigido válido y un arreglo `distance` producido por una implementación desconocida de BFS. No puedes observar la cola de esa implementación. Quieres verificar el arreglo sin ejecutar otro BFS.
+
+Considera como candidato a verificación el siguiente conjunto de condiciones:
+
+- El arreglo tiene longitud n; la distancia de s es 0; las demás posiciones son -1 o enteros positivos menores que n.
+- Para todo vértice v con distancia positiva, existe una arista entrante `u -> v` con distancia de u no negativa y exactamente una unidad menor.
+- Para cada arista `u -> v` con distancia de u no negativa, la distancia de v también es no negativa y no supera la de u más uno.
+
+1. Explica qué defecto podría escapar si se omite cada una de las tres condiciones. Construye contraejemplos independientes, con el menor número de vértices que consideres suficiente.
+2. Demuestra que las condiciones juntas son suficientes para verificar las distancias mínimas y los vértices inalcanzables. Utiliza la disminución de niveles y el recorrido conceptual de un camino mínimo.
+3. Diseña pseudocódigo para verificarlas recorriendo las listas salientes una sola vez, después de validar el arreglo. No se requiere construir listas de aristas entrantes; considera un arreglo auxiliar de marcas.
+4. Analiza el costo temporal y espacial. Explica por qué verificar una salida en este problema puede ser una tarea distinta de comprobar que el algoritmo encoló cada vértice una sola vez.
+
+#### Reto 12. Pruebas adversariales del ADT y de BFS
+
+Dispones de una implementación desconocida de `Graph` y de los métodos `bfsOrder` y `bfsDistances`. El contrato del grafo dirigido prohíbe duplicados. Para las pruebas de BFS puedes utilizar grafos no dirigidos válidos.
+
+1. Diseña una secuencia corta de operaciones que permita detectar: dirección invertida, inserciones duplicadas, eliminación de una arista equivocada y modificación parcial al rechazar un vértice inválido. Define estados iniciales y resultados observables.
+2. Diseña grafos pequeños que revelen estos defectos de BFS: ausencia de marcas, inicialización incorrecta del arreglo, falta de incremento del nivel y sobrescritura de distancias. Para una posible no terminación, indica cómo limitarías la ejecución o el número de operaciones durante la prueba.
+3. Propón una prueba basada en reordenar vecinos y otra basada en duplicar entradas en la clase mínima de BFS que admite redundancia. Identifica qué resultados deben permanecer invariantes y cuáles pueden variar.
+4. Explica qué defectos no pueden detectarse únicamente comparando los resultados externos. Indica cómo comprobarías el número de encolados y la validez de los estados internos, sin confundir pruebas con demostración de correctitud.
+
+### D. Aplicaciones e integración
+
+#### Reto 13. Niveles de dependencia en un proyecto de software
+
+Los módulos y sus dependencias directas se representan por aristas `A -> B`, que significan que A requiere B:
 
 ```text
-árbol dirigido desde la raíz
-0 -> 1
-0 -> 2
-1 -> 3
-1 -> 4
-2 -> 5
+A -> B, A -> C, B -> D, C -> D, C -> E,
+D -> F, E -> F, F -> C, G -> E
 ```
 
-Entrada B:
+1. Modela el grafo con identificadores compactos y calcula las distancias desde A. Distingue dependencias directas, indirectas y módulos inalcanzables.
+2. Diseña una operación `levelHistogram` que devuelva un `Map<Integer,Integer>` asociando cada nivel alcanzable con su cantidad de módulos. Especifica qué ocurre con la distancia -1.
+3. Diseña una operación que devuelva los módulos a distancia exactamente k. Compara construir primero todo el arreglo de distancias con detener la expansión cuando se alcanza el nivel k; indica por qué la segunda estrategia puede ser correcta.
+4. Analiza el costo de ambas operaciones bajo una representación por listas. Explica por qué las distancias de BFS no proporcionan un orden válido de compilación y qué revela el ciclo sobre la interpretación del resultado.
+
+#### Reto 14. Una ruta con pocos saltos no siempre es la más barata
+
+Una topología dirigida tiene enlaces con los siguientes pesos, interpretados como costos de transmisión:
 
 ```text
-0 -> 1
-1 -> 2
-2 -> 0
+S -> A : 9
+S -> B : 1
+B -> C : 1
+C -> A : 1
+A -> T : 1
+B -> T : 8
 ```
 
-1. traza un BFS sin `seen` sobre A,
-2. explica por qué podría parecer correcto,
-3. traza el comportamiento sobre B,
-4. identifica la propiedad estructural que hace distinto al grafo,
-5. explica por qué una Queue no responde por sí sola "¿ya descubrí v?",
-6. relaciona `seen` con el ADT Set,
-7. explica por qué el recorrido de grafos necesita memoria de descubrimiento aunque algunos árboles particulares no la necesiten.
+1. Calcula las distancias en número de aristas desde S. Identifica todos los caminos de longitud mínima hasta T y compara su costo total con el de otros caminos posibles.
+2. Construye un ejemplo en el que todos los pesos sean positivos y el único camino con menos aristas sea más caro que otro camino. Puedes modificar la topología anterior.
+3. Explica qué parte de la demostración de BFS garantiza minimalidad en número de aristas y por qué esa garantía no se traslada automáticamente a costos ponderados.
+4. Propón una interfaz que distinga una consulta de distancia en saltos de una consulta de costo mínimo. No implementes un algoritmo de caminos mínimos ponderados; delimita exactamente qué operación puede resolver BFS.
 
-#### Reto 12. Mismo grafo, diferente orden BFS
+### E. Ampliaciones opcionales
 
-Se consideran dos listas de adyacencia para el mismo grafo no dirigido.
+#### Ampliación 1. Reconstruir un camino mínimo mediante `parent[]`
 
-Representación A:
+Además de `distance[]`, queremos devolver un arreglo `parent[]`. El grafo es no ponderado y el origen es válido.
 
-```text
-0 -> [1,2,3]
-1 -> [0,4]
-2 -> [0,5]
-3 -> [0,6]
-4 -> [1]
-5 -> [2]
-6 -> [3]
-```
+1. Define el contrato de `parent` para el origen, los alcanzables y los inalcanzables. Formula la relación entre padre, arista y distancia.
+2. Diseña cómo incorporar esa información al descubrimiento de BFS y cómo reconstruir un camino hasta un destino sin repetir la búsqueda. Puedes usar una pila o una lista recorrida en sentido inverso.
+3. Demuestra que seguir padres termina y produce un camino de longitud mínima. Analiza el costo de reconstruirlo en función de su longitud.
+4. Construye un grafo donde dos órdenes válidos de BFS produzcan padres diferentes, pero distancias idénticas. ¿Es el grafo original necesariamente un árbol? Justifica.
 
-Representación B:
+#### Ampliación 2. Grafo inverso y consultas de dependencias
 
-```text
-0 -> [3,1,2]
-1 -> [4,0]
-2 -> [5,0]
-3 -> [6,0]
-4 -> [1]
-5 -> [2]
-6 -> [3]
-```
+Para un grafo dirigido sin duplicados, `reverse(G)` debe construir otro grafo donde cada arista cambia de dirección.
 
-Desde `source = 0`:
-
-1. verifica que ambas representan las mismas aristas lógicas,
-2. calcula un orden BFS para A,
-3. calcula un orden BFS para B,
-4. calcula las distancias en A,
-5. calcula las distancias en B,
-6. explica por qué los órdenes pueden cambiar,
-7. explica por qué las distancias no cambian,
-8. identifica qué propiedad está garantizada por BFS,
-9. identifica qué detalle depende de la representación,
-10. explica por qué una prueba que exige un único orden exacto puede ser demasiado fuerte para una implementación general.
-
-#### Reto 13. `distance` reemplaza a `seen`
-
-Se comparan dos variantes.
-
-Versión A:
-
-```text
-boolean[] seen
-int[] distance
-```
-
-Versión B:
-
-```text
-int[] distance
-inicializado a -1
-```
-
-En B:
-
-```text
-distance[v] == -1
-```
-
-significa que `v` no fue descubierto.
-
-1. formula el invariante de A,
-2. formula el invariante de B,
-3. explica qué información está duplicada en A,
-4. explica cuándo B puede usar `distance` como marca de descubrimiento,
-5. indica por qué `-1` es una buena marca,
-6. construye una situación donde usar `0` como marca de no descubierto sería ambiguo,
-7. compara espacio asintótico,
-8. explica por qué ambas siguen siendo `O(V)`,
-9. decide cuál usarías para `bfsOrder`,
-10. decide cuál usarías para `bfsDistances`,
-11. relaciona el problema con evitar estado redundante innecesario.
-
-#### Reto 14. La distancia correcta con un orden de vecinos distinto
-
-Se tiene el grafo no dirigido:
-
-```text
-0 -- 1
-0 -- 2
-1 -- 4
-2 -- 3
-3 -- 5
-4 -- 5
-```
-
-Desde `0`:
-
-1. enumera al menos dos órdenes BFS posibles cambiando el orden de vecinos,
-2. calcula `distance[]`,
-3. determina la distancia mínima hasta `5`,
-4. muestra al menos dos caminos desde `0` hasta `5`,
-5. identifica cuáles tienen longitud mínima,
-6. explica por qué BFS puede escoger un padre distinto para `5` sin cambiar su distancia,
-7. explica qué resultado es estable y cuál puede depender del orden,
-8. indica por qué este ejercicio no requiere un algoritmo distinto a BFS.
-
-#### Reto 15. Distancia en aristas no es costo ponderado
-
-Se muestra conceptualmente:
-
-```text
-0 --10--> 1
- \        ^
-  1      1
-   \    /
-     2
-```
-
-Interpreta los números como pesos.
-
-Existen:
-
-```text
-0 -> 1
-```
-
-con una arista de peso `10`, y:
-
-```text
-0 -> 2 -> 1
-```
-
-con dos aristas de pesos `1` y `1`.
-
-1. ¿qué distancia en número de aristas asignaría BFS a `1` desde `0`?,
-2. ¿qué camino tiene menor peso total?,
-3. explica por qué esas dos respuestas no se contradicen,
-4. formula exactamente qué minimiza el BFS de Semana 11,
-5. explica por qué no debe presentarse este BFS como solución general de caminos mínimos ponderados,
-6. identifica qué información adicional tendría que almacenar una arista ponderada,
-7. sin implementar otro algoritmo, explica por qué la política FIFO ya no basta para ordenar necesariamente por costo total.
-
-El objetivo es delimitar correctamente el alcance del algoritmo estudiado.
-
-#### Reto 16. Contar vértices por nivel combinando BFS y Map
-
-Se desea producir, para un origen `source`, una estructura:
-
-```text
-distancia -> cantidad de vértices
-```
-
-Por ejemplo:
-
-```text
-0 -> 1
-1 -> 3
-2 -> 5
-3 -> 2
-```
-
-Puedes utilizar:
-
-```text
-bfsDistances(...)
-Map<Integer,Integer>
-```
-
-Diseña:
-
-```java
-Map<Integer,Integer> levelHistogram(Graph graph, int source)
-```
-
-1. explica qué información produce primero BFS,
-2. explica qué información debe ignorarse para vértices no alcanzables,
-3. formula el significado de cada clave del Map,
-4. formula el significado de cada valor,
-5. diseña el algoritmo sin usar Streams,
-6. analiza el costo del BFS,
-7. analiza el costo esperado de construir el Map,
-8. expresa el costo total,
-9. explica qué ideas de Semana 10 reaparecen,
-10. explica por qué un `Set` no sería suficiente para almacenar cantidades.
-
-#### Reto 17. Encontrar todos los vértices a distancia exactamente k
-
-Se desea:
-
-```java
-List<Integer> verticesAtDistance(
-    Graph graph,
-    int source,
-    int k)
-```
-
-Condiciones:
-
-```text
-grafo no ponderado
-k >= 0
-el orden puede seguir el orden BFS
-```
-
-1. diseña una solución utilizando `bfsDistances`,
-2. analiza su tiempo total,
-3. analiza su espacio,
-4. explica qué ocurre si `k = 0`,
-5. explica qué ocurre si `k` es mayor que toda distancia alcanzable,
-6. explica qué ocurre con vértices `-1`,
-7. diseña otra solución que recoja vértices durante BFS sin construir después un segundo recorrido del arreglo,
-8. compara ambas soluciones,
-9. explica cuál es más simple de verificar,
-10. explica por qué ambas siguen basándose en la misma propiedad de niveles.
-
-#### Reto 18. Dos representaciones, mismo BFS lógico, costos concretos muy distintos
-
-Considera:
-
-```text
-V = 10000
-E = 20000
-```
-
-y un BFS que alcanza todos los vértices.
-
-No calcules bytes exactos de Java.
-
-Compara conceptualmente:
-
-```text
-lista de adyacencia
-matriz de adyacencia
-```
-
-1. expresa el espacio asintótico de cada una,
-2. expresa el tiempo asintótico del BFS de cada una,
-3. estima cuántas posiciones de una matriz deben examinarse en orden de magnitud,
-4. compara con la cantidad de aristas almacenadas,
-5. explica por qué el mismo pseudocódigo de BFS puede tener costos distintos,
-6. explica por qué `O(V+E)` no es una propiedad aislada de Queue,
-7. explica qué operación del `Graph` determina la diferencia principal,
-8. decide qué representación usarías y justifica.
-
-#### Reto 19. Una batería de pruebas para una implementación desconocida de Graph
-
-Se recibe una clase desconocida con:
-
-```java
-int nVertices()
-void addEdge(int u, int v)
-void removeEdge(int u, int v)
-boolean hasEdge(int u, int v)
-List<Integer> outEdges(int u)
-int outDegree(int u)
-```
-
-No puedes observar su representación.
-
-Diseña una batería pequeña pero potente para detectar errores en:
-
-```text
-número de vértices
-rango negativo
-rango superior
-agregar una arista
-agregar una arista repetida
-aristas con mismo origen
-aristas con mismo destino
-dirección de la arista
-eliminar una arista presente
-eliminar una arista ausente
-outEdges
-outDegree
-vértice aislado
-```
-
-Para cada prueba indica:
-
-```text
-estado inicial
-operaciones
-resultado observable esperado
-invariante o propiedad verificada
-defecto que podría revelar
-```
-
-Después:
-
-1. diseña una secuencia que compare `outDegree(u)` con `outEdges(u).size()`,
-2. explica por qué esa igualdad es una buena prueba cruzada,
-3. explica por qué verificar solo `hasEdge` es insuficiente,
-4. explica por qué verificar solo `outEdges` también es insuficiente,
-5. indica qué defectos podrían permanecer ocultos si nunca se prueban aristas repetidas.
-
-#### Reto 20. Una batería de pruebas para BFS
-
-Se recibe una implementación desconocida:
-
-```java
-List<Integer> bfsOrder(Graph graph, int source)
-int[] bfsDistances(Graph graph, int source)
-```
-
-Diseña grafos pequeños que permitan probar independientemente:
-
-```text
-un solo vértice
-origen aislado
-una cadena
-una estrella
-un ciclo
-un vértice con dos caminos de llegada
-grafo desconectado
-varias rutas de igual longitud
-```
-
-Para cada grafo indica:
-
-```text
-qué propiedad intentas probar
-qué vértices deben ser alcanzables
-qué distancias son obligatorias
-qué partes del orden pueden variar
-qué error típico detectaría
-```
-
-Después:
-
-1. diseña un grafo que detecte marcar al retirar en vez de marcar al encolar,
-2. diseña un grafo que detecte ausencia de `seen`,
-3. diseña un grafo que detecte un error `distance[v] = distance[u]`,
-4. diseña un grafo que detecte inicializar todos los vértices con distancia `0`,
-5. explica por qué una buena batería debe verificar propiedades y no solo una salida textual.
-
-### C. Ampliaciones opcionales
-
-#### Ampliación 1. Reconstruir un camino mínimo con `parent[]`
-
-Además de:
-
-```text
-distance[]
-```
-
-se desea mantener:
-
-```text
-parent[]
-```
-
-Cuando `v` se descubre por primera vez desde `u`:
-
-```text
-parent[v] = u
-```
-
-Para `source` puede utilizarse:
-
-```text
-parent[source] = -1
-```
-
-1. formula el significado de `parent[v]`,
-2. explica por qué debe asignarse únicamente cuando `v` se descubre por primera vez,
-3. modifica conceptualmente BFS para mantener `parent`,
-4. diseña cómo reconstruir un camino desde `source` hasta un vértice alcanzable,
-5. explica por qué el camino debe reconstruirse inicialmente en sentido inverso,
-6. analiza el costo de reconstruir un camino de longitud `d`,
-7. explica qué ocurre para un vértice no alcanzable,
-8. relaciona `parent` con árboles estudiados anteriormente sin afirmar que el grafo original sea un árbol.
-
-No se requiere desarrollar todavía árboles BFS en profundidad.
-
-#### Ampliación 2. Grafo inverso de un grafo dirigido
-
-Para cada arista:
-
-```text
-u -> v
-```
-
-el grafo inverso contiene:
-
-```text
-v -> u
-```
-
-Diseña:
-
-```java
-Graph reverse(Graph graph)
-```
-
-utilizando una nueva lista de adyacencia.
-
-1. formula el invariante del resultado,
-2. diseña el algoritmo usando `outEdges`,
-3. analiza el tiempo con lista de adyacencia,
-4. analiza el espacio,
-5. construye manualmente el inverso de un ejemplo,
-6. explica qué ocurre con una arista `u -> u`,
-7. explica por qué invertir dos veces debe recuperar el mismo conjunto lógico de aristas,
-8. diseña una prueba basada en esa propiedad.
+1. Formula el contrato y explica cómo preservar los vértices, la unicidad y los lazos sin modificar el grafo original.
+2. Diseña un algoritmo mediante `outEdges`. Compara el costo si cada arista se agrega con el `addEdge` de lista que verifica duplicados, frente a una construcción interna controlada que agrega directamente bajo la precondición de unicidad. Justifica cuándo es posible obtener Θ(n + m).
+3. Demuestra que invertir dos veces recupera el mismo grafo lógico. Diseña una prueba que compare aristas y no órdenes de almacenamiento.
+4. Explica cómo BFS sobre el grafo inverso permite identificar qué módulos dependen transitivamente de un módulo dado. Delimita qué significa la distancia obtenida.
 
 #### Ampliación 3. BFS con varias fuentes
 
-Se desea calcular la distancia hasta la fuente más cercana de un conjunto:
+Una red no dirigida tiene vértices 0 a 8 y aristas:
 
 ```text
-sources = {s1, s2, ..., sk}
+0-1, 1-2, 2-3, 3-4, 4-5, 5-6, 2-7, 7-5
+8 aislado
 ```
 
-Idea inicial:
+Las fuentes son 0 y 6. Se busca la distancia mínima de cada vértice a cualquiera de ellas.
 
-```text
-todas las fuentes tienen distancia 0
-todas se encolan inicialmente
-```
+1. Calcula manualmente las distancias esperadas y especifica cómo se representa un vértice inalcanzable desde todas las fuentes.
+2. Diseña un BFS con inicialización multifuente. Formula el invariante de niveles y explica cómo tratar fuentes repetidas, fuentes inválidas y el conjunto vacío.
+3. Justifica por qué se obtiene la mínima distancia sobre todas las fuentes, sin ejecutar un recorrido completo por cada una. Puedes usar el razonamiento por niveles o un origen auxiliar conceptual conectado a todas las fuentes.
+4. Compara el costo con ejecutar BFS independiente desde cada fuente. Si además se quiere identificar una fuente más cercana, explica qué información adicional guardar y cómo manejar los empates.
 
-1. explica por qué esta inicialización es coherente con los niveles,
-2. formula el invariante de la Queue,
-3. diseña el algoritmo,
-4. explica por qué cada vértice sigue encolándose como máximo una vez,
-5. analiza el tiempo,
-6. analiza el espacio,
-7. construye un ejemplo pequeño con dos fuentes,
-8. compara el resultado con ejecutar BFS separado desde cada fuente,
-9. explica qué trabajo puede evitar la versión multifuente.
+### Sugerencia de práctica
 
-No se requiere utilizar este patrón en los archivos de clase.
-
-#### Ampliación 4. Elegir entre `boolean[]`, HashSet y una representación ordenada para visitados
-
-Compara tres posibles representaciones de vértices descubiertos:
-
-```text
-boolean[]
-HashSet<Integer>
-TreeSet<Integer>
-```
-
-en tres escenarios:
-
-```text
-A. vértices compactos 0..V-1
-B. identificadores enteros muy dispersos
-C. se necesita además recorrer visitados en orden
-```
-
-Para cada escenario:
-
-1. identifica el ADT lógico requerido,
-2. elige una representación,
-3. analiza la pertenencia,
-4. analiza el espacio conceptual,
-5. explica qué propiedad extra mantiene TreeSet,
-6. explica por qué esa propiedad puede ser innecesaria para BFS,
-7. relaciona la elección con la Semana 10.
-
-#### Ampliación 5. Diseñar una interfaz Graph ligeramente distinta
-
-Se propone añadir:
-
-```java
-int nEdges();
-```
-
-y mantener un contador interno de aristas.
-
-Para grafo dirigido:
-
-```text
-cada u -> v cuenta una arista
-```
-
-Para un grafo no dirigido representado mediante dos entradas internas:
-
-```text
-una relación u -- v debe decidirse
-si cuenta lógica o físicamente como 1 o como 2
-```
-
-1. especifica claramente qué debería significar `nEdges()`,
-2. formula el invariante del contador para un grafo dirigido,
-3. indica cuándo debe incrementarse,
-4. indica cuándo no debe incrementarse por una inserción repetida,
-5. indica cuándo debe decrementarse,
-6. construye un error donde el contador y la representación diverjan,
-7. explica por qué añadir una operación aparentemente simple puede añadir estado e invariantes,
-8. compara mantener el contador con calcular el número de aristas recorriendo todas las listas,
-9. analiza el costo de ambas alternativas.
+Si dispones de poco tiempo, selecciona los ejercicios 1 y 3, los retos 1, 7, 9 y 10, y una aplicación. Si ya dominas esos problemas, dedica más tiempo al verificador de distancias, las pruebas adversariales y las ampliaciones. Las soluciones deben justificarse; una salida de consola correcta no sustituye el razonamiento.
