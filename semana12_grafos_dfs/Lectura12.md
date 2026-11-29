@@ -1,227 +1,34 @@
 ### Lectura: DFS, estados de recorrido y componentes conexas
 
-Esta lectura consolida y amplía las ideas trabajadas en la Semana 12 de CC232.
+Esta lectura consolida y amplía las ideas trabajadas en la Semana 12 de CC-232. Durante las once semanas anteriores hemos cambiado de representación, de invariante, de ADT o de política de procesamiento cuando cambió la operación que queríamos favorecer. En la Semana 1 utilizamos un arreglo dinámico, en la Semana 2 nodos enlazados y en la Semana 3 estudiamos `Stack`, `Queue` y `Deque`, con dos disciplinas fundamentales, LIFO (último en entrar, primero en salir) y FIFO (primero en entrar, primero en salir). En las Semanas 4 a 7 estudiamos árboles de búsqueda, AVL y el heap binario, y en las Semanas 8 a 10 hashing, `Map` y `Set`.
 
-Durante las once semanas anteriores hemos cambiado de representación, de invariante, de ADT o de política de procesamiento cuando cambió el tipo de operación que queríamos favorecer.
-
-En la Semana 1 utilizamos un arreglo dinámico.
-
-```text
-índice -> posición
-```
-
-La representación permitió acceso directo y obligó a distinguir entre tamaño lógico, capacidad física, crecimiento y costo amortizado.
-
-En la Semana 2 utilizamos nodos enlazados.
-
-```text
-nodo -> siguiente
-```
-
-La modificación local podía ser barata cuando ya conocíamos las referencias apropiadas, aunque localizar una posición dejaba de ser directo.
-
-En la Semana 3 estudiamos `Stack`, `Queue` y `Deque`.
-
-La pregunta pasó a ser:
-
-```text
-¿qué política de acceso debe seguir una secuencia?
-```
-
-Aparecieron dos disciplinas fundamentales:
-
-```text
-LIFO
-    último en entrar, primero en salir
-
-FIFO
-    primero en entrar, primero en salir
-```
-
-En las Semanas 4 y 5 estudiamos árboles binarios de búsqueda.
-
-```text
-comparación -> rama
-```
-
-En la Semana 6 agregamos balance AVL.
-
-```text
-altura + balance -> mantener O(log n)
-```
-
-En la Semana 7 estudiamos `Priority Queue` y `BinaryHeap`.
-
-```text
-prioridad -> siguiente elemento disponible
-```
-
-En las Semanas 8 y 9 estudiamos hashing, buckets, colisiones, carga, crecimiento y rehashing.
-
-```text
-clave -> hash -> bucket
-```
-
-En la Semana 10 formulamos:
-
-```text
-Map<K,V>
-    clave -> valor
-
-Set<T>
-    elemento -> pertenencia
-```
-
-En la Semana 11 introdujimos grafos.
-
-```text
-vértice -> vecinos
-```
-
-También aparecieron:
-
-```text
-Graph
-lista de adyacencia
-matriz de adyacencia
-Queue
-seen
-BFS
-distancia en número de aristas
-```
-
-La Semana 12 no cambia la estructura básica `Graph`.
-
-Cambia principalmente la **política de recorrido** y la información de estado que mantenemos durante la exploración.
-
-La transición conceptual es:
+En la Semana 11 introdujimos los grafos, la lista y la matriz de adyacencia, y BFS con `Queue`, `seen` y distancia en número de aristas. La Semana 12 no cambia el `Graph`. Cambia la **política de recorrido** y la información de estado que mantenemos durante la exploración.
 
 ```text
 Semana 11
+    Queue, FIFO
+    BFS: anchura, niveles, distancia mínima no ponderada
 
-Queue
-    FIFO
-        |
-        v
-BFS
-    anchura
-    niveles
-    distancia mínima no ponderada
-```
-
-frente a:
-
-```text
 Semana 12
-
-Stack / recursión
-    LIFO
-        |
-        v
-DFS
-    profundidad
-    camino activo
-    retroceso
+    Stack o recursión, LIFO
+    DFS: profundidad, camino activo, retroceso
 ```
 
-Después utilizaremos un recorrido DFS para resolver un segundo problema:
+Después usaremos un recorrido DFS para resolver un segundo problema, ¿cuántas regiones desconectadas existen en un grafo no dirigido? Esto conduce a las **componentes conexas**. El objetivo no es memorizar una función recursiva. El objetivo es continuar la misma cadena conceptual de siempre, qué **ADT** necesitamos, qué **representación** almacena el grafo y el estado auxiliar, qué **invariantes** deben permanecer verdaderos, qué **algoritmo** de exploración usamos, y cuánto trabajo total realiza, su **complejidad**.
 
-```text
-¿cuántas regiones desconectadas existen
-en un grafo no dirigido?
-```
+Al terminar deberías poder explicar la diferencia entre BFS y DFS, formular y justificar los invariantes que hacen correcto a DFS, relacionar la recursión con una pila, explicar para qué sirven los tres estados WHITE, GRAY y BLACK, distinguir las variantes de un DFS iterativo según cuándo marcan un vértice, justificar `O(V + E)` con listas de adyacencia, y explicar por qué iniciar un DFS desde cada vértice no visto permite contar componentes en tiempo global `O(V + E)`.
 
-Esto conduce a:
-
-```text
-componentes conexas
-```
-
-El objetivo de la semana no es memorizar una función recursiva ni aprender una lista extensa de algoritmos de grafos.
-
-El objetivo es continuar la misma cadena conceptual utilizada desde la primera semana:
-
-```text
-ADT
-    qué comportamiento necesitamos
-
-representación
-    cómo almacenamos el grafo y el estado auxiliar
-
-invariante
-    qué propiedades deben permanecer verdaderas
-
-algoritmo
-    qué política de exploración utilizamos
-
-complejidad
-    cuánto trabajo total realiza el recorrido
-```
-
-Al finalizar la lectura deberías poder explicar la diferencia entre BFS y DFS, reconstruir un DFS recursivo a partir de sus estados, relacionar la recursión con una pila, explicar una versión iterativa con `Deque`, justificar `O(V+E)` con listas de adyacencia, definir una componente conexa y explicar por qué recorrer todos los vértices e iniciar un nuevo DFS desde cada vértice no visto permite contar componentes en tiempo global `O(V+E)`.
+Esta lectura explica los mecanismos, las trazas y las especificaciones de `Semana12_GrafoDFS0.java` y `Semana12_Componentes1.java`. Los métodos pendientes de implementación se reservan para la actividad. El solucionario docente y el paquete `Experimentos12.zip` se distribuyen por separado. Se recomienda resolver primero las actividades sin consultar el solucionario.
 
 ### 1. Continuidad desde la Semana 11
 
-La Semana 11 dejó resuelto el problema de representar un grafo mediante listas o matrices de adyacencia.
+La Semana 11 resolvió representar un grafo con listas o matrices de adyacencia. Para recorrerlo desde `source` usamos `seen`, que recuerda qué vértices ya fueron descubiertos, la `Queue`, que guarda los descubiertos que siguen pendientes, y la política FIFO, que decide cuál se procesa después. El patrón de BFS fue descubrir, marcar y encolar, y después retirar, examinar vecinos y descubrir nuevos. La propiedad principal fue que, marcando al descubrir, cada vértice se encola como máximo una vez.
 
-Para recorrer un grafo desde `source` utilizamos:
+La Semana 12 conserva `Graph`, la lista de adyacencia, `source`, la alcanzabilidad, el estado de descubierto, la necesidad de no repetir vértices y el costo `O(V + E)`. Lo que cambia es el orden de exploración.
 
-```text
-seen
-    qué vértices ya fueron descubiertos
+### 2. La nueva pregunta, anchura o profundidad
 
-Queue
-    qué vértices descubiertos siguen pendientes
-
-FIFO
-    cuál de ellos debe procesarse después
-```
-
-El patrón fundamental de BFS fue:
-
-```text
-descubrir
-    ->
-marcar
-    ->
-encolar
-```
-
-y después:
-
-```text
-retirar
-    ->
-examinar vecinos
-    ->
-descubrir nuevos
-```
-
-La propiedad más importante fue:
-
-```text
-cada vértice se encola como máximo una vez
-```
-
-cuando se marca en el momento de descubrirlo.
-
-La Semana 12 conserva varias de estas ideas:
-
-```text
-Graph
-lista de adyacencia
-source
-alcanzabilidad
-estado de descubierto
-evitar repetir vértices
-O(V+E)
-```
-
-Lo que cambia es el orden de exploración.
-
-### 2. La nueva pregunta: ¿anchura o profundidad?
-
-Considera:
+Considera el grafo siguiente.
 
 ```text
         0
@@ -233,146 +40,25 @@ Considera:
           5
 ```
 
-Desde `0`, BFS tiende a procesar:
+Desde `0`, BFS procesa por niveles, `0`, luego `1, 2`, luego `3, 4` y luego `5`. DFS usa otra idea, si descubro un vecino, continúo desde ese vecino antes de regresar. Un orden posible es `0, 1, 3, 2, 4, 5`. La diferencia esencial no está en las aristas del grafo. Está en la política que administra el trabajo pendiente.
 
-```text
-0
-1, 2
-3, 4
-5
-```
+### 3. BFS frente a DFS, y el ADT auxiliar
 
-porque trabaja por niveles.
+BFS pregunta qué vértice pendiente fue descubierto antes, y usa una `Queue` con política FIFO. DFS pregunta qué trabajo más reciente debo continuar, y usa una política LIFO, mediante una `Stack` o mediante la recursión.
 
-DFS utiliza otra idea:
+| | BFS | DFS |
+|---|---|---|
+| Nombre | *Breadth-First Search*, búsqueda en anchura | *Depth-First Search*, búsqueda en profundidad |
+| Pendientes | `Queue` | pila de llamadas o `Stack` explícita |
+| Política | FIFO, procesa lo más antiguo | LIFO, procesa lo más reciente |
+| Orden | por niveles | profundiza una rama antes de regresar |
+| Propiedad especial | distancia mínima en grafos no ponderados | camino activo y estructura de exploración |
 
-```text
-si descubro un vecino,
-continúo desde ese vecino
-antes de regresar
-```
+Este punto conecta la Semana 3 con la Semana 12, la estructura auxiliar no es un detalle de sintaxis, determina el orden de procesamiento. Hay una precisión que haremos en la sección 14, una pila explícita no basta para garantizar un DFS fiel al recursivo: también importa cómo se representan y procesan los vecinos pendientes.
 
-Un orden posible es:
+### 4. DFS como estrategia
 
-```text
-0
-1
-3
-2
-4
-5
-```
-
-La diferencia esencial no está en las aristas del grafo.
-
-Está en la política utilizada para administrar trabajo pendiente.
-
-### 3. BFS frente a DFS
-
-Podemos resumir:
-
-```text
-BFS
-    Breadth-First Search
-    búsqueda en anchura
-
-DFS
-    Depth-First Search
-    búsqueda en profundidad
-```
-
-BFS pregunta conceptualmente:
-
-```text
-¿qué vértice pendiente fue descubierto antes?
-```
-
-y utiliza:
-
-```text
-Queue
-FIFO
-```
-
-DFS pregunta conceptualmente:
-
-```text
-¿qué trabajo más reciente debo continuar?
-```
-
-y utiliza:
-
-```text
-Stack
-LIFO
-```
-
-o una estructura equivalente proporcionada por la recursión.
-
-### 4. El ADT auxiliar modifica el algoritmo
-
-Este punto conecta directamente Semana 3 y Semana 12.
-
-Podemos pensar:
-
-```text
-mismo Graph
-mismos vecinos
-mismo source
-```
-
-pero:
-
-```text
-Queue
-    ->
-BFS
-```
-
-mientras:
-
-```text
-Stack
-    ->
-DFS
-```
-
-La estructura auxiliar no es un detalle de sintaxis.
-
-Determina el orden de procesamiento.
-
-### 5. DFS como estrategia
-
-La estrategia de DFS puede describirse así:
-
-```text
-visitar el vértice actual
-
-buscar un vecino todavía no descubierto
-
-continuar inmediatamente desde ese vecino
-
-seguir profundizando mientras sea posible
-
-cuando no quede un vecino nuevo:
-    regresar
-```
-
-Esta última acción:
-
-```text
-regresar
-```
-
-es fundamental.
-
-DFS no abandona permanentemente los vértices anteriores.
-
-Los mantiene implícitamente pendientes mientras explora una rama.
-
-### 6. Profundizar antes de regresar
-
-Considera:
+La estrategia de DFS puede describirse así. Se visita el vértice actual, se busca un vecino todavía no descubierto, y se continúa inmediatamente desde ese vecino, profundizando mientras sea posible. Cuando no queda un vecino nuevo, se **regresa**. DFS no abandona los vértices anteriores, los mantiene implícitamente pendientes mientras explora una rama.
 
 ```text
 0 -> 1 -> 3
@@ -380,86 +66,13 @@ Considera:
 +-> 2 -> 4 -> 5
 ```
 
-Desde `0` descubrimos `1`.
+Desde `0` descubrimos `1`. En lugar de volver a `0` para explorar `2`, DFS continúa desde `1` y descubre `3`. Solo cuando `3` ya no ofrece un vecino nuevo regresamos, termina `3`, después `1`, y `0` continúa con `2`, `4` y `5`.
 
-En lugar de volver inmediatamente a `0` para explorar `2`, DFS continúa desde `1` y descubre `3`.
+DFS se parece al recorrido recursivo de un árbol, donde procesamos un subárbol antes de regresar al padre. En un grafo hay una diferencia importante. Un vértice puede tener varias rutas de llegada y puede existir un ciclo, por eso DFS necesita recordar el estado de cada vértice.
 
-Solo cuando `3` ya no ofrece un vecino nuevo, regresamos.
+### 5. WHITE, GRAY y BLACK
 
-```text
-3
-    termina
-1
-    continúa o termina
-0
-    continúa
-```
-
-Después DFS puede explorar:
-
-```text
-0 -> 2 -> 4 -> 5
-```
-
-Esta es la idea de profundidad.
-
-### 7. DFS y árboles
-
-DFS se parece al recorrido recursivo de un árbol.
-
-En un árbol, si entramos a un subárbol, normalmente lo procesamos antes de regresar al nodo padre.
-
-En un grafo existe una diferencia importante:
-
-```text
-un vértice puede tener varias rutas de llegada
-```
-
-y puede existir:
-
-```text
-un ciclo
-```
-
-Por eso DFS necesita recordar el estado de cada vértice.
-
-### 8. Por qué un booleano puede ser insuficiente para estudiar DFS
-
-En BFS utilizamos:
-
-```java
-boolean[] seen;
-```
-
-Eso permite distinguir:
-
-```text
-false
-    no descubierto
-
-true
-    descubierto
-```
-
-Para muchas aplicaciones DFS también bastaría un booleano.
-
-Pero el primer archivo de la Semana 12 quiere distinguir algo adicional:
-
-```text
-descubierto
-pero todavía activo
-
-frente a
-
-descubierto
-y completamente procesado
-```
-
-Por ello utiliza tres estados.
-
-### 9. WHITE, GRAY y BLACK
-
-`Semana12_GrafoDFS0.java` define:
+En BFS usamos `boolean[] seen`, que distingue no descubierto de descubierto. Para muchas aplicaciones de DFS también bastaría un booleano, y lo usaremos para las componentes. Pero el primer archivo quiere distinguir un estado adicional, un vértice descubierto pero todavía activo frente a uno descubierto y completamente procesado. Por eso define tres estados.
 
 ```java
 static final byte WHITE = 0;
@@ -467,1070 +80,267 @@ static final byte GRAY = 1;
 static final byte BLACK = 2;
 ```
 
-Su significado conceptual es:
+| Estado | Significado | En la versión recursiva |
+|---|---|---|
+| `WHITE` | no descubierto, todavía puede ser elegido | `dfsVisit(v)` no ha comenzado |
+| `GRAY` | descubierto, exploración todavía activa | entre la transición de entrada y la de salida de `dfsVisit(v)` |
+| `BLACK` | exploración terminada, todos sus vecinos fueron considerados | se completó la transición de salida de `dfsVisit(v)` |
 
-```text
-WHITE
-    no descubierto
+`BLACK` no significa "alguna vez vi `v`", significa "ya terminé de explorar desde `v`". Estos colores no son decoración, representan el estado lógico del recorrido. La transición válida es `WHITE -> GRAY -> BLACK`. Un vértice no vuelve a `WHITE` después de descubierto, ni de `BLACK` a `GRAY` durante el mismo recorrido, es decir, la transición es **monótona**. En la sección 9 veremos para qué sirve distinguir `GRAY` de `BLACK`.
 
-GRAY
-    descubierto
-    exploración todavía activa
+### 6. dfsOrder y dfsVisit, especificación
 
-BLACK
-    exploración terminada
-```
-
-Estos colores no son decoración.
-
-Representan estados del algoritmo.
-
-### 10. Transición de estados
-
-Durante un mismo DFS, el recorrido válido es:
-
-```text
-WHITE
-   |
-   v
-GRAY
-   |
-   v
-BLACK
-```
-
-Un vértice no debería volver a `WHITE` después de haber sido descubierto.
-
-Tampoco debería volver de `BLACK` a `GRAY` durante el mismo recorrido.
-
-La transición es monotónica:
-
-```text
-no descubierto
-    ->
-activo
-    ->
-terminado
-```
-
-### 11. WHITE significa todavía no iniciado
-
-Si:
-
-```text
-color[v] == WHITE
-```
-
-entonces DFS todavía no ha comenzado a explorar `v`.
-
-En particular:
-
-```text
-v todavía puede ser elegido
-como nuevo vértice de expansión
-```
-
-La condición fundamental del DFS recursivo será:
-
-```text
-visitar recursivamente
-solo vecinos WHITE
-```
-
-### 12. GRAY significa llamada activa
-
-Si:
-
-```text
-color[v] == GRAY
-```
-
-entonces `v` ya fue descubierto, pero todavía no hemos terminado de procesar todos sus vecinos.
-
-En la versión recursiva puede interpretarse como:
-
-```text
-dfsVisit(v)
-todavía no ha retornado
-```
-
-Por tanto, `GRAY` tiene una relación directa con la pila de llamadas.
-
-### 13. BLACK significa procesamiento terminado
-
-Si:
-
-```text
-color[v] == BLACK
-```
-
-entonces DFS ya terminó de considerar los vecinos correspondientes a `v`.
-
-Así, `BLACK` no significa únicamente:
-
-```text
-alguna vez vi v
-```
-
-sino:
-
-```text
-ya terminé de explorar desde v
-```
-
-### 14. Invariante de color
-
-Una formulación útil es:
-
-```text
-WHITE
-    vértice todavía no descubierto
-
-GRAY
-    vértice descubierto cuya exploración está activa
-
-BLACK
-    vértice cuya exploración terminó
-```
-
-Una operación correcta debe conservar esta interpretación.
-
-El arreglo de colores no es solamente almacenamiento.
-
-Es una representación del estado lógico del recorrido.
-
-### 15. `dfsOrder(...)`
-
-El primer archivo ofrece:
+El primer archivo ofrece `static List<Integer> dfsOrder(Graph graph, int source)`. Crea el arreglo `color`, crea la lista `order`, inicia el DFS desde `source` y retorna el orden de descubrimiento. No intenta visitar todo el grafo, visita los vértices alcanzables desde `source`, igual que el BFS de la Semana 11. El método central es el siguiente; su implementación corresponde a la actividad.
 
 ```java
-static List<Integer> dfsOrder(Graph graph, int source)
+static void dfsVisit(Graph graph, int vertex,
+                     byte[] color, List<Integer> order) {
+    // TODO: implementar a partir de las propiedades de la sección 8.
+    throw new UnsupportedOperationException("TODO: implementar el método dfsVisit");
+}
 ```
 
-Su trabajo conceptual es:
+Su especificación distingue el contrato público de `dfsOrder` y el contrato interno de `dfsVisit`.
 
-```text
-crear color[]
-crear order
-iniciar DFS desde source
-retornar el orden de descubrimiento
-```
+**Precondiciones de `dfsOrder`:** el grafo es finito, no nulo y permanece estable durante el recorrido; los identificadores de sus vértices y vecinos pertenecen a `0..V-1`; `source` es un identificador válido. El archivo de clase no valida explícitamente todas estas condiciones: son requisitos del contrato.
 
-La función no intenta visitar necesariamente todos los vértices del grafo.
+**Postcondición de `dfsOrder`:** la lista devuelta contiene exactamente los vértices alcanzables desde `source`, sin repeticiones y en el orden de descubrimiento DFS determinado por las listas de adyacencia.
 
-Visita:
+**Precondiciones de `dfsVisit`:** además de las propiedades del grafo, `color.length == graph.nVertices()`, `vertex` es válido y `color[vertex] == WHITE`. Los colores y `order` representan un estado coherente de la exploración: la lista contiene exactamente una vez los vértices ya descubiertos y conserva su orden; los `GRAY` de las llamadas anteriores forman el camino activo.
 
-```text
-los alcanzables desde source
-```
+**Postcondiciones de `dfsVisit`:** al retorno normal, `vertex` y todos los vértices descubiertos por esa llamada y sus descendientes quedan `BLACK`. El prefijo previo de `order` se conserva y cada nuevo descubrimiento se agrega exactamente una vez. Los estados de los vértices ya descubiertos antes de la llamada no son modificados por ella. No se exige volver a explorar vértices que ya eran `GRAY` o `BLACK`.
 
-igual que el BFS de la Semana 11.
+`order` representa descubrimiento, no finalización. El contrato supone recursos suficientes para completar la ejecución; la sección 13 distingue esta hipótesis de las limitaciones de Java.
 
-### 16. `dfsVisit(...)` como núcleo recursivo
+Hay tres razones de diseño que conviene poder explicar sin memorizar líneas. Si `vertex` no se marca como descubierto antes de explorar sus vecinos, en el grafo `0 -> 1`, `1 -> 0` la exploración volvería a `0` desde `1` como si fuera nuevo, y la recursión no terminaría. Solo deben seguirse recursivamente los vecinos `WHITE`, porque uno `GRAY` ya forma parte de una exploración activa y uno `BLACK` ya terminó. Y el estado `BLACK` solo corresponde después de examinar todos los vecinos, si se marcara antes se perdería la distinción entre activo y terminado.
 
-El método central es:
+### 7. Orden de descubrimiento y orden de finalización
 
-```java
-static void dfsVisit(
-    Graph graph,
-    int vertex,
-    byte[] color,
-    List<Integer> order)
-```
+En DFS hay al menos dos órdenes interesantes. En la cadena `0 -> 1 -> 3`, el orden de descubrimiento es `0, 1, 3` y el de finalización es `3, 1, 0`. No son el mismo orden. Con una analogía con los árboles, el descubrimiento se parece al preorden y la finalización al postorden. No necesitamos tiempos formales de descubrimiento y finalización, pero la distinción ayuda a leer la recursión.
 
-El TODO indica cuatro responsabilidades conceptuales:
+### 8. Invariantes y correctitud de DFS
 
-```text
-1. marcar GRAY
-2. registrar vertex
-3. visitar vecinos WHITE
-4. marcar BLACK
-```
+Un invariante es una propiedad que se mantiene en puntos definidos de la ejecución. No es simplemente una descripción del resultado esperado. Debemos justificar su inicialización y su preservación, y utilizarlo para deducir la postcondición.
 
-La solución debe poder reconstruirse a partir de esos estados.
+#### 8.1. La pila de llamadas y el camino activo
 
-### 17. Por qué marcar GRAY antes de recorrer vecinos
-
-Supongamos:
-
-```text
-0 -> 1
-1 -> 0
-```
-
-Si empezamos a explorar `0` pero no lo marcamos antes de entrar en `1`, entonces desde `1` podríamos volver a tratar `0` como nuevo.
-
-La recursión podría repetir indefinidamente.
-
-Por tanto, al comenzar la exploración de `vertex` debemos cambiar inmediatamente:
-
-```text
-WHITE -> GRAY
-```
-
-Esto hace visible que el vértice ya está activo.
-
-### 18. Registrar el orden al descubrir
-
-Si `order` representa:
-
-```text
-orden de descubrimiento
-```
-
-debemos registrar `vertex` cuando se descubre.
-
-Conceptualmente:
-
-```text
-marcar GRAY
-registrar vertex
-```
-
-La lista `order` no representa el orden de finalización.
-
-Representa el momento de entrada.
-
-### 19. Visitar únicamente vecinos WHITE
-
-Para cada:
-
-```text
-neighbor in graph.outEdges(vertex)
-```
-
-la condición es:
-
-```text
-si neighbor está WHITE
-    continuar recursivamente
-```
-
-Si está `GRAY`, ya forma parte de una exploración activa.
-
-Si está `BLACK`, ya terminó.
-
-En ninguno de esos casos debemos iniciar otra llamada recursiva como si fuera nuevo.
-
-### 20. Marcar BLACK al final
-
-Solo después de examinar todos los vecinos corresponde:
-
-```text
-color[vertex] = BLACK
-```
-
-Este orden es importante.
-
-Si marcáramos `BLACK` antes de procesar los vecinos, perderíamos la distinción entre:
-
-```text
-activo
-```
-
-y:
-
-```text
-terminado
-```
-
-que precisamente justifica los tres estados.
-
-### 21. Orden de descubrimiento y orden de finalización
-
-En DFS existen al menos dos órdenes interesantes.
-
-Considera:
-
-```text
-0 -> 1 -> 3
-```
-
-El orden de descubrimiento puede ser:
-
-```text
-0, 1, 3
-```
-
-Pero el orden de finalización es:
-
-```text
-3, 1, 0
-```
-
-No son el mismo orden.
-
-### 22. Preorden y postorden como analogía
-
-Sin convertir esta semana en teoría avanzada de recorridos, podemos hacer una analogía con árboles.
-
-```text
-descubrimiento DFS
-    parecido a preorden
-
-finalización DFS
-    parecido a postorden
-```
-
-La analogía ayuda a interpretar la recursión.
-
-No necesitamos todavía mantener tiempos formales de descubrimiento o finalización.
-
-### 23. La pila de llamadas
-
-Cuando Java ejecuta recursión, mantiene información sobre llamadas todavía activas.
-
-Si la ejecución es:
-
-```text
-dfsVisit(0)
-    dfsVisit(1)
-        dfsVisit(3)
-```
-
-podemos imaginar una pila:
+Cuando Java ejecuta `dfsVisit(0)`, que llama a `dfsVisit(1)`, que llama a `dfsVisit(3)`, mantiene una pila de llamadas. La llamada más reciente es la primera que puede terminar.
 
 ```text
 tope
- |
- v
-3
-1
-0
+  3
+  1
+  0
 ```
 
-La llamada más reciente es la primera que debe terminar.
+El método no declara una `Stack<Integer>`, pero el entorno de ejecución mantiene marcos de llamada. El retorno permite continuar la exploración del vértice anterior: eso es el retroceso.
 
-Eso es `LIFO`.
+> **Invariante del camino activo.** En los puntos de control de la exploración (después de la transición de entrada y antes de la transición de salida de cada llamada), los vértices `GRAY`, ordenados por sus llamadas, forman exactamente el camino activo `source = v0 -> v1 -> ... -> vk`.
 
-### 24. DFS recursivo reutiliza Stack sin declararlo
+Aquí consideramos la entrada y la salida como transiciones abstractas. No afirmamos una identidad literal con cada instrucción de Java: después de asignar `BLACK` y antes de retornar, el marco de llamada todavía existe. El arreglo de colores representa el estado lógico; la pila de llamadas es un mecanismo de ejecución.
 
-El método recursivo no escribe explícitamente:
+**Inicialización:** antes de comenzar no hay vértices `GRAY`. Al entrar en `source` y marcarlo, el camino activo contiene solo el origen.
 
-```java
-Stack<Integer>
-```
+**Preservación:** una llamada nueva se realiza desde el vértice actual `u` a un vecino `w` que es `WHITE`. La arista `u -> w` extiende el camino sin repetir vértices. Al finalizar `w`, su transición a `BLACK` retira ese extremo del camino lógico y se reanuda la exploración de `u`.
 
-pero el entorno de ejecución mantiene una pila de llamadas.
+#### 8.2. Invariante de cierre
 
-Por eso:
+> Ninguna arista sale de un vértice `BLACK` hacia un vértice `WHITE`.
+
+**Inicialización:** todos los vértices son `WHITE`, por lo que no existe un origen `BLACK` que viole la propiedad.
+
+**Preservación:** cuando `u` pasa a `BLACK`, todos sus vecinos fueron examinados. Si un vecino era `WHITE`, se inició una llamada que lo dejó `BLACK` al retornar normalmente. Si ya estaba descubierto, sigue siendo no `WHITE` por la monotonía de los colores. Como ningún color retrocede a `WHITE`, la propiedad se conserva para los demás vértices `BLACK`.
+
+#### 8.3. Invariante de unicidad
+
+Cada vértice cambia de `WHITE` a `GRAY` a lo más una vez. Se registra una sola vez, en esa transición, y únicamente se llama recursivamente a vecinos `WHITE`. Por tanto, `order` no contiene duplicados y, una vez completadas las acciones de entrada, representa exactamente los descubrimientos realizados hasta ese punto.
+
+#### 8.4. Demostración de correctitud de `dfsOrder`
+
+Sea R el conjunto de vértices alcanzables desde `source`.
+
+- **No se descubren vértices ajenos a R.** El origen pertenece a R; cada descubrimiento posterior sigue una arista desde un vértice que ya pertenece a R. Por inducción sobre los descubrimientos, todos son alcanzables.
+- **No se omiten vértices de R.** Al retorno normal de la llamada inicial, no hay vértices `GRAY`. Supongamos que existe un alcanzable todavía `WHITE`. En un camino desde `source` hasta ese vértice debe existir una primera arista que cruza de un vértice `BLACK` a uno `WHITE`. Esto contradice el invariante de cierre.
+- **No se repiten vértices.** Se aplica el invariante de unicidad.
+- **Orden.** Cada llamada completa la exploración de un vecino nuevo antes de continuar con el siguiente vecino; el registro al descubrir produce el orden DFS especificado.
+
+Estas propiedades prueban la correctitud parcial: si la ejecución termina normalmente, devuelve exactamente R, sin duplicados y en el orden requerido.
+
+#### 8.5. Terminación y correctitud total
+
+En el modelo abstracto, el grafo es finito y cada lista de adyacencia también. Cada llamada nueva consume un vértice `WHITE`; por tanto, se inician como máximo V llamadas. Cada llamada examina un número finito de vecinos. Por ello el algoritmo termina. Una vez demostradas la correctitud parcial y la terminación bajo esas hipótesis, obtenemos la **correctitud total** del algoritmo abstracto.
+
+En Java, la pila de ejecución tiene capacidad finita. Un `StackOverflowError` es una terminación anormal y no satisface la postcondición de retorno normal. La demostración algorítmica no es una garantía de recursos ilimitados para la implementación. Volveremos a este punto en la sección 13.
+
+### 9. Para qué sirve distinguir GRAY de BLACK
+
+El primer archivo solo registra el orden, y para eso un booleano habría bastado. La distinción entre `GRAY` y `BLACK` es esencial en otra pregunta, ¿tiene un grafo dirigido un ciclo? Sea `v -> u` una arista que DFS examina. Si `u` está `GRAY`, entonces `u` pertenece al camino activo (invariante del camino activo), y desde `u` se llegó a `v`, así que `v -> u` cierra un ciclo. Si `u` está `BLACK`, su exploración ya terminó; esa arista no es, por sí sola, evidencia de un ciclo. Puede pertenecer a un ciclo que ya fue detectado por otra arista.
 
 ```text
-DFS recursivo
-    ->
-Stack implícita
-    ->
-LIFO
+ciclo dirigido        0 -> 1 -> 2 -> 0
+rombo sin ciclos      0 -> 1, 0 -> 2, 1 -> 3, 2 -> 3
 ```
 
-La Semana 3 reaparece dentro de un algoritmo de grafos.
+En el ciclo, al examinar `2 -> 0`, el vértice `0` está `GRAY`, porque la llamada sobre `0` sigue activa. En el rombo, DFS recorre `0, 1, 3`, termina `3` y `1`, y luego entra a `2`. Al examinar `2 -> 3`, el vértice `3` ya está `BLACK`. Es un vértice ya terminado alcanzado por otra ruta, no un ciclo. Con un solo booleano `seen`, encontrar un vecino ya visto no permite distinguir ambos casos.
 
-### 25. Retorno y retroceso
+| Grafo | Detección con tres colores | Regla incorrecta: cualquier vecino visto implica ciclo |
+|---|---|---|
+| ciclo `0 -> 1 -> 2 -> 0` | hay ciclo | hay ciclo |
+| rombo dirigido sin ciclos | no hay ciclo | hay ciclo, falso positivo |
 
-Supongamos que estamos en:
+Esta aplicación no se implementa en los archivos de la semana. Se presenta para justificar por qué el primer archivo usa tres estados. El paquete experimental separado contiene ambas versiones. Para decidir si existe un ciclo en todo un grafo dirigido hay que iniciar DFS desde cada vértice todavía `WHITE`; un recorrido desde un solo origen solo cubre su región alcanzable. En un DFS completo de un grafo dirigido hay un ciclo si y solo si se encuentra una arista hacia un vértice `GRAY`. La implicación inversa puede justificarse eligiendo el primer vértice descubierto de un ciclo: antes de terminar su exploración se alcanza el predecesor de ese vértice en el ciclo, cuya arista de regreso apunta a un `GRAY`.
 
-```text
-dfsVisit(3)
-```
+Hay una advertencia sobre los grafos no dirigidos. En un grafo no dirigido, la arista `0 -- 1` se almacena en las dos direcciones. Al explorar `1` desde `0`, el vecino `0` está `GRAY`, pero es el vértice de donde se llegó, no un ciclo. La regla de arriba solo vale tal cual en grafos dirigidos. En un grafo no dirigido simple se debe ignorar la arista de regreso hacia el padre; si se permiten aristas paralelas se necesita distinguir la identidad de las aristas. La detección completa no es objetivo de esta semana.
 
-y `3` no tiene vecinos `WHITE`.
+### 10. El orden de DFS depende del orden de los vecinos
 
-Entonces:
+DFS no tiene un único orden concreto. Si `outEdges(0) = [1, 2]`, podemos entrar primero a `1`. Si `outEdges(0) = [2, 1]`, entramos primero a `2`. Ser DFS no implica un orden único de vértices, el orden depende de la estrategia y del orden de las listas de adyacencia, y no debe memorizarse como definición universal. El grafo de `Semana12_GrafoDFS0.java` tiene las aristas `0 -> 1`, `0 -> 2`, `1 -> 3`, `2 -> 4` y `4 -> 5`, y con las listas en el orden construido espera `[0, 1, 3, 2, 4, 5]`.
 
-```text
-3 -> BLACK
-```
+### 11. Traza del primer archivo
 
-y la llamada retorna.
+La siguiente tabla muestra, paso a paso, los colores de los vértices `0` a `5`, la pila de llamadas y los dos órdenes. `W`, `G` y `B` abrevian `WHITE`, `GRAY` y `BLACK`.
 
-Volvemos a `dfsVisit(1)`.
+| Paso | Evento | `color` | Pila de llamadas | Descubrimiento | Finalización |
+|---|---|---|---|---|---|
+| inicio | | `[W, W, W, W, W, W]` | `[ ]` | `[ ]` | `[ ]` |
+| 1 | entra 0 | `[G, W, W, W, W, W]` | `[0]` | `[0]` | `[ ]` |
+| 2 | entra 1 | `[G, G, W, W, W, W]` | `[0, 1]` | `[0, 1]` | `[ ]` |
+| 3 | entra 3 | `[G, G, W, G, W, W]` | `[0, 1, 3]` | `[0, 1, 3]` | `[ ]` |
+| 4 | termina 3 | `[G, G, W, B, W, W]` | `[0, 1]` | `[0, 1, 3]` | `[3]` |
+| 5 | termina 1 | `[G, B, W, B, W, W]` | `[0]` | `[0, 1, 3]` | `[3, 1]` |
+| 6 | entra 2 | `[G, B, G, B, W, W]` | `[0, 2]` | `[0, 1, 3, 2]` | `[3, 1]` |
+| 7 | entra 4 | `[G, B, G, B, G, W]` | `[0, 2, 4]` | `[0, 1, 3, 2, 4]` | `[3, 1]` |
+| 8 | entra 5 | `[G, B, G, B, G, G]` | `[0, 2, 4, 5]` | `[0, 1, 3, 2, 4, 5]` | `[3, 1]` |
+| 9 | termina 5 | `[G, B, G, B, G, B]` | `[0, 2, 4]` | `[0, 1, 3, 2, 4, 5]` | `[3, 1, 5]` |
+| 10 | termina 4 | `[G, B, G, B, B, B]` | `[0, 2]` | `[0, 1, 3, 2, 4, 5]` | `[3, 1, 5, 4]` |
+| 11 | termina 2 | `[G, B, B, B, B, B]` | `[0]` | `[0, 1, 3, 2, 4, 5]` | `[3, 1, 5, 4, 2]` |
+| 12 | termina 0 | `[B, B, B, B, B, B]` | `[ ]` | `[0, 1, 3, 2, 4, 5]` | `[3, 1, 5, 4, 2, 0]` |
 
-Este regreso se denomina frecuentemente `backtracking` o retroceso.
+La tabla ilustra los invariantes. En cada fila, los vértices `G` son exactamente los de la pila de llamadas, y nunca aparece una arista de un `B` hacia un `W`. El orden de descubrimiento es `[0, 1, 3, 2, 4, 5]`, y el de finalización es `[3, 1, 5, 4, 2, 0]`, y son distintos.
 
-En esta semana basta comprenderlo como:
+### 12. Complejidad temporal y espacial de DFS
 
-```text
-terminar la rama actual
-y continuar desde la llamada anterior
-```
+Sean V el número de vértices, E el número de aristas almacenadas (contando cada arista no dirigida una sola vez), R el conjunto alcanzable desde `source`, Vᵣ su cardinalidad y Aᵣ la suma de las longitudes de las listas de adyacencia de los vértices de R. Contamos las entradas realmente almacenadas, incluidas las repetidas si la representación las permite.
 
-### 26. Camino activo
+Con listas de adyacencia, cada vértice alcanzable se descubre una sola vez y su lista se examina una sola vez. Las operaciones por entrada son de costo constante en el modelo usual y agregar al final de `ArrayList` tiene costo amortizado constante. Por tanto:
 
-Durante una ejecución recursiva simple:
+**T_exploración = Θ(Vᵣ + Aᵣ).**
 
-```text
-0 -> 1 -> 3
-```
+El método `dfsOrder` inicializa además un arreglo de colores de longitud V. Así, para el método completo:
 
-la pila de llamadas mantiene conceptualmente el camino actualmente explorado.
+**T_dfsOrder = Θ(V + Vᵣ + Aᵣ) = Θ(V + Aᵣ).**
 
-Mientras las llamadas estén activas, los vértices correspondientes pueden estar `GRAY`.
+En un recorrido de todo el grafo, la suma de las longitudes de las listas es E en un grafo dirigido y 2E en la representación no dirigida habitual. Por tanto el recorrido completo cuesta Θ(V + E). Desde un solo origen, O(V + E) es una cota superior válida, pero puede no ser ajustada para una instancia particular.
 
-Cuando `3` termina:
+Si se usa una matriz de adyacencia, enumerar los vecinos de cada alcanzado exige examinar V posiciones. El costo de `dfsOrder` en ese modelo sería Θ(V + Vᵣ · V); para todo el grafo, Θ(V²).
 
-```text
-3 -> BLACK
-```
+**Notación:** O expresa una cota superior, Ω una cota inferior y Θ una cota superior e inferior del mismo orden. No son sinónimos de peor caso, mejor caso y caso promedio: primero se define qué función de costo se analiza y luego se acota.
 
-y deja el camino activo.
+**Espacio auxiliar.** El arreglo `color` ocupa Θ(V); la profundidad de la pila es a lo más Vᵣ y puede alcanzar V en una cadena. La lista de salida `order` ocupa Θ(Vᵣ); aun excluyéndola, el arreglo de colores hace que el espacio auxiliar total sea Θ(V) en esta implementación. No se incluye el almacenamiento del grafo de entrada.
 
-Después puede terminar `1`.
+La representación y el algoritmo determinan conjuntamente el costo.
 
-### 27. GRAY y la pila no son exactamente el mismo objeto
+### 13. StackOverflowError y DFS iterativo
 
-Es importante no confundir:
+La pila de llamadas de Java tiene capacidad finita. Una cadena suficientemente profunda puede provocar `StackOverflowError`. No existe un número universal de vértices a partir del cual ocurre: depende de la JVM, las opciones de ejecución (por ejemplo, `-Xss`), los marcos de llamada y el estado de compilación JIT.
 
-```text
-color[]
-```
+El paquete experimental incluye un programa reproducible que recorre una cadena de 8 400 vértices con distintas opciones `-Xss`. En una ejecución independiente con OpenJDK 21.0.12.1, se produjo `StackOverflowError` con `-Xss256k` y `-Xss1m`, mientras que con `-Xss4m` el recorrido terminó normalmente. Son observaciones de una ejecución por configuración, no una medición de la profundidad máxima ni un umbral universal. El registro y el código del experimento permiten repetirlo.
 
-con:
+Una pila explícita permite almacenar pendientes en memoria administrada por la JVM en lugar de depender de una llamada recursiva por vértice. En Java se puede declarar `Deque<Integer> stack = new ArrayDeque<>();`. Las operaciones `push` y `pop` en el mismo extremo implementan LIFO. `Deque` es el tipo de interfaz y `ArrayDeque` su implementación; Stack es el comportamiento que estamos utilizando.
 
-```text
-call stack
-```
+| | DFS recursivo | DFS iterativo fiel con marcos |
+|---|---|---|
+| Pendientes | pila de llamadas | pila explícita de marcos |
+| Avance | llamada a un vecino nuevo | apilar su marco |
+| Continuación | reanudar el bucle del padre | consultar el siguiente vecino del marco superior |
+| Retroceso | retorno | retirar el marco terminado |
 
-`color[]` es información lógica mantenida por el algoritmo.
+El límite de la pila recursiva no desaparece por arte de magia: la variante iterativa también requiere memoria suficiente, pero permite controlar de manera explícita la representación de los pendientes.
 
-La pila de llamadas es un mecanismo de ejecución.
+### 14. La política de marcado en los recorridos iterativos
 
-Se relacionan porque un vértice activo suele estar `GRAY`, pero son estructuras conceptualmente distintas.
-
-### 28. Ciclos y DFS
-
-Considera:
-
-```text
-0 -> 1 -> 2
-^         |
-|         |
-+---------+
-```
-
-Existe un ciclo:
-
-```text
-0 -> 1 -> 2 -> 0
-```
-
-Cuando DFS llega a `2`, el vecino `0` ya no está `WHITE`.
-
-Por tanto, no hacemos otra llamada sobre `0` y evitamos recursión infinita.
-
-### 29. Arista hacia GRAY como indicio de ciclo dirigido
-
-En un grafo dirigido, si durante DFS desde `v` examinamos:
-
-```text
-v -> u
-```
-
-y `u` está `GRAY`, entonces `u` sigue activo.
-
-En el DFS recursivo básico esto puede interpretarse como una arista que regresa hacia un vértice del camino activo.
-
-Eso permite detectar un ciclo dirigido.
-
-Para esta semana basta con la idea:
-
-```text
-vecino GRAY
-    puede revelar ciclo
-```
-
-No necesitamos todavía clasificar formalmente todas las aristas.
-
-### 30. Lo que no estudiaremos sobre clasificación de aristas
-
-No se requiere aprender como contenido central:
-
-```text
-TREE
-BACKWARD
-FORWARD
-CROSS
-```
-
-Tampoco:
-
-```text
-dTime
-fTime
-intervalos activos
-```
-
-Estas ideas existen en desarrollos más avanzados de DFS.
-
-La Semana 12 utiliza solo lo necesario para comprender:
-
-```text
-WHITE
-GRAY
-BLACK
-profundidad
-retroceso
-componentes
-```
-
-### 31. Orden DFS y orden de vecinos
-
-DFS no tiene necesariamente un único orden concreto.
-
-Si:
-
-```text
-outEdges(0) = [1,2]
-```
-
-podemos entrar primero a `1`.
-
-Si:
-
-```text
-outEdges(0) = [2,1]
-```
-
-podemos entrar primero a `2`.
-
-Por tanto:
-
-```text
-ser DFS
-    no implica
-un orden único de vértices
-```
-
-### 32. El orden esperado del primer archivo
-
-El grafo de `Semana12_GrafoDFS0.java` contiene:
-
-```text
-0 -> 1
-0 -> 2
-1 -> 3
-2 -> 4
-4 -> 5
-```
-
-Con las listas en el orden construido, el ejemplo espera:
-
-```text
-[0, 1, 3, 2, 4, 5]
-```
-
-La salida depende de:
-
-```text
-estrategia DFS + orden de las listas de adyacencia
-```
-
-No debe memorizarse como definición universal de DFS.
-
-### 33. Traza conceptual del primer archivo
-
-Inicialmente:
-
-```text
-color = [WHITE, WHITE, WHITE, WHITE, WHITE, WHITE]
-order = []
-```
-
-Entramos a `0`:
-
-```text
-0 -> GRAY
-order = [0]
-```
-
-Primer vecino `1`:
-
-```text
-1 -> GRAY
-order = [0,1]
-```
-
-Desde `1` descubrimos `3`:
-
-```text
-3 -> GRAY
-order = [0,1,3]
-```
-
-`3` termina:
-
-```text
-3 -> BLACK
-```
-
-Después `1 -> BLACK`.
-
-Regresamos a `0` y continuamos con `2`, después `4` y `5`.
-
-Finalmente todos los alcanzables quedan `BLACK`.
-
-### 34. Correctitud local de `dfsVisit`
-
-Una forma sencilla de razonar sobre la función es:
-
-```text
-precondición:
-    vertex está WHITE
-
-action:
-    lo marca GRAY
-    procesa recursivamente sus vecinos WHITE
-    lo marca BLACK
-
-postcondición:
-    vertex queda completamente procesado
-    y los vértices descubiertos desde él
-    han sido visitados según DFS
-```
-
-El análisis completo puede ser más formal, pero esta formulación es suficiente para un curso inicial.
-
-### 35. Complejidad temporal de DFS
-
-Con lista de adyacencia:
-
-```text
-cada vértice se descubre una vez
-```
-
-porque solo se llama recursivamente sobre vértices `WHITE`.
-
-Además, cuando un vértice se procesa, recorremos su lista de vecinos.
-
-La suma de las longitudes de todas las listas es proporcional a `E` para un grafo dirigido, o a `2E` para la representación habitual de un grafo no dirigido.
-
-Por tanto:
-
-```text
-DFS -> O(V + E)
-```
-
-### 36. El mismo orden asintótico que BFS
-
-Semana 11:
-
-```text
-BFS -> O(V+E)
-```
-
-Semana 12:
-
-```text
-DFS -> O(V+E)
-```
-
-con listas de adyacencia.
-
-La diferencia está principalmente en:
-
-```text
-orden de exploración
-```
-
-no en el orden asintótico del recorrido completo.
-
-### 37. El costo depende de la representación del Graph
-
-Si utilizáramos una matriz de adyacencia y para cada vértice tuviéramos que revisar `V` posiciones para encontrar vecinos, un recorrido completo podría costar:
-
-```text
-O(V^2)
-```
-
-La idea de la Semana 11 continúa:
-
-```text
-algoritmo + representación = costo real
-```
-
-### 38. Espacio auxiliar del DFS recursivo
-
-El arreglo `color[]` utiliza:
-
-```text
-O(V)
-```
-
-La lista `order`, si se almacena, también puede crecer hasta `O(V)`.
-
-Además existe la pila de llamadas.
-
-En el peor caso puede alcanzar profundidad:
-
-```text
-O(V)
-```
-
-Por tanto, el espacio auxiliar se mantiene en:
-
-```text
-O(V)
-```
-
-### 39. Un caso de profundidad máxima
-
-Considera una cadena:
-
-```text
-0 -> 1 -> 2 -> 3 -> ... -> V-1
-```
-
-El DFS recursivo puede producir llamadas anidadas hasta `V` niveles.
-
-Este caso ayuda a comprender por qué la recursión consume pila proporcional a la profundidad del recorrido.
-
-### 40. Riesgo de `StackOverflowError`
-
-En grafos muy grandes o muy profundos, la pila de llamadas del lenguaje tiene capacidad finita.
-
-Una cadena suficientemente profunda puede producir:
-
-```text
-StackOverflowError
-```
-
-Esto no significa que DFS sea incorrecto.
-
-Significa que una representación recursiva del algoritmo puede chocar con límites prácticos de la pila de ejecución.
-
-Por eso también existe DFS iterativo.
-
-### 41. DFS iterativo
-
-La idea de profundidad puede implementarse sin recursión.
-
-En lugar de:
-
-```text
-call stack implícita
-```
-
-utilizamos:
-
-```text
-Stack explícita
-```
-
-En Java podemos usar:
-
-```java
-Deque<Integer> stack = new ArrayDeque<>();
-```
-
-y operar mediante:
-
-```java
-push(...)
-pop()
-```
-
-### 42. Por qué `Deque` puede representar Stack
-
-`Deque` permite operaciones en ambos extremos.
-
-Si utilizamos `push(x)` y `pop()` sobre el mismo extremo, obtenemos una política:
-
-```text
-LIFO
-```
-
-Por tanto:
-
-```text
-Deque
-    implementación disponible en Java
-
-Stack
-    comportamiento que estamos utilizando
-```
-
-### 43. DFS recursivo frente a DFS iterativo
-
-Podemos comparar:
-
-```text
-DFS recursivo
-
-pendientes
-    pila de llamadas
-
-avance
-    llamada recursiva
-
-retroceso
-    return
-```
-
-frente a:
-
-```text
-DFS iterativo
-
-pendientes
-    Deque usado como Stack
-
-avance
-    push
-
-siguiente pendiente
-    pop
-```
-
-Ambos explotan una política LIFO.
-
-### 44. El segundo archivo ya proporciona `markComponent(...)`
-
-`Semana12_Componentes1.java` contiene:
-
-```java
-static void markComponent(
-    Graph graph,
-    int source,
-    boolean[] seen)
-```
-
-Esta función utiliza:
-
-```java
-Deque<Integer> stack = new ArrayDeque<>();
-```
-
-y marca vértices alcanzables desde `source`.
-
-Su objetivo es utilizar un DFS iterativo para marcar una región alcanzable.
-
-### 45. `seen` vuelve a ser suficiente
-
-Para contar componentes conexas no necesitamos distinguir:
-
-```text
-activo
-```
-
-de:
-
-```text
-terminado
-```
-
-Solo necesitamos saber:
-
-```text
-¿este vértice ya pertenece a alguna componente que hemos marcado?
-```
-
-Por eso el segundo archivo vuelve a utilizar:
-
-```java
-boolean[] seen;
-```
-
-La necesidad lógica es nuevamente:
-
-```text
-pertenencia
-```
-
-### 46. Dos representaciones de estado para dos problemas
-
-Primer archivo:
-
-```text
-byte[] color
-```
-
-porque queremos distinguir:
-
-```text
-WHITE
-GRAY
-BLACK
-```
-
-Segundo archivo:
-
-```text
-boolean[] seen
-```
-
-porque solo necesitamos distinguir:
-
-```text
-no marcado
-marcado
-```
-
-La representación auxiliar cambia porque cambia la información requerida.
-
-### 47. Una diferencia importante del DFS iterativo proporcionado
-
-`markComponent(...)` hace conceptualmente:
+`markComponent` del archivo `Semana12_Componentes1.java` usa una pila de identificadores y marca al retirar. Su objetivo es encontrar los alcanzables, no registrar todos los eventos de un DFS recursivo.
 
 ```text
 push(source)
 
-mientras stack no esté vacía:
+mientras la pila no esté vacía
     vertex = pop()
-
-    si ya está visto:
-        continuar
-
-    marcar visto
-
-    insertar vecinos no vistos
+    si vertex ya está visto, continuar
+    marcar vertex como visto
+    insertar los vecinos no vistos
 ```
 
-Es decir:
+Un vértice puede insertarse varias veces antes de su primera extracción. La condición `if (seen[vertex]) continue;` evita expandirlo nuevamente.
+
+| Variante | Política | Orden de descubrimiento con respecto al DFS recursivo | Espacio de la pila |
+|---|---|---|---|
+| A | marcar al retirar; insertar vecinos en orden inverso | coincide para las mismas listas y origen | O(1 + E) |
+| B (`markComponent`) | marcar al retirar; insertar en orden directo | puede diferir; equivale al DFS con vecinos en orden inverso | O(1 + E) |
+| C | marcar al insertar todos los vecinos pendientes | no garantiza un orden ni un árbol DFS válidos | O(V) |
+| D | pila de marcos; marcar al entrar y explorar un vecino a la vez | reproduce descubrimiento, finalización y retroceso | O(V) |
+
+La variante A reproduce el **preorden** recursivo: apilar en orden inverso deja al primer vecino en el tope; las entradas de los vecinos posteriores quedan pendientes hasta que termine esa rama, y se descartan si ya fueron descubiertas. Esto no significa que la pila de identificadores sea idéntica a la pila de llamadas, ni que proporcione automáticamente los eventos de finalización.
+
+#### 14.1. Contraejemplo al marcado anticipado
+
+Considera las listas de un grafo dirigido:
 
 ```text
-marca al retirar
+0: [1, 2]
+1: [2, 3]
+2: []
+3: []
 ```
 
-y no necesariamente:
+| Algoritmo | Orden de procesamiento (registro al retirar en A, B y C) |
+|---|---|
+| DFS recursivo | `[0, 1, 2, 3]` |
+| Variante A | `[0, 1, 2, 3]` |
+| Variante B | `[0, 2, 1, 3]` |
+| Variante C, inserción en orden inverso | `[0, 1, 3, 2]` |
+| Variante D | `[0, 1, 2, 3]` |
 
-```text
-marca al insertar
-```
+En C se marcan `1` y `2` al apilarlos desde `0`. Cuando se procesa `1`, el vértice `2` ya está marcado, por lo que se omite su exploración desde `1`. Además, en C el marcado y el registro de procesamiento son eventos diferentes: su orden de marcado puede diferir del de extracción. El resultado no reproduce el DFS recursivo con esas listas.
 
-como hicimos en BFS.
+En un triángulo no dirigido, si se asigna como padre al vértice que apila por primera vez a cada vecino, C puede asignar a `1` y `2` como hijos de `0`, aunque exista una arista entre `1` y `2`. Ese árbol no es un árbol DFS del triángulo: un DFS debe profundizar por uno de los vecinos hasta descubrir al otro antes de regresar al origen.
 
-### 48. Consecuencia de marcar al retirar
+C sigue siendo un algoritmo válido de alcanzabilidad y de marcado de componentes. El problema no es marcar al insertar en sí, sino marcar anticipadamente todos los vecinos sin conservar el estado de exploración.
 
-Supongamos que dos vértices pendientes pueden apuntar a un mismo vecino todavía no procesado.
+#### 14.2. DFS iterativo fiel con marcos
 
-Ese vecino podría ser insertado más de una vez antes de su primer `pop`.
+Un marco almacena el vértice y la posición (o un iterador) del próximo vecino por examinar. Se marca al entrar, se apila un solo vecino nuevo y se suspende el marco actual hasta que termine la exploración de ese vecino. Cuando no quedan vecinos, se marca `BLACK` y se retira el marco. De esta forma se reproducen los eventos de entrada, salida y retroceso del algoritmo recursivo.
 
-Después de la primera extracción:
+El invariante es que los marcos de la pila forman el camino activo y cada marco conserva exactamente el punto del recorrido de adyacencias en el que se reanudará. Con listas indexables de acceso constante, o iteradores adecuados, cada entrada se examina una vez y se conserva la complejidad temporal lineal. Cada vértice tiene como máximo un marco activo; la pila requiere O(V) espacio. Esta variante es una ampliación conceptual y no reemplaza `markComponent` en la actividad.
 
-```text
-seen[v] = true
-```
+#### 14.3. Espacio de la pila con duplicados
 
-y una extracción duplicada posterior será descartada por:
+En A y B, cada entrada de adyacencia examinada puede generar a lo más un `push`, además del `push` inicial. En un recorrido completo, hay O(1 + E) inserciones y extracciones en un grafo no vacío; con V vértices y listas de adyacencia, el costo temporal total es O(V + E). La pila puede contener muchos identificadores repetidos y alcanzar Θ(E) entradas en familias de grafos densos.
 
-```java
-if (seen[vertex]) continue;
-```
+Para el grafo completo no dirigido Kₙ, con n ≥ 2 y la variante B, las alturas máximas de la pila son:
 
-La implementación sigue evitando reprocesar completamente el vértice.
+| n | E | Máximo de entradas |
+|---:|---:|---:|
+| 5 | 10 | 7 |
+| 10 | 45 | 37 |
+| 20 | 190 | 172 |
+| 40 | 780 | 742 |
 
-### 49. Correctitud frente a inserciones redundantes
+La tabla puede deducirse matemáticamente, no solo observarse con un experimento. Antes de expandir el k-ésimo vértice nuevo, la pila contiene al menos un identificador no expandido. En Kₙ, tras expandirlo, se agregan los n-k vértices todavía no vistos. Mientras k < n, el tope después de la expansión es un vértice nuevo, por lo que no se descarta ningún duplicado antes de descubrir el último vértice. Así, si Sₖ es el tamaño de la pila inmediatamente después de la k-ésima expansión:
 
-Esta variante permite distinguir:
+**S₀ = 1;    Sₖ = Sₖ₋₁ − 1 + (n − k).**
 
-```text
-procesar un vértice varias veces
-```
+La variación es n-k-1; es positiva hasta k=n-2, cero en k=n-1 y negativa en k=n. El máximo es:
 
-de:
+**Sₘₐₓ = 1 + [(n − 1)(n − 2)] / 2.**
 
-```text
-insertar el mismo id varias veces en la pila
-```
+Como E=n(n-1)/2, se obtiene Sₘₐₓ = Θ(E) para esta familia cuando n crece. El arreglo de visitados ocupa Θ(V); el espacio auxiliar total de A y B está acotado por O(V+E) y esa cota se alcanza en familias densas. Para un grafo sin aristas pero con un origen válido, la pila contiene una entrada inicialmente, de ahí el término 1 en O(1+E).
 
-El primero se evita.
+**Conclusión:** una política que evita duplicados puede reducir memoria, pero debe respetar la especificación requerida. No confundamos correctitud de alcanzabilidad, fidelidad al DFS y eficiencia espacial.
 
-El segundo puede ocurrir.
+### 15. Del recorrido desde source al recorrido de todo el grafo
 
-Por tanto:
-
-```text
-correctitud
-    puede mantenerse
-
-cantidad de operaciones auxiliares
-    puede variar según la política de marcado
-```
-
-### 50. Otra variante: marcar al insertar
-
-También podríamos diseñar un DFS iterativo que marque en el momento de `push`.
-
-Eso puede evitar inserciones duplicadas.
-
-Pero no necesitamos modificar el archivo actual para comprender el concepto.
-
-Lo importante es saber qué invariante mantiene realmente cada implementación.
-
-### 51. El orden del DFS iterativo puede diferir del recursivo
-
-Supongamos:
-
-```text
-outEdges(0) = [1,2,3]
-```
-
-El DFS recursivo puede procesar `1` primero.
-
-Una pila explícita que haga:
-
-```text
-push(1)
-push(2)
-push(3)
-```
-
-dejará `3` en el tope.
-
-Entonces podría procesar `3` primero.
-
-Por tanto:
-
-```text
-mismo concepto DFS
-```
-
-no implica necesariamente:
-
-```text
-mismo orden exacto
-```
-
-### 52. Cómo igualar un orden recursivo con una pila explícita
-
-Si deseamos que una pila explícita procese vecinos en el mismo orden que una versión recursiva, puede ser necesario insertarlos en orden inverso.
-
-Si queremos procesar:
-
-```text
-1
-2
-3
-```
-
-podemos hacer:
-
-```text
-push(3)
-push(2)
-push(1)
-```
-
-para que:
-
-```text
-pop() -> 1
-```
-
-primero.
-
-Esta es una aplicación directa de LIFO.
-
-### 53. Del recorrido desde `source` al recorrido de todo el grafo
-
-Hasta ahora preguntábamos:
-
-```text
-desde source, ¿qué vértices son alcanzables?
-```
-
-Pero un grafo puede tener varias regiones desconectadas.
-
-Por ejemplo:
+Hasta ahora preguntábamos qué vértices son alcanzables desde `source`. Pero un grafo puede tener varias regiones desconectadas.
 
 ```text
 0 -- 1 -- 2
@@ -1542,481 +352,149 @@ Por ejemplo:
 7
 ```
 
-Desde `0` no alcanzamos `3`, `4`, `5`, `6` ni `7`.
+Desde `0` no alcanzamos `3`, `4`, `5`, `6` ni `7`. Un solo DFS no basta para recorrer todo el grafo. En `Semana12_Componentes1.java` trabajamos con `addUndirectedEdge(a, b)`, que almacena la arista lógica `a -- b` simétricamente. En un grafo no dirigido, si existe un camino de `u` a `v`, existe también uno de `v` a `u`, porque cada arista está en las dos direcciones. Por eso hablamos de conectividad mutua dentro de una misma región.
 
-Un solo DFS no basta para recorrer todo el grafo.
+### 16. Componente conexa
 
-### 54. Grafo no dirigido y alcanzabilidad mutua
+En un grafo no dirigido, una **componente conexa** es un conjunto **maximal respecto de la inclusión** de vértices conectados entre sí mediante caminos. En el grafo anterior las componentes son `{0, 1, 2}`, `{3, 4}`, `{5, 6}` y `{7}`. Maximal significa que no se puede agregar ningún otro vértice manteniendo la conectividad. No significa que tenga cardinalidad máxima: componentes de tamaños diferentes pueden ser maximales. Si `{0, 1}` está conectado pero `2` también está conectado con `1`, entonces `{0, 1}` no es una componente, la componente es `{0, 1, 2}`. Un vértice aislado, como `7`, también forma una componente por sí solo.
 
-En el segundo archivo trabajamos con:
+El conjunto de vértices alcanzables desde `v` es exactamente la componente de `v`. Cualquier par de vértices alcanzables desde `v` queda conectado a través de `v`, gracias a la simetría, y cualquier vértice conectado con uno de ellos es alcanzable desde `v`, así que el conjunto es maximal. Si `seen` representa una unión de componentes ya marcadas, una llamada a `markComponent(graph, v, seen)` desde un vértice no visto marca exactamente su componente, que es nueva. Esta hipótesis es esencial: con un arreglo `seen` arbitrario, un vértice previamente marcado podría bloquear el acceso a otros alcanzables.
 
-```java
-addUndirectedEdge(a, b)
-```
+### 17. Contar componentes
 
-La arista lógica:
-
-```text
-a -- b
-```
-
-se almacena simétricamente.
-
-En un grafo no dirigido, si existe un camino de `u` a `v`, también puede recorrerse en sentido inverso.
-
-Por eso hablamos de conectividad mutua dentro de una misma región.
-
-### 55. Componente conexa
-
-En un grafo no dirigido, una componente conexa es un conjunto máximo de vértices conectados mediante caminos.
-
-En:
-
-```text
-0 -- 1 -- 2
-
-3 -- 4
-
-5 -- 6
-
-7
-```
-
-las componentes son:
-
-```text
-{0,1,2}
-{3,4}
-{5,6}
-{7}
-```
-
-### 56. Qué significa máximo
-
-Si:
-
-```text
-{0,1}
-```
-
-está conectado, pero `2` también está conectado con `1`, entonces `{0,1}` no es una componente máxima.
-
-La componente es:
-
-```text
-{0,1,2}
-```
-
-porque incluye toda la región alcanzable conectada.
-
-### 57. Un vértice aislado es una componente
-
-El vértice `7`, aunque no tenga aristas, sigue formando una componente por sí solo.
-
-Por tanto:
-
-```text
-{7}
-```
-
-es una componente conexa.
-
-El segundo archivo incluye deliberadamente un vértice aislado para reforzar esta idea.
-
-### 58. `markComponent(...)` descubre exactamente una componente
-
-Supongamos que:
-
-```text
-seen[v] == false
-```
-
-y llamamos:
-
-```text
-markComponent(graph, v, seen)
-```
-
-La función recorre todos los vértices alcanzables desde `v`.
-
-En un grafo no dirigido, esos vértices constituyen exactamente la componente que contiene `v`.
-
-Por tanto:
-
-```text
-una llamada nueva a markComponent
-    ->
-una componente nueva
-```
-
-Este es el invariante central del segundo archivo.
-
-### 59. El problema de contar componentes
-
-Queremos implementar conceptualmente:
+Queremos `static int countConnectedComponents(Graph graph)`, y no conocemos de antemano dónde comienza cada componente. El método recorre los vértices `0..V-1` y usa `seen` como memoria global. La implementación corresponde a la actividad.
 
 ```java
-static int countConnectedComponents(Graph graph)
+static int countConnectedComponents(Graph graph) {
+    // TODO: devolver el número de componentes conexas
+    // del grafo no dirigido, reutilizando markComponent.
+    throw new UnsupportedOperationException("TODO: implementar el método countConnectedComponents");
+}
 ```
 
-No necesitamos conocer de antemano dónde comienza cada componente.
+Para componentes basta `boolean[] seen`, porque solo necesitamos saber si un vértice ya pertenece a una componente marcada, no distinguir activo de terminado. La representación auxiliar cambia porque cambia la información requerida, `byte[] color` en el primer archivo y `boolean[] seen` en el segundo.
 
-Podemos recorrer:
+El invariante del bucle exterior es el siguiente. Antes de examinar el vértice `v`, `seen` representa exactamente la unión de las componentes que contienen al menos un identificador menor que `v`; `components` cuenta exactamente esas componentes.
 
-```text
-v = 0..V-1
-```
+**Inicialización:** para `v = 0`, ninguna componente ha sido contada y todas las entradas de `seen` son falsas.
 
-y utilizar `seen` como memoria global.
+**Preservación:** `markComponent` inicia un recorrido desde un vértice no marcado. Cada nueva expansión marca un alcanzable y examina todos sus vecinos; los vecinos no marcados quedan pendientes en la pila. Al vaciarse la pila no puede quedar una arista que salga de la región recién marcada hacia un alcanzable no marcado. Como las componentes previamente marcadas están cerradas bajo alcanzabilidad, el recorrido marca exactamente la nueva componente, sin modificar las anteriores. Cada vértice se expande a lo más una vez y hay un número finito de entradas de adyacencia, por lo que el recorrido termina. El contador aumenta una sola vez. Si `v` ya estaba marcado, no es necesaria ninguna modificación.
 
-### 60. Esquema conceptual de `countConnectedComponents`
+**Terminación:** el bucle exterior tiene V iteraciones. Al terminar, todas las componentes contienen algún identificador examinado, por lo que todas fueron contadas exactamente una vez.
 
-La idea es:
+La unidad que se cuenta es un nuevo recorrido iniciado, no un vértice encontrado. Sea el grafo de la sección 15, con aristas `0-1`, `1-2`, `3-4` y `5-6`.
 
-```text
-seen = false para todos
-components = 0
+| `v` | `seen[v]` al llegar | Acción | `components` | Vértices marcados |
+|---|---|---|---|---|
+| 0 | `false` | inicia una componente | 1 | `{0, 1, 2}` |
+| 1 | `true` | ninguna | 1 | |
+| 2 | `true` | ninguna | 1 | |
+| 3 | `false` | inicia una componente | 2 | `{3, 4}` |
+| 4 | `true` | ninguna | 2 | |
+| 5 | `false` | inicia una componente | 3 | `{5, 6}` |
+| 6 | `true` | ninguna | 3 | |
+| 7 | `false` | inicia una componente | 4 | `{7}` |
 
-para cada vértice v:
-    si v no está visto:
-        components++
-        markComponent(v)
-```
+El resultado es 4.
 
-Cada nueva llamada marca una región completa.
+### 18. Costo de contar componentes, análisis acumulado
 
-Los siguientes vértices de esa misma región aparecerán luego con `seen == true` y no aumentarán el contador.
+No debemos multiplicar el número de llamadas por el costo de recorrer
+todo el grafo, porque todas comparten `seen` y procesan regiones disjuntas.
 
-### 61. Por qué no incrementamos por cada vértice
+Sea k el número de componentes conexas de un grafo no dirigido,
+Vᵢ la cantidad de vértices y Eᵢ la cantidad de aristas de la
+componente i.
 
-Considera:
+La inicialización del arreglo y el bucle exterior cuestan Θ(V)
+para un grafo no vacío.
 
-```text
-{0,1,2}
-```
+Cada llamada a `markComponent` expande una vez cada vértice de su
+componente y examina sus adyacencias. Aunque haya inserciones
+redundantes, cada una procede de una entrada de adyacencia examinada,
+más la inserción inicial por componente.
 
-como una componente.
+Por tanto, el costo de procesar la componente i es:
 
-Cuando llegamos a `0`:
+**Tᵢ = Θ(Vᵢ + Eᵢ)**
 
-```text
-seen[0] == false
-```
+Como las componentes forman una partición de los vértices y las aristas,
+se cumple:
 
-por tanto incrementamos el contador y `markComponent(0)` marca `0`, `1` y `2`.
+**∑ (i = 1,…,k) Vᵢ = V**
 
-Cuando el bucle llega después a `1` o `2`, ya están vistos.
+**∑ (i = 1,…,k) Eᵢ = E**
 
-La unidad contada es:
+El costo total del algoritmo es:
 
-```text
-nuevo recorrido iniciado
-```
+**T(V, E) = Θ(V) + ∑ (i = 1,…,k) Θ(Vᵢ + Eᵢ)**
 
-no:
+Utilizando cotas uniformes para el costo de procesar cada componente:
 
-```text
-vértice encontrado
-```
+**T(V, E) = Θ(V + ∑ (i = 1,…,k) Vᵢ + ∑ (i = 1,…,k) Eᵢ)**
 
-### 62. Invariante del bucle exterior
+Sustituyendo las sumatorias:
 
-Antes de examinar un vértice `v` en el bucle exterior podemos pensar:
+**T(V, E) = Θ(V + V + E)**
 
-```text
-seen
-    contiene los vértices de todas
-    las componentes ya descubiertas
+Finalmente, para grafos no vacíos:
 
-components
-    cuenta exactamente esas componentes
-```
+**T(V, E) = Θ(V + E)**
 
-Entonces existen dos casos.
+Para el grafo vacío, el resultado es 0 con costo constante.
+Una expresión que incluye también este caso es:
 
-```text
-seen[v] == true
-    v pertenece a una componente ya contada
-```
+**T(V, E) = Θ(1 + V + E)**
 
-o:
+No se necesitan hipótesis probabilísticas sobre el grafo. Se trata de
+un análisis agregado del trabajo total, relacionado con la amortización
+estudiada en las semanas 1 y 9, no de un análisis de caso promedio.
 
-```text
-seen[v] == false
-    v pertenece a una componente todavía no contada
-```
+#### Complejidad espacial
 
-Este invariante explica el algoritmo.
+El arreglo `seen` ocupa espacio proporcional al número de vértices:
 
-### 63. Traza del segundo archivo
+**S_seen = Θ(V)**
 
-El grafo contiene:
+La pila de la variante B puede contener entradas redundantes y alcanzar:
 
-```text
-{0,1,2}
-{3,4}
-{5,6}
-{7}
-```
+**S_stack = O(1 + E)**
 
-Inicialmente:
+Por tanto, el espacio auxiliar total satisface:
 
-```text
-components = 0
-seen = todos false
-```
+**S_aux = O(1 + V + E)**
 
-En `v = 0` iniciamos una componente y quedan vistos `0`, `1` y `2`.
+Esta cota es ajustada en determinadas familias de grafos densos,
+como los grafos completos.
 
-En `v = 3` iniciamos la segunda y quedan vistos `3` y `4`.
+Si se utiliza un recorrido que marca al insertar todos los vecinos
+(para determinar alcanzabilidad), o un DFS iterativo mediante marcos
+de ejecución, basta un espacio auxiliar de:
 
-En `v = 5` iniciamos la tercera y quedan vistos `5` y `6`.
+**S_aux = O(1 + V)**
 
-Finalmente `7` sigue no visto, por lo que inicia la cuarta.
+No es necesario modificar el archivo de la semana para estudiar
+conceptualmente estas alternativas.
 
-Resultado:
+### 19. Componentes con BFS, árbol DFS y parent
 
-```text
-4
-```
+Una componente conexa no pertenece exclusivamente a DFS. Si en el bucle exterior se usa un BFS en lugar de `markComponent`, también se marca la componente completa. La propiedad buscada, componente conexa, y el recorrido elegido, BFS o DFS, son decisiones distintas. La Semana 12 usa DFS porque quiere consolidarlo y mostrar una aplicación natural. El patrón de recorrer todos los vértices e iniciar un nuevo recorrido desde uno no descubierto aparecerá en otros algoritmos.
 
-### 64. Por qué varias llamadas DFS no producen `O(V(V+E))`
+Cuando DFS descubre un vértice nuevo desde otro, podemos imaginar la relación padre-hijo. Las aristas responsables de nuevos descubrimientos forman un **árbol DFS** dentro de la región alcanzada, y varios DFS en un grafo con varias componentes forman un **bosque DFS**. Un arreglo `parent[]` con `parent[v] = u` permitiría reconstruir ese árbol. Los archivos de la semana no lo necesitan, es una ampliación y no un requisito.
 
-Una primera impresión incorrecta puede ser:
+### 20. BFS y DFS responden preguntas distintas
 
-```text
-si llamamos DFS varias veces, repetimos O(V+E) muchas veces
-```
+Con la misma lista de adyacencia se pueden ejecutar ambos algoritmos. Para decidir si `v` es alcanzable desde `source`, ambos sirven, con costo `O(V + E)` en el peor caso. La elección depende de lo que queramos obtener además.
 
-Pero no ocurre así.
+| Pregunta | Recorrido adecuado |
+|---|---|
+| ¿es `v` alcanzable desde `source`? | BFS o DFS |
+| ¿cuántas aristas separan `source` de `v`, en grafos no ponderados? | BFS |
+| ¿cuántas componentes conexas hay? | BFS o DFS |
+| ¿hay un ciclo dirigido? | bosque DFS, con tres estados (para cubrir todo el grafo) |
+| ¿cuál es la estructura de exploración activa y el retroceso? | DFS |
 
-El arreglo global `seen` impide volver a expandir componentes ya procesadas.
-
-A lo largo de todas las llamadas, cada vértice y sus adyacencias se procesan como parte de una sola región nueva.
-
-Por tanto, el trabajo total sigue siendo:
-
-```text
-O(V+E)
-```
-
-### 65. Análisis global frente a análisis por llamada
-
-No debemos hacer:
-
-```text
-número de llamadas x peor costo aislado de una llamada
-```
-
-si las llamadas no trabajan sobre entradas independientes.
-
-Aquí comparten `seen` y cada llamada procesa una parte distinta del grafo.
-
-La suma de todo el trabajo es lineal en la representación completa.
-
-### 66. Complejidad de `countConnectedComponents`
-
-El bucle exterior visita `V` identificadores:
-
-```text
-O(V)
-```
-
-La suma de todas las exploraciones `markComponent` procesa vértices y aristas en:
-
-```text
-O(V+E)
-```
-
-Por tanto:
-
-```text
-countConnectedComponents -> O(V+E)
-```
-
-con listas de adyacencia.
-
-### 67. Espacio auxiliar para componentes
-
-Necesitamos:
-
-```text
-seen -> O(V)
-```
-
-y una pila explícita.
-
-En la variante proporcionada pueden existir inserciones repetidas antes de que un vértice sea marcado.
-
-Para esta semana interesa conservar la idea global:
-
-```text
-estado de visitados + estructura de pendientes
-```
-
-sin convertir el análisis fino del tamaño exacto de la pila en el objetivo principal.
-
-### 68. BFS también puede marcar una componente
-
-Una componente conexa no pertenece exclusivamente a DFS.
-
-Podemos hacer:
-
-```text
-si !seen[v]:
-    components++
-    BFS(v)
-```
-
-y también marcaríamos la componente completa de `v`.
-
-Por tanto:
-
-```text
-propiedad buscada
-    componente conexa
-
-recorrido elegido
-    BFS o DFS
-```
-
-son decisiones distintas.
-
-### 69. Por qué estudiar componentes con DFS
-
-Porque Semana 12 quiere consolidar DFS y mostrar una aplicación natural.
-
-Además, el patrón:
-
-```text
-recorrer todos los vértices
-
-si uno no está descubierto:
-    iniciar un nuevo recorrido
-```
-
-es una idea general que aparecerá en otros algoritmos.
-
-### 70. Árbol DFS y bosque DFS
-
-Cuando DFS descubre un vértice nuevo desde otro vértice, podemos imaginar una relación:
-
-```text
-padre -> hijo descubierto
-```
-
-Las aristas responsables de nuevos descubrimientos forman un árbol de recorrido dentro de la región alcanzada.
-
-Si el grafo tiene varias componentes y empezamos varios DFS, obtenemos varios árboles.
-
-Conceptualmente:
-
-```text
-varios árboles DFS -> bosque DFS
-```
-
-Para esta semana esta es una interpretación útil, no una estructura adicional que debamos implementar.
-
-### 71. `parent[]` como ampliación conceptual
-
-Podríamos mantener:
-
-```java
-int[] parent;
-```
-
-y cuando descubrimos `v` desde `u` registrar:
-
-```text
-parent[v] = u
-```
-
-Eso permitiría reconstruir el árbol DFS.
-
-Sin embargo, los archivos actuales no necesitan `parent[]`.
-
-Por tanto, debe considerarse una ampliación, no requisito central.
-
-### 72. BFS y DFS responden preguntas diferentes con el mismo Graph
-
-Con una lista de adyacencia podemos ejecutar ambos algoritmos.
-
-```text
-Graph
-    misma representación
-```
-
-pero:
-
-```text
-BFS
-    Queue
-    niveles
-    distancia mínima no ponderada
-```
-
-mientras:
-
-```text
-DFS
-    Stack/recursión
-    profundidad
-    estructura activa de llamadas
-```
-
-El Graph no cambia.
-
-La política del algoritmo sí.
-
-### 73. Alcanzabilidad con BFS o DFS
-
-Para responder:
-
-```text
-¿v es alcanzable desde source?
-```
-
-BFS y DFS pueden servir.
-
-Ambos visitan los vértices alcanzables si se ejecutan correctamente.
-
-Con listas de adyacencia:
-
-```text
-O(V+E)
-```
-
-en el peor caso de recorrido completo.
-
-La elección depende de lo que queramos obtener además de alcanzabilidad.
-
-### 74. BFS para distancia, DFS para estructura de exploración
-
-BFS tiene una propiedad especial:
-
-```text
-procesa por niveles
-```
-
-y por eso permite obtener directamente distancia mínima en número de aristas.
-
-DFS no ofrece esa garantía.
-
-Un DFS puede encontrar primero un camino largo aunque exista otro más corto.
-
-Por tanto:
-
-```text
-alcanzabilidad
-    BFS o DFS
-
-distancia mínima no ponderada
-    BFS
-```
-
-### 75. DFS no significa camino más corto
-
-Considera:
+DFS no garantiza encontrar el camino más corto. Sea el grafo `0 -> 1 -> 2 -> 3` con la arista adicional `0 -> 3`, y `outEdges(0) = [1, 3]`.
 
 ```text
 0 -> 1 -> 2 -> 3
@@ -2024,456 +502,113 @@ Considera:
 +-----------> 3
 ```
 
-Un DFS que explore primero la cadena puede encontrar un camino de tres aristas.
+DFS entra primero a `1`, luego a `2`, y descubre `3` por la cadena, a tres aristas de `0`. Pero existe la arista `0 -> 3`, de una sola arista. El primer camino hallado por DFS no implica camino mínimo, y esa es una propiedad de BFS en grafos no ponderados.
 
-Pero existe `0 -> 3` de una sola arista.
+### 21. Casos borde y vectores de prueba
 
-Por tanto:
+Una implementación correcta no debe funcionar solo con el ejemplo principal. Para `dfsOrder`, con listas en el orden en que se agregan las aristas, los resultados son los siguientes.
 
-```text
-primer camino hallado por DFS
-```
+| Caso | `dfsOrder` |
+|---|---|
+| grafo del archivo, `0 -> 1`, `0 -> 2`, `1 -> 3`, `2 -> 4`, `4 -> 5`, desde 0 | `[0, 1, 3, 2, 4, 5]` |
+| el mismo grafo con `0 -> 2` agregada antes que `0 -> 1` | `[0, 2, 4, 5, 1, 3]` |
+| el mismo grafo desde 3, vértice sin aristas salientes | `[3]` |
+| un solo vértice | `[0]` |
+| origen aislado, `n = 3` y solo la arista `1 -> 2` | `[0]` |
+| ciclo `0 -> 1 -> 2 -> 0` desde 0 | `[0, 1, 2]` |
+| rombo dirigido `0 -> 1`, `0 -> 2`, `1 -> 3`, `2 -> 3` desde 0 | `[0, 1, 3, 2]` |
+| grafo desconectado, `0 -> 1` y `2 -> 3`, desde 0 | `[0, 1]` |
+| cadena `0 -> 1 -> 2 -> 3` con `0 -> 3` y `outEdges(0) = [1, 3]` | `[0, 1, 2, 3]` |
+| `source` fuera de rango | fuera del contrato; el archivo no valida explícitamente el origen y el acceso al arreglo produce una excepción de índice en la implementación completada |
 
-no implica:
+Para `countConnectedComponents`, sobre grafos no dirigidos.
 
-```text
-camino mínimo
-```
+| Caso | Resultado |
+|---|---|
+| grafo vacío, 0 vértices | 0 |
+| un solo vértice | 1 |
+| cinco vértices aislados | 5 |
+| cadena conectada `0-1-2-3` | 1 |
+| grafo de la sección 15, ocho vértices | 4 |
+| el mismo grafo con la arista `2-3` agregada | 3 |
+| triángulo `0-1-2` y arista `3-4`, componente con ciclo | 2 |
+| grafo completo de cuatro vértices | 1 |
+| un vértice con una arista a sí mismo | 1 |
 
-Esta diferencia debe quedar clara después de Semana 11.
+Agregar una arista entre dos componentes distintas reduce el contador en uno. Para verificar `dfsVisit` conviene comprobar que `source` aparece primero, que un ciclo termina, que todo vértice alcanzable aparece, que un vértice no alcanzable queda fuera, que el orden sigue las listas de adyacencia, que todos los alcanzados terminan `BLACK`, y que ningún vértice se agrega dos veces a `order`.
 
-### 76. Errores conceptuales frecuentes
+### 22. Errores conceptuales frecuentes
 
-#### Error 1
+| Error | Corrección |
+|---|---|
+| "DFS usa `Queue`" | DFS usa LIFO, mediante recursión o `Stack` explícita |
+| "una pila explícita siempre produce un DFS" | una pila por sí sola no basta; marcar todos los vecinos anticipadamente no garantiza un DFS fiel; los marcos permiten marcar al entrar |
+| "el DFS iterativo siempre produce el mismo orden que el recursivo" | con inserción en orden directo puede diferir. Con orden inverso y marcado al retirar, coincide el orden de descubrimiento |
+| "el DFS iterativo usa `O(V)` de espacio" | con marcado al retirar la pila puede alcanzar Θ(E) entradas en familias densas |
+| "`GRAY` significa visitado completamente" | descubierto y todavía activo |
+| "`BLACK` significa no visitado" | procesamiento terminado |
+| "hay que llamar recursivamente a todos los vecinos" | solo a los vecinos `WHITE` |
+| "un ciclo hace que DFS nunca termine" | el estado evita volver a iniciar DFS sobre vértices ya descubiertos |
+| "una arista hacia un vértice ya visto es un ciclo" | una arista hacia `GRAY` prueba un ciclo dirigido; una hacia `BLACK` no basta para inferirlo |
+| "en un grafo no dirigido, un vecino `GRAY` indica ciclo" | la arista hacia el padre no prueba un ciclo en un grafo no dirigido simple |
+| "orden de descubrimiento igual al de finalización" | pueden ser distintos |
+| "DFS produce un único orden independiente de las adyacencias" | depende también del orden de las adyacencias |
+| "una componente conexa necesita al menos dos vértices" | un vértice aislado también es una componente |
+| "`components` aumenta por cada vértice" | aumenta por cada nuevo recorrido iniciado desde un vértice no visto |
+| "varias llamadas DFS implican `O(V(V + E))`" | `seen` evita repetir componentes y el costo acumulado es `O(V + E)` |
+| "solo DFS puede encontrar componentes" | BFS también puede marcar una componente completa |
+| "DFS encuentra la distancia mínima" | esa es una propiedad de BFS en grafos no ponderados |
+| "WHITE, GRAY y BLACK son propiedades del `Graph`" | son estado auxiliar del recorrido |
 
-```text
-DFS usa Queue
-```
+### 23. Dos patrones generales y puente
 
-Corrección:
+La Semana 12 refuerza dos patrones. El primero es que la colección de pendientes y la regla para elegir el siguiente elemento pueden determinar el comportamiento de un algoritmo completo.
 
-```text
-DFS utiliza política LIFO mediante recursión o Stack explícita
-```
+| ADT auxiliar | Política | Algoritmo |
+|---|---|---|
+| `Queue` | FIFO, procesa lo más antiguo | BFS, Semana 11 |
+| `Stack` | LIFO, procesa lo más reciente | DFS, Semana 12 |
+| `Priority Queue` | según prioridad | recorridos que eligen el siguiente por costo o prioridad |
 
-#### Error 2
+Esta observación conecta estructuras de datos con diseño de algoritmos. El segundo patrón es el análisis acumulado de la sección 18, la complejidad depende de cuánto trabajo nuevo realiza realmente cada etapa. La Semana 12 deja disponibles el `Graph`, la representación de vecinos, el estado de visitado, los dos recorridos básicos y las componentes, que son las piezas sobre las que se pueden construir los algoritmos de grafos siguientes.
 
-```text
-GRAY significa visitado completamente
-```
+### 24. Síntesis y alcance
 
-Corrección:
-
-```text
-GRAY significa descubierto y todavía activo
-```
-
-#### Error 3
-
-```text
-BLACK significa no visitado
-```
-
-Corrección:
-
-```text
-BLACK significa procesamiento terminado
-```
-
-#### Error 4
-
-```text
-hay que llamar recursivamente a todos los vecinos
-```
-
-Corrección:
-
-```text
-solo a vecinos WHITE
-```
-
-#### Error 5
-
-```text
-un ciclo hace que DFS nunca termine
-```
-
-Corrección:
+La Semana 12 conserva `Graph` y la lista de adyacencia y cambia la política de recorrido. BFS usa FIFO y explora por niveles. DFS usa LIFO, mediante recursión o una pila explícita, y profundiza una rama antes de regresar. `WHITE`, `GRAY` y `BLACK` representan estado auxiliar del recorrido, con transición monótona `WHITE -> GRAY -> BLACK`. La demostración de correctitud combina los invariantes del camino activo, del cierre y de unicidad con un argumento de alcanzabilidad y terminación. Así se justifica que DFS visita exactamente los alcanzables, sin duplicados. La distinción entre `GRAY` y `BLACK` permite detectar ciclos dirigidos sin falsos positivos; para cubrir todo el grafo se requiere un bosque DFS.
 
 ```text
-el estado evita volver a iniciar DFS sobre vértices ya descubiertos
-```
-
-#### Error 6
-
-```text
-orden de descubrimiento = orden de finalización
-```
-
-Corrección:
-
-```text
-pueden ser distintos
-```
-
-#### Error 7
-
-```text
-DFS siempre produce un único orden
-```
-
-Corrección:
-
-```text
-el orden depende también del orden de las adyacencias
-```
-
-#### Error 8
-
-```text
-DFS iterativo siempre produce el mismo orden que DFS recursivo
-```
-
-Corrección:
-
-```text
-LIFO puede invertir el efecto del orden en que se hacen push
-```
-
-#### Error 9
-
-```text
-una componente conexa necesita al menos dos vértices
-```
-
-Corrección:
-
-```text
-un vértice aislado también es una componente
-```
-
-#### Error 10
-
-```text
-components aumenta por cada vértice
-```
-
-Corrección:
-
-```text
-aumenta por cada nuevo recorrido iniciado desde un vértice no visto
-```
-
-#### Error 11
-
-```text
-varias llamadas DFS implican O(V(V+E))
-```
-
-Corrección:
-
-```text
-seen evita repetir componentes
-
-y el costo acumulado es O(V+E)
-```
-
-#### Error 12
-
-```text
-solo DFS puede encontrar componentes
-```
-
-Corrección:
-
-```text
-BFS también puede marcar una componente completa
-```
-
-#### Error 13
-
-```text
-DFS encuentra automáticamente distancia mínima
-```
-
-Corrección:
-
-```text
-esa es una propiedad de BFS en grafos no ponderados
-```
-
-#### Error 14
-
-```text
-WHITE/GRAY/BLACK son propiedades permanentes del Graph
-```
-
-Corrección:
-
-```text
-son estado auxiliar del recorrido
-```
-
-### 77. Casos borde para DFS
-
-#### Un solo vértice
-
-Desde `0`:
-
-```text
-order = [0]
-```
-
-y la transición es:
-
-```text
-WHITE -> GRAY -> BLACK
-```
-
-#### Origen aislado
-
-Si `source` no tiene vecinos:
-
-```text
-solo source se descubre
-```
-
-#### Grafo con ciclo
-
-Debe terminar sin repetir recursión indefinida.
-
-#### Grafo desconectado
-
-`dfsOrder(graph, source)` visita solamente la región alcanzable desde `source`.
-
-#### Varias rutas hacia el mismo vértice
-
-Solo la primera llegada mientras sigue `WHITE` produce una nueva llamada recursiva.
-
-### 78. Casos borde para componentes
-
-#### Grafo vacío
-
-```text
-0 componentes
-```
-
-#### Un solo vértice
-
-```text
-1 componente
-```
-
-#### Todos los vértices aislados
-
-Con `V` vértices:
-
-```text
-V componentes
-```
-
-#### Grafo completamente conectado
-
-```text
-1 componente
-```
-
-#### Varias regiones
-
-El contador debe corresponder al número de nuevos recorridos iniciados.
-
-### 79. Cómo verificar `dfsVisit(...)`
-
-No basta comprobar una sola salida.
-
-Conviene verificar:
-
-```text
-¿source aparece primero?
-
-¿un ciclo termina?
-
-¿un vecino alcanzable aparece?
-
-¿un vértice no alcanzable queda fuera?
-
-¿el orden sigue las listas de adyacencia?
-
-¿todos los alcanzados terminan BLACK?
-
-¿ningún vértice se agrega dos veces a order?
-```
-
-Estas preguntas verifican propiedades del algoritmo.
-
-### 80. Cómo verificar `countConnectedComponents(...)`
-
-Conviene probar:
-
-```text
-grafo vacío
-
-un vértice aislado
-
-varios aislados
-
-una cadena conectada
-
-dos componentes
-
-varias componentes
-
-componente con ciclo
-```
-
-También es útil comprobar que agregar una arista entre dos componentes puede reducir el contador en uno cuando esa arista las conecta.
-
-### 81. Relación con `Semana12_GrafoDFS0.java`
-
-El primer archivo concentra:
-
-```text
-Graph dirigido
-lista de adyacencia
-source
 DFS recursivo
-WHITE
-GRAY
-BLACK
-order
-```
+    O(V + E) tiempo
+    O(V) espacio, pila de llamadas hasta V
 
-Su TODO debe resolverse a partir de:
+DFS iterativo con pila de identificadores, marca al retirar
+    O(V + E) tiempo para un origen válido
+    O(V + E) espacio auxiliar, puede acumular duplicados
+    orden de descubrimiento recursivo si se insertan vecinos en orden inverso
 
-```text
-transición de color
-+
-orden de descubrimiento
-+
-recursión solo sobre WHITE
-+
-finalización BLACK
-```
+Recorrido LIFO, marca todos los vecinos al insertar
+    O(V + E) tiempo, O(V) espacio para un origen válido
+    correcto para alcanzabilidad; no garantiza un DFS fiel
 
-La pregunta esencial no es:
+DFS iterativo con marcos
+    O(V + E) tiempo, O(V) espacio para un origen válido
+    marca al entrar y conserva la continuación de cada llamada
 
-```text
-¿qué líneas de Java faltan?
-```
-
-sino:
-
-```text
-¿qué invariante debe mantener
-cada etapa de dfsVisit?
-```
-
-### 82. Relación con `Semana12_Componentes1.java`
-
-El segundo archivo concentra:
-
-```text
-grafo no dirigido
-lista de adyacencia
-DFS iterativo
-Deque usado como Stack
-seen
 componentes conexas
-recorrido global de vértices
+    un recorrido nuevo por cada vértice no visto
+    O(V + E) en total, análisis acumulado
 ```
 
-`markComponent(...)` ya está implementado.
+Una componente conexa de un grafo no dirigido es una región maximal de vértices conectados por caminos, y un vértice aislado también es una componente. El orden concreto de un DFS depende de las listas de adyacencia, el orden de descubrimiento y el de finalización pueden ser distintos, y el primer camino hallado por DFS no es necesariamente el más corto.
 
-El TODO de `countConnectedComponents(...)` debe reconstruirse desde:
+Para esta semana no se requiere estudiar la clasificación de aristas (`TREE`, `BACKWARD`, `FORWARD`, `CROSS`), los tiempos formales de descubrimiento y finalización, ni los intervalos activos. Tampoco ordenamiento topológico, componentes fuertemente conexas, puntos de articulación, puentes, detección de ciclos en grafos no dirigidos como algoritmo completo, ni algoritmos de caminos mínimos ponderados.
 
-```text
-cada vértice no visto
-    inicia exactamente una nueva componente
-```
+### 25. Lecturas complementarias y preparación para el siguiente curso
 
-### 83. Un patrón general: política de pendientes
+- [Pat Morin, Open Data Structures (Java), capítulo 12: Graphs](https://opendatastructures.org/ods-java/12_Graphs.html). Referencia principal sobre representaciones y recorridos.
+- [David Eppstein, Stack-based graph traversal](https://11011110.github.io/blog/2013/12/17/stack-based-graph-traversal.html). Diferencias entre estrategias de recorrido con pila y DFS.
+- [Cornell University, Abstraction Functions and Representation Invariants](https://www.cs.cornell.edu/courses/cs3110/2014fa/lectures/11/lec11.html). Funciones de abstracción e invariantes de representación.
+- [CP-Algorithms, Depth First Search](https://cp-algorithms.com/graph/depth-first-search.html). Ampliación hacia aplicaciones y clasificación de aristas.
+- [Robert Tarjan, Depth-First Search and Linear Graph Algorithms (1972)](https://doi.org/10.1137/0201010). Artículo científico clásico sobre aplicaciones lineales de DFS; el DOI puede requerir acceso institucional.
 
-Las Semanas 3, 7, 11 y 12 permiten ver un patrón más general.
-
-```text
-Queue
-    FIFO
-    procesa lo más antiguo
-
-Stack
-    LIFO
-    procesa lo más reciente
-
-Priority Queue
-    procesa según prioridad
-```
-
-La colección de pendientes y la regla para elegir el siguiente elemento pueden determinar el comportamiento de un algoritmo completo.
-
-En Semana 11:
-
-```text
-Queue -> BFS
-```
-
-En Semana 12:
-
-```text
-Stack -> DFS
-```
-
-Esta observación conecta estructuras de datos con diseño de algoritmos.
-
-### 84. Un patrón general: análisis acumulado
-
-En componentes conexas no analizamos cada llamada DFS como si comenzara sobre el grafo completo.
-
-Analizamos:
-
-```text
-el trabajo total de todas las llamadas
-```
-
-porque comparten `seen`.
-
-Esta forma de razonamiento se relaciona con ideas anteriores del curso:
-
-```text
-analizar una secuencia de operaciones en lugar de multiplicar ciegamente costos aislados
-```
-
-La complejidad depende de cuánto trabajo nuevo realiza realmente cada etapa.
-
-### 92. Síntesis
-
-- La Semana 12 continúa directamente el bloque de grafos de la Semana 11.
-- `Graph` y la lista de adyacencia pueden permanecer iguales mientras cambia la política de recorrido.
-- BFS utiliza `Queue` y FIFO.
-- DFS utiliza una política LIFO mediante recursión o Stack explícita.
-- DFS profundiza por una rama antes de regresar.
-- `WHITE` significa no descubierto.
-- `GRAY` significa descubierto y todavía activo.
-- `BLACK` significa procesamiento terminado.
-- La transición correcta es `WHITE -> GRAY -> BLACK`.
-- El arreglo `color` representa estado auxiliar del recorrido, no información permanente del `Graph`.
-- El DFS recursivo utiliza implícitamente una pila de llamadas.
-- El retorno de una llamada implementa el retroceso.
-- Solo se llama recursivamente a vecinos `WHITE`.
-- El estado evita repetición infinita en ciclos.
-- El orden de descubrimiento y el orden de finalización pueden ser distintos.
-- El orden concreto de DFS puede depender del orden de las listas de adyacencia.
-- Con lista de adyacencia, DFS cuesta `O(V+E)`.
-- La pila de recursión puede alcanzar `O(V)` profundidad.
-- Una implementación iterativa puede utilizar `Deque` como Stack.
-- `push` y `pop` expresan política LIFO.
-- Un DFS iterativo puede producir un orden distinto del recursivo si los vecinos se insertan en otro orden.
-- `Semana12_Componentes1.java` utiliza `boolean[] seen` porque para contar componentes basta saber si un vértice ya fue marcado.
-- Una componente conexa de un grafo no dirigido es una región máxima de vértices conectados por caminos.
-- Un vértice aislado también constituye una componente.
-- Una llamada nueva a `markComponent` desde un vértice no visto descubre exactamente una componente.
-- El bucle exterior recorre todos los vértices.
-- Cada vértice no visto inicia un nuevo DFS y aumenta el contador.
-- El costo global de contar componentes sigue siendo `O(V+E)`.
-- No se debe multiplicar mecánicamente el costo de DFS por el número de componentes.
-- BFS también podría utilizarse para marcar componentes.
-- La propiedad de conectividad y la política de recorrido son conceptos distintos.
+**Preguntas de cierre:** ¿qué diferencia existe entre el invariante de un ADT y el invariante de un algoritmo? ¿Qué contraejemplo demuestra que una pila no basta para definir DFS? ¿Qué hipótesis permiten deducir la correctitud total? ¿Por qué la cota de espacio de la variante B no se deduce solamente del número de vértices? ¿Por qué analizar el trabajo acumulado evita una cota multiplicativa incorrecta?
