@@ -1,236 +1,62 @@
 ### Ejercicios de la Semana 12
 
-Estos ejercicios son opcionales y no requieren entrega obligatoria.
+**DFS, invariantes de recorrido y componentes conexas**
 
-No se presupone que todos deban resolverse. La sección de consolidación es deliberadamente breve. La mayor parte de la lista contiene problemas retadores que combinan conceptos de las Semanas 1 a 12.
+Estos ejercicios son opcionales y no requieren entrega obligatoria. Complementan las actividades de clase mediante problemas de razonamiento algorítmico, diseño de contraejemplos, integración de estructuras de datos y análisis de complejidad. Se recomienda formular primero una solución razonada y después utilizar Java para comprobarla.
 
-El objetivo no es repetir la actividad de clase ni volver a resolver exactamente los mismos ejemplos utilizados para introducir:
+En los ejercicios de recorrido, las listas de adyacencia se examinan de izquierda a derecha, salvo indicación contraria. Si se permiten aristas repetidas, se contabiliza cada ocurrencia al analizar el trabajo. Los grafos son finitos y permanecen estables durante cada recorrido. V representa el número de vértices y E el número de aristas (con multiplicidad si corresponde); en grafos no dirigidos se cuenta cada arista lógica una sola vez, aunque esté representada mediante dos entradas de adyacencia. Las cotas espaciales excluyen el almacenamiento del grafo de entrada, y deben indicar si incluyen la salida. Cuando se utilicen cotas esperadas o amortizadas, deberán justificarse las hipótesis correspondientes.
 
-```text
-dfsOrder(...)
-dfsVisit(...)
-WHITE
-GRAY
-BLACK
-markComponent(...)
-countConnectedComponents(...)
-```
+#### A. Consolidación esencial
 
-Tampoco se busca volver a pedir únicamente:
+##### Ejercicio 1. Un mismo grafo, dos políticas de exploración
 
-```text
-copiar la implementación de dfsVisit(...)
-trazar otra vez el grafo del archivo de clase
-obtener nuevamente [0, 1, 3, 2, 4, 5]
-copiar countConnectedComponents(...)
-obtener nuevamente 4 componentes
-```
+Sea el siguiente grafo dirigido, representado mediante listas de adyacencia ordenadas:
 
-La mayoría de los problemas exige:
+| Vértice | Vecinos salientes |
+|---:|---|
+| 0 | 1, 2 |
+| 1 | 3, 4 |
+| 2 | 4 |
+| 3 | 5 |
+| 4 | 5 |
+| 5 | Ninguno |
+| 6 | Ninguno |
 
-```text
-razonar antes de ejecutar
-formular invariantes
-diseñar contraejemplos
-detectar código que compila pero es incorrecto
-comparar BFS y DFS
-comparar Queue y Stack
-razonar sobre WHITE/GRAY/BLACK
-analizar recursión y pila de llamadas
-distinguir descubrimiento de finalización
-analizar componentes conexas
-distinguir correctitud de eficiencia
-combinar Graph con Map, Set, arreglos y Deque
-diseñar pruebas
-justificar O(V+E) global
-```
+1. Desde `0`, traza BFS y DFS recursivo. Registra la cola de BFS después de cada expansión y la pila de llamadas de DFS después de cada entrada o retorno. Indica por separado los órdenes de descubrimiento y, para DFS, de finalización.
+2. Identifica los vértices que tienen varias rutas de llegada. Justifica, mediante un invariante de cada algoritmo, por qué no se expanden más de una vez.
+3. Determina qué vértices quedan sin visitar y qué distancias mínimas obtiene BFS. ¿El árbol de descubrimiento de DFS proporciona las mismas distancias? Justifica tu respuesta.
+4. Intercambia el orden de los vecinos de `0` y predice qué resultados pueden cambiar y cuáles deben permanecer invariantes.
+5. Cuenta las entradas de adyacencia examinadas desde `0` y distingue el costo de explorar los alcanzables del costo de inicializar los arreglos auxiliares para todo el grafo.
 
-Los temas centrales utilizados son:
+##### Ejercicio 2. Reconstrucción del estado de un DFS
 
-```text
-Graph y lista de adyacencia
-source y alcanzabilidad
-BFS frente a DFS
-Queue/FIFO
-Stack/LIFO
-DFS recursivo
-pila de llamadas
-retroceso
-WHITE -> GRAY -> BLACK
-invariante de color
-vecinos WHITE
-ciclos
-orden de descubrimiento
-orden de finalización
-DFS iterativo
-Deque/push/pop
-seen
-componentes conexas
-vértices aislados
-markComponent
-countConnectedComponents
-O(V+E)
-espacio auxiliar O(V)
-```
+Sea un grafo dirigido con las siguientes listas de adyacencia:
 
-También se reutilizan ideas anteriores:
+| Vértice | Vecinos salientes |
+|---:|---|
+| 0 | 1, 2 |
+| 1 | 2, 3 |
+| 2 | 0, 4 |
+| 3 | 4 |
+| 4 | Ninguno |
 
-```text
-Semana 1
-    boolean[]
-    int[]
-    acceso por índice
+Se ejecuta DFS recursivo desde `0`, examinando las listas en el orden indicado.
 
-Semana 2
-    listas y recorridos
+1. Construye una traza de las transiciones de entrada y salida, registrando los colores, el camino activo y los órdenes de descubrimiento y finalización. Registra también los encuentros con vecinos `GRAY` y `BLACK`.
+2. Verifica en cada punto de control si se cumple el invariante del camino activo y si existe alguna arista desde un vértice `BLACK` hacia uno `WHITE`.
+3. Identifica una arista que demuestra la existencia de un ciclo dirigido y reconstruye dicho ciclo utilizando el camino activo. Explica por qué encontrar un vecino `BLACK` no proporciona por sí solo la misma evidencia.
+4. Formula un argumento breve de terminación y otro de ausencia de duplicados en el orden de descubrimiento.
+5. Supón que el recorrido se detiene inmediatamente después de descubrir `4`. ¿Qué propiedades siguen siendo válidas y qué postcondiciones de un recorrido completo todavía no pueden afirmarse?
 
-Semana 3
-    Queue
-    Stack
-    Deque
-    FIFO
-    LIFO
+#### B. Retos integradores
 
-Semana 7
-    Priority Queue como contraste de política
+##### Reto 1. Una salida correcta con un invariante incorrecto
 
-Semana 10
-    Map
-    Set
-    HashMap
-    HashSet
-    TreeSet
-    pertenencia
-
-Semana 11
-    Graph
-    lista de adyacencia
-    BFS
-    alcanzabilidad
-```
-
-No se requiere estudiar ni implementar:
-
-```text
-ordenamiento topológico
-componentes fuertemente conexas
-Kosaraju
-Tarjan
-bridges
-puntos de articulación
-componentes biconexas
-Prim
-Kruskal
-Dijkstra
-Bellman-Ford
-Floyd-Warshall
-A*
-flujos
-```
-
-### A. Consolidación esencial
-
-#### Ejercicio 1. Mismo Graph, dos políticas de recorrido
-
-Se tiene el grafo dirigido:
-
-```text
-0 -> [1, 2]
-1 -> [3, 4]
-2 -> [4]
-3 -> [5]
-4 -> [5]
-5 -> []
-```
-
-Sin ejecutar código:
-
-1. dibuja el grafo lógico,
-2. realiza un BFS desde `0`,
-3. registra la Queue después de cada extracción,
-4. realiza un DFS recursivo desde `0`,
-5. registra la pila de llamadas activa en cada descenso,
-6. indica el orden de descubrimiento de BFS,
-7. indica un orden de descubrimiento DFS compatible con las listas dadas,
-8. indica un posible orden de finalización DFS,
-9. identifica en qué momento `4` puede ser alcanzado por más de una ruta,
-10. explica por qué no debe procesarse dos veces,
-11. explica qué estructura auxiliar determina el orden de BFS,
-12. explica qué mecanismo determina el orden de DFS,
-13. compara `seen` con `color`,
-14. expresa el costo de ambos recorridos con lista de adyacencia,
-15. explica por qué tener el mismo costo asintótico no implica recorrer en el mismo orden.
-
-Concluye distinguiendo:
-
-```text
-representación del Graph
-política de pendientes
-estado auxiliar
-orden de recorrido
-complejidad
-```
-
-#### Ejercicio 2. Estados de DFS sin escribir el método
-
-Se tiene:
-
-```text
-0 -> [1, 2]
-1 -> [2, 3]
-2 -> [0, 4]
-3 -> [4]
-4 -> []
-```
-
-Se ejecuta DFS recursivo desde `0`.
-
-Construye una tabla con:
-
-```text
-evento
-vértice
-color antes
-color después
-pila de llamadas
-order
-```
-
-Registra al menos:
-
-```text
-entrada a dfsVisit
-descubrimiento de vecino WHITE
-encuentro de vecino GRAY
-encuentro de vecino BLACK
-retorno de llamada
-```
-
-Después:
-
-1. identifica un ciclo,
-2. explica por qué un vecino `GRAY` no provoca otra llamada,
-3. identifica cuándo un vértice se vuelve `BLACK`,
-4. distingue orden de descubrimiento y orden de finalización,
-5. formula el invariante de `WHITE`,
-6. formula el invariante de `GRAY`,
-7. formula el invariante de `BLACK`,
-8. explica qué información adicional aportan tres estados frente a un booleano,
-9. relaciona la pila de llamadas con LIFO de Semana 3.
-
-### B. Retos integradores
-
-#### Reto 1. Marcar BLACK demasiado pronto
-
-Un estudiante escribe:
+Un estudiante propone la siguiente implementación:
 
 ```java
-static void dfsVisit(
-        Graph graph,
-        int vertex,
-        byte[] color,
-        List<Integer> order) {
-
+static void dfsVisit(Graph graph, int vertex,
+                     byte[] color, List<Integer> order) {
     color[vertex] = GRAY;
     order.add(vertex);
     color[vertex] = BLACK;
@@ -243,158 +69,88 @@ static void dfsVisit(
 }
 ```
 
-1. identifica qué significado de `BLACK` se rompe,
-2. construye un grafo donde un ancestro aparezca `BLACK` mientras todavía se procesa un descendiente,
-3. explica por qué `order` podría parecer correcto en algunos casos,
-4. identifica qué propiedad interna sigue siendo incorrecta,
-5. explica qué observación sobre ciclos deja de ser válida,
-6. corrige el orden conceptual de operaciones,
-7. diseña una prueba que no mire solamente la lista `order`,
-8. explica por qué una salida correcta no garantiza que el invariante esté bien mantenido.
+1. Construye un grafo mínimo, sin lazos, donde el código viole el invariante de cierre o del camino activo. Señala la instrucción y el punto de control donde se produce la violación.
+2. Construye otro grafo con un ciclo dirigido en el que este defecto impida identificar una arista de regreso mediante el color `GRAY`.
+3. ¿Puede esta implementación seguir produciendo el orden de descubrimiento correcto para todos los grafos válidos, si solo se observa `order` y no se usan los colores para otros fines? Argumenta tu respuesta a partir de las condiciones de recursión.
+4. Propón una corrección mínima y justifica por qué restaura ambos invariantes.
+5. Diseña una prueba instrumentada que detecte el defecto aunque la lista final de descubrimiento sea correcta.
 
-#### Reto 2. Marcar GRAY demasiado tarde
+##### Reto 2. Correctitud parcial, terminación y marcado tardío
 
-Se propone:
+Analiza el siguiente método:
 
 ```java
-static void dfsVisit(Graph graph, int vertex, byte[] color) {
+static void visit(Graph graph, int vertex, boolean[] seen) {
     for (int neighbor : graph.outEdges(vertex)) {
-        if (color[neighbor] == WHITE) {
-            dfsVisit(graph, neighbor, color);
+        if (!seen[neighbor]) {
+            visit(graph, neighbor, seen);
         }
     }
-    color[vertex] = GRAY;
-    color[vertex] = BLACK;
+    seen[vertex] = true;
 }
 ```
 
-Usa:
+1. Construye el contraejemplo mínimo en un grafo dirigido sin lazos donde la recursión no termina en el modelo abstracto. Repite el razonamiento si se permiten lazos.
+2. Determina si, para un grafo dirigido acíclico y un arreglo inicialmente falso, el método termina y marca exactamente los alcanzables. Justifica separadamente ambas propiedades.
+3. Explica qué hipótesis sobre el grafo permiten establecer la terminación de esta variante y por qué no son necesarias en un DFS que marca al entrar.
+4. Corrige la política de marcado. Formula una medida que disminuya con cada nueva llamada y explica por qué, junto con la finitud de las adyacencias, garantiza terminación.
+5. Distingue la terminación abstracta de una ejecución real en Java que produce `StackOverflowError`.
 
-```text
-0 -> 1
-1 -> 2
-2 -> 0
-```
+##### Reto 3. Una pila no basta para reproducir DFS
 
-1. traza las llamadas,
-2. explica por qué `0` sigue `WHITE` cuando `2` lo examina,
-3. determina qué ocurre con la recursión,
-4. identifica qué estado debe establecerse antes de explorar vecinos,
-5. relaciona este problema con marcar al descubrir en BFS,
-6. diseña el contraejemplo mínimo,
-7. corrige conceptualmente la función.
+Considera un grafo dirigido con las listas `0: [1, 2]`, `1: [2, 3]`, `2: [3]` y `3: []`.
 
-#### Reto 3. DFS recursivo e iterativo con órdenes distintos
+Compara el DFS recursivo con tres recorridos iterativos. En A y B se marca al retirar y se descartan entradas duplicadas; A apila los vecinos en orden inverso y B en orden directo. En C se marca al insertar todos los vecinos pendientes, en orden inverso. En las tres variantes iterativas se registra el vértice cuando se retira para expandirlo.
 
-Se tiene:
+1. Traza las cuatro ejecuciones. Para cada variante iterativa registra tanto el orden de marcado como el de expansión, el contenido de la pila y las extracciones descartadas. Para C, marca también el origen al insertarlo por primera vez.
+2. Determina cuáles reproducen el orden de descubrimiento recursivo con las mismas listas. ¿Cuáles garantizan alcanzabilidad aunque no reproduzcan ese orden?
+3. Construye un ejemplo no dirigido donde asignar el padre durante el marcado anticipado de C produzca un árbol que no puede ser un árbol DFS del grafo.
+4. Diseña una cuarta variante mediante marcos que almacenan un vértice y la posición del siguiente vecino. Explica cómo se preserva el punto de continuación y cómo se obtienen los eventos de finalización.
+5. Compara las cuatro variantes en tiempo, memoria y propiedades garantizadas. No confundas el orden de expansión con el orden de descubrimiento.
 
-```text
-0 -> [1, 2, 3]
-1 -> [4]
-2 -> [5]
-3 -> [6]
-4 -> []
-5 -> []
-6 -> []
-```
+##### Reto 4. Cuánto cuesta apilar varias veces el mismo vértice
 
-La versión recursiva recorre vecinos de izquierda a derecha.
+Usa un grafo no dirigido con estas listas de adyacencia, en el orden dado:
 
-La iterativa hace:
+| Vértice | Vecinos |
+|---:|---|
+| 0 | 1, 2 |
+| 1 | 0, 3, 4 |
+| 2 | 0, 3, 4 |
+| 3 | 1, 2 |
+| 4 | 1, 2 |
 
-```java
-for (int neighbor : graph.outEdges(vertex)) {
-    if (!seen[neighbor]) {
-        stack.push(neighbor);
-    }
-}
-```
+Se inicia en `0`. Compara dos recorridos LIFO: uno marca al insertar cada vecino y el otro marca al retirar y descarta repetidos. Ambos apilan en orden directo y registran los vértices al expandirlos. En la primera variante, marca también el origen al insertarlo.
 
-1. calcula el orden recursivo,
-2. calcula el orden iterativo,
-3. explica el efecto de LIFO,
-4. modifica únicamente el orden de `push` para reproducir el orden recursivo,
-5. explica por qué ambos siguen siendo DFS,
-6. identifica qué propiedad es esencial y cuál depende del orden de almacenamiento,
-7. diseña una prueba que permita varios órdenes válidos.
+1. Predice y registra los `push`, los `pop`, las expansiones útiles y el tamaño máximo de cada pila. Incluye la inserción inicial del origen.
+2. Formula un invariante para cada recorrido que justifique por qué ningún alcanzable se omite y por qué cada vértice se expande como máximo una vez.
+3. Explica por qué la cantidad total de entradas de adyacencia examinadas puede ser igual aunque el trabajo de la pila sea distinto.
+4. Generaliza a grafos completos Kₙ, para n ≥ 2. Deduce una recurrencia para el tamaño de la pila del recorrido que marca al retirar y demuestra una cota ajustada para su máximo. Compara con la variante que marca al insertar.
+5. Diseña un pequeño experimento que contraste tus predicciones para varios tamaños, sin utilizar el tiempo de ejecución como sustituto del conteo de operaciones.
 
-#### Reto 4. Marcar al `push` frente a marcar al `pop`
+##### Reto 5. ¿Cuánta información necesita el recorrido?
 
-Considera:
+Se quiere utilizar un `HashSet<Integer>` en lugar de `byte[] color` para almacenar los vértices descubiertos.
 
-```text
-0 -- 1
-0 -- 2
-1 -- 3
-2 -- 3
-1 -- 4
-2 -- 4
-```
+1. Determina si basta para obtener los alcanzables, registrar el orden de descubrimiento, contar componentes conexas e identificar aristas dirigidas hacia el camino activo. Justifica cada decisión.
+2. Construye dos situaciones de exploración que tengan el mismo conjunto de descubiertos, pero en una el vecino examinado esté activo y en la otra haya finalizado. Explica por qué el conjunto no distingue ambas situaciones.
+3. Diseña una representación basada en dos conjuntos que permita recuperar los tres estados. Formula las relaciones de inclusión y disjunción que deben mantenerse.
+4. Compara esta representación con `byte[]` cuando los identificadores son compactos y cuando proceden de un espacio de claves muy disperso. Considera el costo esperado de hashing, la inicialización y la memoria realmente necesaria para los estados.
+5. Selecciona la representación apropiada para una exploración que alcanza muy pocos vértices de un grafo muy grande. Declara qué hipótesis necesitas para justificar tu elección.
 
-Compara:
+##### Reto 6. La misma complejidad, distinta profundidad
 
-```text
-A. marcar al push
-B. marcar al pop y descartar repetidos al extraer
-```
+Para V ≥ 2, compara dos grafos dirigidos: una cadena `0 → 1 → … → V−1` y una estrella con aristas desde `0` hacia todos los demás vértices. En la estrella, los vecinos se almacenan por identificador creciente.
 
-1. traza las pilas,
-2. cuenta los `push`,
-3. cuenta cuántas veces se procesa realmente cada vértice,
-4. identifica qué ids pueden repetirse en B,
-5. explica por qué B puede seguir siendo correcta,
-6. formula un invariante para A,
-7. formula un invariante para B,
-8. compara trabajo redundante,
-9. explica por qué "procesado una vez" no equivale a "apilado una vez".
+1. Calcula el número de aristas, la cantidad de llamadas recursivas y la profundidad máxima, contando el marco correspondiente al origen.
+2. Compara el tamaño máximo de una pila de identificadores que marca al retirar, y el de una pila de marcos que examina un vecino a la vez.
+3. Justifica por qué el tiempo puede ser del mismo orden asintótico y, sin embargo, las necesidades concretas de pila ser diferentes.
+4. Diseña un experimento con distintas opciones `-Xss` de Java. Registra la versión de la JVM, el tamaño del grafo, el resultado y la configuración. Utiliza un proceso independiente de Java por configuración. Distingue una observación particular de un límite universal.
+5. Si el requisito es evitar llamadas recursivas profundas y reproducir los eventos del DFS recursivo, selecciona una variante y justifica su espacio auxiliar.
 
-#### Reto 5. Reemplazar `color` por un `Set`
+##### Reto 7. Un estado global que desaparece
 
-Se propone:
-
-```java
-Set<Integer> visited = new HashSet<>();
-```
-
-sin `WHITE`, `GRAY`, `BLACK`.
-
-1. determina si basta para alcanzabilidad,
-2. determina si basta para `dfsOrder`,
-3. determina si evita ciclos infinitos,
-4. explica qué información de `GRAY` se pierde,
-5. explica qué información de `BLACK` se pierde,
-6. decide si bastaría para contar componentes,
-7. decide si bastaría para reconocer un vecino activo,
-8. compara `HashSet<Integer>` con `boolean[]` para ids `0..V-1`,
-9. concluye cuándo dos estados bastan y cuándo tres estados aportan información necesaria.
-
-#### Reto 6. Profundidad de recursión y forma del grafo
-
-Compara:
-
-```text
-Grafo A
-0 -> 1 -> 2 -> ... -> V-1
-
-Grafo B
-0 -> 1
-0 -> 2
-0 -> 3
-...
-0 -> V-1
-```
-
-1. calcula la profundidad máxima de recursión en ambos,
-2. compara el número de vértices visitados,
-3. compara el tiempo asintótico,
-4. explica por qué ambos pueden ser `O(V+E)` y consumir distinta profundidad de pila,
-5. identifica cuál tiene mayor riesgo de `StackOverflowError`,
-6. explica cómo una versión iterativa cambia la representación de la pila,
-7. distingue complejidad asintótica de limitaciones prácticas.
-
-#### Reto 7. Reiniciar `seen` en cada iteración
-
-Un estudiante escribe:
+Se propone esta implementación para contar componentes de un grafo no dirigido:
 
 ```java
 static int countConnectedComponents(Graph graph) {
@@ -402,346 +158,154 @@ static int countConnectedComponents(Graph graph) {
 
     for (int v = 0; v < graph.nVertices(); v++) {
         boolean[] seen = new boolean[graph.nVertices()];
-
         if (!seen[v]) {
             components++;
             markComponent(graph, v, seen);
         }
     }
-
     return components;
 }
 ```
 
-1. identifica el error,
-2. explica por qué `seen[v]` vuelve a ser `false`,
-3. determina el resultado para un grafo conectado de `V` vértices,
-4. determina el resultado para `V` aislados,
-5. formula el invariante global que `seen` debe conservar,
-6. corrige la ubicación conceptual de la inicialización,
-7. explica por qué el estado debe sobrevivir entre llamadas a `markComponent`.
+1. Predice el resultado para un grafo conectado de V vértices y para V vértices aislados. ¿Cuál de estas entradas permite detectar el defecto y cuál puede ocultarlo?
+2. Formula el invariante del bucle exterior respecto a los identificadores ya examinados y las componentes representadas por `seen`. Señala dónde se rompe.
+3. Para un grafo conectado, deduce el costo temporal de esta implementación incluyendo la inicialización de los arreglos. Para un grafo de aislados, explica si el costo sigue siendo lineal.
+4. Generaliza el costo defectuoso a un grafo con componentes de tamaños Vᵢ y cantidades de aristas Eᵢ. Considera tanto las exploraciones repetidas como las inicializaciones.
+5. Propón la corrección mínima y demuestra por qué el costo total vuelve a ser Θ(1 + V + E).
 
-#### Reto 8. Etiquetar componentes, no solo contarlas
+##### Reto 8. De un contador a un índice de componentes
 
-Diseña:
+Diseña un método `int[] connectedComponentIds(Graph graph)` para un grafo no dirigido. Dos vértices deben tener la misma etiqueta si y solo si pertenecen a la misma componente. Las etiquetas se asignan consecutivamente desde cero, examinando los posibles orígenes en orden creciente.
 
-```java
-int[] connectedComponentIds(Graph graph)
-```
+Considera ocho vértices y las aristas `(0,3)`, `(3,5)`, `(1,4)`, `(4,6)` y `(6,1)`. Los vértices `2` y `7` están aislados.
 
-donde:
+1. Determina el arreglo de etiquetas esperado y formula el significado del valor inicial de cada entrada.
+2. Diseña un recorrido que asigne etiquetas sin necesitar un arreglo `seen` adicional. Especifica cuándo aumenta la etiqueta y cómo se mantiene la unicidad de asignación.
+3. Demuestra ambas direcciones de la equivalencia entre igualdad de etiquetas y conectividad.
+4. Diseña operaciones de consulta para obtener el tamaño de una componente y decidir si dos vértices están conectados. Analiza el costo de construir un arreglo de tamaños y el de responder cada consulta.
+5. Compara esta estrategia de preprocesamiento con ejecutar un recorrido independiente por consulta. Determina cuándo conviene construir el índice y qué sucede si se modifica el grafo.
 
-```text
-componentId[v]
-```
+##### Reto 9. Construir una red conexa con el mínimo de aristas
 
-indica la componente de `v`.
+Un grafo no dirigido y no vacío tiene c componentes conexas. Se permite agregar una arista entre cualquier par de vértices existentes.
 
-Para:
+1. Demuestra que una sola arista nueva reduce el número de componentes como máximo en uno. Deduce una cota inferior para el número de aristas necesarias para conectar todo el grafo.
+2. Diseña una estrategia que alcance la cota inferior utilizando un representante de cada componente. Demuestra que el resultado es conexo.
+3. Aplica la estrategia a las componentes `{0,1,2}`, `{3,4}`, `{5,6,7}` y `{8}`. Propón las aristas y justifica cada una.
+4. Formula el invariante que debe conservarse mientras se agregan aristas. Analiza el costo de obtener representantes y producir las nuevas aristas utilizando únicamente estructuras y recorridos ya estudiados.
+5. Explica cómo tratarías un grafo de un solo vértice y uno vacío. Declara la convención utilizada para la conectividad del grafo vacío.
 
-```text
-0 -- 1 -- 2
+##### Reto 10. Invariantes coordinados en una red con nombres
 
-3 -- 4
-
-5
-```
-
-una salida válida puede ser:
-
-```text
-[0,0,0,1,1,2]
-```
-
-1. elige un valor inicial,
-2. explica cuándo aumenta el identificador,
-3. modifica conceptualmente `markComponent`,
-4. formula el invariante de `componentId`,
-5. explica cómo obtener el número total de componentes,
-6. obtiene tamaños de componentes con `Map<Integer,Integer>` o un arreglo,
-7. analiza tiempo y espacio,
-8. explica por qué el problema sigue siendo de componentes conexas.
-
-#### Reto 9. Aristas mínimas para conectar el grafo
-
-Un grafo no dirigido tiene `c` componentes.
-
-1. demuestra informalmente por qué se necesitan al menos `c-1` aristas nuevas para conectarlo,
-2. muestra una estrategia que use exactamente `c-1`,
-3. aplica la idea a:
-
-```text
-{0,1,2}
-{3,4}
-{5,6,7}
-{8}
-```
-
-4. propone aristas concretas,
-5. explica cómo cambia el número de componentes tras cada inserción,
-6. indica qué información adicional al contador necesitas para construir las aristas,
-7. diseña cómo guardar un representante por componente.
-
-No utilices DSU.
-
-#### Reto 10. Nombres externos e ids internos
-
-Una red utiliza:
-
-```text
-"ana"
-"beto"
-"carla"
-"diego"
-"elena"
-"fabio"
-```
-
-Se desea mantener:
+Una red no dirigida contiene seis personas y las conexiones `(ana, beto)`, `(beto, carla)`, `(diego, elena)` y `(ana, carla)`. La persona `fabio` no tiene conexiones. Se mantienen tres representaciones:
 
 ```java
-Map<String,Integer> nameToId;
+Map<String, Integer> nameToId;
 List<String> idToName;
 Graph graph;
 ```
 
-y producir grupos de nombres por componente.
+1. Asigna identificadores compactos en el orden `ana`, `beto`, `carla`, `diego`, `elena`, `fabio`. Formula los invariantes que relacionan el mapa, la lista y las adyacencias simétricas del grafo.
+2. Diseña una operación que retorne los grupos de nombres por componente. Decide qué orden de salida formará parte del contrato y qué orden no es necesario garantizar.
+3. Supón que una actualización cambia el identificador asociado a `carla` en el mapa sin modificar la lista ni el grafo. Construye una consulta que revele el defecto aunque cada estructura por separado parezca válida.
+4. Diseña una comprobación general de los invariantes coordinados. Analiza su costo y distingue el costo del mapeo mediante hashing del costo del recorrido del grafo.
+5. Explica cómo evitar asignar dos identificadores a un mismo nombre al construir la red.
 
-1. asigna ids compactos,
-2. formula el invariante entre `nameToId` e `idToName`,
-3. construye el grafo,
-4. diseña el recorrido de componentes,
-5. decide entre `boolean[]` y `HashSet<Integer>` para visitados,
-6. convierte los ids de cada componente nuevamente a nombres,
-7. analiza el costo esperado del mapeo,
-8. analiza el costo del recorrido,
-9. explica qué ideas de Semanas 1, 10, 11 y 12 se combinan.
+##### Reto 11. Elegir el algoritmo a partir del contrato
 
-#### Reto 11. Elegir BFS o DFS según la pregunta
+Para cada requisito, selecciona BFS, DFS recursivo, DFS iterativo con marcos o un recorrido de alcanzabilidad con pila de identificadores. Puede haber varias opciones válidas, o ninguna por sí sola.
 
-Para cada caso elige:
+| Caso | Requisito |
+|---|---|
+| A | Saber si un servidor es alcanzable desde otro en una red dirigida. |
+| B | Obtener una ruta con el menor número de conexiones. |
+| C | Agrupar dispositivos de una red no dirigida en regiones conectadas. |
+| D | Registrar entradas, salidas y retrocesos de una exploración profunda sin recursión. |
+| E | Detectar si existe un ciclo en cualquier región de un grafo dirigido. |
+| F | Obtener una ruta de costo mínimo cuando las conexiones tienen pesos positivos distintos. |
 
-```text
-BFS
-DFS
-cualquiera
-ninguno por sí solo
-```
+1. Especifica la postcondición de cada caso y justifica qué propiedad del algoritmo seleccionado permite satisfacerla.
+2. Identifica el estado auxiliar mínimo para cada solución y, cuando corresponda, qué información adicional se necesita para reconstruir una ruta.
+3. Construye un contraejemplo donde DFS no encuentre una ruta con el menor número de aristas, y otro donde minimizar el número de aristas no minimice el costo ponderado.
+4. Explica cómo modificarías el alcance de un recorrido para examinar todas las regiones del grafo. No es necesario implementar un algoritmo de caminos ponderados.
 
-Casos:
+##### Reto 12. El costo depende de la representación y del alcance
 
-```text
-A. saber si t es alcanzable desde s
-B. distancia mínima en número de aristas
-C. marcar una componente
-D. contar componentes
-E. explorar por niveles
-F. profundizar antes de regresar
-G. evitar recursión profunda
-H. reconocer un vecino actualmente activo
-I. obtener alcanzables sin importar orden
-J. camino de menor peso con pesos distintos
-```
+Un grafo no dirigido tiene V = 20 000 vértices y E = 30 000 aristas. Desde un origen dado solo son alcanzables 50 vértices, cuya suma de grados es 120. Considera una lista de adyacencia y una matriz de adyacencia de V por V.
 
-Para cada uno:
+1. Calcula cuántas entradas de vecindad se examinan al explorar la región alcanzable con cada representación, suponiendo que enumerar vecinos en la matriz exige revisar la fila completa.
+2. Repite el cálculo para recorrer todo el grafo. Incluye el costo de inicializar un arreglo de estados de longitud V y distingue estos conteos del tiempo real de ejecución.
+3. Compara el espacio de almacenamiento de ambas representaciones en unidades estructurales, sin suponer un tamaño de byte por entrada ni ignorar los objetos auxiliares de Java.
+4. Expresa cotas ajustadas para el recorrido desde el origen utilizando Vᵣ y Aᵣ, número de alcanzables y suma de sus longitudes de adyacencia, respectivamente. Justifica por qué una cota superior global puede ser poco informativa.
+5. Explica si sustituir DFS por BFS cambia la diferencia fundamental entre las representaciones y elige una para el escenario descrito.
 
-1. identifica la propiedad requerida,
-2. indica la estructura de pendientes,
-3. indica el estado auxiliar,
-4. expresa el costo con lista cuando corresponda,
-5. explica por qué una alternativa puede ser correcta pero no adecuada.
+##### Reto 13. Conectividad bajo cambios del grafo
 
-#### Reto 12. Lista frente a matriz para componentes
+Un grafo no dirigido sobre los vértices `0` a `6` contiene inicialmente las aristas `(0,1)`, `(2,3)` y `(5,6)`. A continuación se agregan `(1,2)`, `(4,5)`, `(0,3)` y `(3,4)`, en ese orden.
 
-Se tienen:
+1. Determina la partición y el contador de componentes después de cada operación. Identifica las inserciones que no modifican la partición.
+2. Diseña una operación que determine, antes de insertar una arista, si sus extremos pertenecen a componentes diferentes. Emplea únicamente recorridos ya estudiados y analiza su peor costo.
+3. Supón que mantienes un arreglo de etiquetas de componentes. Explica por qué utilizarlo después de una inserción sin actualizarlo puede producir una respuesta incorrecta.
+4. Diseña una estrategia correcta de actualización mediante recálculo. Si se realizan q inserciones, expresa el costo acumulado en función de V y de Eᵢ, la cantidad de aristas después de cada inserción.
+5. Propón una propiedad de prueba que relacione los contadores de dos estados consecutivos. Razona también qué puede ocurrir al eliminar una arista.
 
-```text
-V = 20000
-E = 30000
-```
+##### Reto 14. Verificación mediante propiedades, no solo ejemplos
 
-Se desea contar componentes.
+Se dispone de una implementación desconocida de `dfsOrder`. Su contrato exige retornar todos y únicamente los vértices alcanzables desde un origen válido, una sola vez y en el orden DFS inducido por las listas de adyacencia.
 
-1. expresa el espacio de lista y matriz,
-2. expresa el costo del recorrido con lista,
-3. expresa el costo con matriz,
-4. identifica la operación que causa la diferencia,
-5. explica por qué el grafo es disperso,
-6. elige una representación,
-7. relaciona la decisión con Semana 11,
-8. explica por qué reemplazar DFS por BFS no elimina la diferencia principal de representación.
+1. Diseña entradas pequeñas que permitan detectar omisiones, duplicados, inclusión de vértices no alcanzables y errores ante ciclos, lazos o aristas repetidas. Para cada caso especifica la propiedad y el resultado esperado.
+2. Propón un verificador independiente de alcanzabilidad mediante BFS. Explica cómo comparar conjuntos sin perder la capacidad de detectar duplicados de la lista devuelta.
+3. Construye una salida incorrecta que supere las comprobaciones de pertenencia, unicidad y origen primero, pero no respete el DFS especificado. Diseña una comprobación adicional para el orden.
+4. Propón dos transformaciones de la entrada: renombrar los identificadores mediante una permutación y reordenar las adyacencias. Indica qué resultados deben conservarse y cuáles pueden cambiar.
+5. Explica por qué pasar todas estas pruebas no sustituye una demostración de correctitud. Diferencia qué propiedades son observables en la lista final y cuáles requieren instrumentar las transiciones internas.
 
-#### Reto 13. Componentes después de agregar aristas
+##### Reto 15. Diseñar pruebas que distingan implementaciones defectuosas
 
-Estado inicial:
+Se quiere evaluar `countConnectedComponents` mediante pruebas que detecten defectos concretos, no solamente que confirmen el ejemplo de clase.
 
-```text
-0 -- 1
+| Defecto hipotético | Entrada mínima propuesta | Resultado esperado | Resultado del método defectuoso |
+|---|---|---|---|
+| Reinicia `seen` dentro del bucle exterior. | Por determinar | Por determinar | Por determinar |
+| Incrementa el contador por cada vértice, incluso si ya está visto. | Por determinar | Por determinar | Por determinar |
+| Omite los vértices aislados. | Por determinar | Por determinar | Por determinar |
+| Solo marca el origen y sus vecinos inmediatos. | Por determinar | Por determinar | Por determinar |
+| Reinicia el contador cada vez que inicia una componente nueva. | Por determinar | Por determinar | Por determinar |
 
-2 -- 3
+1. Completa la tabla con grafos válidos de tamaño reducido, justificando cómo se manifiesta cada defecto. Si dos defectos no pueden distinguirse observando únicamente el contador para ninguna entrada válida, explica por qué.
+2. Incluye casos de grafo vacío, una componente con ciclo, componentes de tamaños diferentes y aristas repetidas.
+3. Construye un oráculo independiente basado en BFS o en etiquetas calculadas mediante BFS. Explica qué aspectos comparte con la implementación evaluada y qué defectos todavía podrían coincidir en ambas.
+4. Formula propiedades para verificar que renombrar vértices, reordenar vecinos o agregar una arista interna no modifica el contador. Formula otra propiedad para la inserción entre componentes distintas.
+5. Diseña una campaña para medir expansiones, entradas de adyacencia examinadas, inserciones y extracciones de pila. Explica qué mediciones respaldarían la cota Θ(1 + V + E) y qué trabajo redundante podría pasar inadvertido si solo se mide el tiempo.
 
-4
+#### C. Ampliaciones opcionales
 
-5 -- 6
-```
+##### Ampliación 1. Árbol de descubrimiento y reconstrucción de caminos
 
-Se agregan:
+Incorpora un arreglo `parent[]` a un DFS recursivo sobre un grafo dirigido. Registra el padre de cada vértice al descubrirlo desde otro.
 
-```text
-(1,2)
-(4,5)
-(3,4)
-```
+1. Especifica cómo se distinguen el origen, los no alcanzables y los vértices con padre. Formula el invariante que relaciona cada padre con una arista real y con el orden de descubrimiento.
+2. Demuestra por qué seguir padres no puede producir un ciclo y por qué la cadena de un alcanzable termina en el origen.
+3. Diseña una función que reconstruya el camino desde el origen hasta un destino, utilizando `Deque` cuando corresponda. Analiza el costo en función de la longitud del camino y no solo de V.
+4. Construye un ejemplo donde los árboles producidos por BFS y DFS conduzcan a caminos de diferente longitud. Explica qué garantiza cada algoritmo.
 
-Después de cada arista:
+##### Ampliación 2. Detectar ciclos dirigidos y justificar el resultado
 
-1. determina las componentes,
-2. determina el contador,
-3. identifica si la arista une regiones diferentes,
-4. explica por qué una arista interna no cambia el contador,
-5. explica por qué una arista entre componentes lo reduce en uno,
-6. diseña conceptualmente:
+Diseña conceptualmente `boolean hasDirectedCycle(Graph graph)` para un grafo dirigido que puede tener varias regiones. Utiliza los tres colores de DFS; no se requiere clasificar formalmente todas las aristas.
 
-```java
-boolean connectsDifferentComponents(Graph graph, int a, int b)
-```
+1. Especifica qué significa retornar `true` y qué significa retornar `false`. Justifica por qué examinar solamente los alcanzables desde un origen es insuficiente.
+2. Demuestra que una arista hacia un vértice `GRAY` del camino activo implica un ciclo. Argumenta también por qué, si existe un ciclo, un DFS completo encontrará una arista de ese tipo.
+3. Propón una ampliación que retorne un ciclo concreto mediante el arreglo de padres, en lugar de limitarse a un booleano.
+4. Diseña pruebas para un grafo acíclico con caminos convergentes, un lazo, un ciclo fuera de la región del primer origen y un grafo vacío. Analiza tiempo y espacio auxiliar en el peor caso.
 
-usando recorridos ya estudiados,
-7. analiza su costo.
+##### Ampliación 3. Diseñar un recorrido a partir de una política de pendientes
 
-#### Reto 14. Probar `dfsOrder` mediante propiedades
+En un sistema de análisis de dependencias se procesan tareas alcanzables desde una tarea inicial. Una tarea puede tener un conjunto de sucesoras, y varias tareas pueden apuntar a una misma sucesora.
 
-Diseña grafos pequeños para probar:
+1. Diseña un motor conceptual que separe el grafo, la información de estado y la política de selección de pendientes. Compara Queue, Stack y Priority Queue en cuanto al orden de extracción.
+2. Define un contrato que solo exija alcanzabilidad y unicidad de expansión. Establece qué condiciones debe cumplir la política para garantizar terminación y no omitir pendientes.
+3. Identifica qué información adicional se necesita para obtener las garantías específicas de BFS y del DFS recursivo. Explica por qué sustituir una cola por una pila o una cola de prioridad no basta, por sí solo, para resolver cualquier problema de caminos mínimos o reproducir eventos DFS.
+4. Compara el costo de las operaciones de pendientes usando una cola o pila de costo constante amortizado y una cola de prioridad basada en un heap. Declara cuántas inserciones y extracciones supones y justifica la cota obtenida.
 
-```text
-origen aislado
-cadena
-ramificación
-ciclo
-varias rutas hacia el mismo vértice
-grafo desconectado
-self-loop
-```
+#### Criterio de autoevaluación
 
-Para cada caso indica:
-
-1. propiedad verificada,
-2. vértices que deben aparecer,
-3. vértices que no deben aparecer,
-4. órdenes que podrían ser válidos,
-5. estado final esperado de los alcanzables,
-6. error típico detectado.
-
-Después diseña una verificación general de:
-
-```text
-cada vértice alcanzable aparece exactamente una vez
-```
-
-sin depender de un único orden exacto.
-
-#### Reto 15. Probar `countConnectedComponents`
-
-Diseña casos mínimos para:
-
-```text
-grafo vacío
-un vértice
-todos aislados
-una sola componente
-dos componentes
-componente con ciclo
-varios tamaños de componente
-aislado junto a componente grande
-```
-
-Para cada uno especifica:
-
-```text
-V
-aristas
-resultado esperado
-defecto que intenta detectar
-```
-
-Después diseña pruebas para detectar:
-
-1. `seen` reinicializado dentro del bucle,
-2. contador incrementado por cada vértice,
-3. aislados ignorados,
-4. `markComponent` que solo marca vecinos inmediatos,
-5. una prueba excesivamente dependiente del orden.
-
-### C. Ampliaciones opcionales
-
-#### Ampliación 1. `parent[]` y árbol DFS
-
-Añade:
-
-```java
-int[] parent;
-```
-
-Cuando `v` se descubre desde `u`:
-
-```text
-parent[v] = u
-```
-
-1. formula el invariante,
-2. construye el árbol DFS de un ejemplo,
-3. explica por qué no contiene todas las aristas del grafo,
-4. reconstruye el camino en el árbol desde un vértice a `source`,
-5. analiza el costo,
-6. explica por qué ese camino no tiene por qué ser mínimo,
-7. compara con `parent` producido por BFS.
-
-#### Ampliación 2. Detectar ciclo dirigido usando GRAY
-
-Diseña conceptualmente:
-
-```java
-boolean hasDirectedCycle(Graph graph)
-```
-
-usando:
-
-```text
-WHITE
-GRAY
-BLACK
-```
-
-La única idea adicional permitida es:
-
-```text
-una arista hacia un vértice GRAY
-regresa al camino activo
-```
-
-1. diseña el algoritmo,
-2. prueba un grafo acíclico,
-3. prueba un ciclo de tres vértices,
-4. prueba un self-loop,
-5. explica por qué no debes clasificar todas las aristas,
-6. analiza tiempo y espacio.
-
-#### Ampliación 3. Tres políticas de pendientes
-
-Compara conceptualmente:
-
-```text
-Queue
-Stack
-Priority Queue
-```
-
-sobre un conjunto de trabajo pendiente.
-
-1. explica qué elemento sale primero en cada estructura,
-2. relaciona Queue con BFS,
-3. relaciona Stack con DFS,
-4. da un ejemplo donde BFS y DFS produzcan órdenes muy distintos,
-5. explica qué información adicional necesitaría una Priority Queue para decidir prioridades,
-6. relaciona la comparación con Semana 7,
-7. concluye cómo la estructura auxiliar cambia el comportamiento global sin modificar el Graph.
+Una solución bien fundamentada identifica la especificación, formula los invariantes pertinentes, justifica su inicialización y preservación, establece terminación, deriva las cotas temporales y espaciales a partir del trabajo realizado y propone pruebas capaces de revelar errores. Las trazas y las ejecuciones son evidencia complementaria: no sustituyen el razonamiento general.
