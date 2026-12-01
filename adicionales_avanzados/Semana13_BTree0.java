@@ -1,5 +1,5 @@
 /*
- * CC-232 - Semana 13, lunes: nodo de BTree con arreglos de capacidad fija.
+ * CC-232 - Semana 13: nodo de BTree con arreglos de capacidad fija.
  * Adaptación didáctica de BTree de Pat Morin, sin BlockStore.
  */
 import java.util.Arrays;
