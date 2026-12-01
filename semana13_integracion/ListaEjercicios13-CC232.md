@@ -1,493 +1,99 @@
-### Ejercicios de la Semana 13
+### Ejercicios de la Semana 13: selección e integración de estructuras
 
-Estos ejercicios son opcionales y no requieren entrega obligatoria.
+Estos ejercicios son opcionales y no requieren una entrega obligatoria. La sección A reúne dos problemas de consolidación; la sección B propone retos de diseño, correctitud y análisis que integran las estructuras estudiadas hasta la Semana 13; la sección C contiene ampliaciones para quienes deseen profundizar. No se presupone que todos los problemas deban resolverse.
 
-No se presupone que todos deban resolverse. La sección de consolidación es deliberadamente breve. La mayor parte de la lista contiene problemas retadores que combinan conceptos de las Semanas 1 a 13.
+Para cada problema, identifica primero las operaciones necesarias, las propiedades que debe conservar el estado y las hipótesis de las que dependen los costos. Si propones una solución diferente de la sugerida, justifica su correctitud y su complejidad. No se exige implementar todas las propuestas: cada enunciado indica si requiere diseño, traza, demostración, pruebas o código.
 
-La Semana 13 funciona como una semana de **selección e integración**. Por ello, esta lista no busca repetir los ejercicios desarrollados en clase ni volver a implementar literalmente:
+### Herramientas y convenciones
 
-```text
-balanced(...)
-firstDuplicate(...)
-kthSmallest(...)
-serveNext(...)
-trickleDown(...)
-```
+Se pueden reutilizar arreglos, listas enlazadas, `ArrayList`, `Stack`, `Queue`, `Deque`, `HashMap`, `HashSet`, `TreeSet`, BST, AVL, heap binario y grafos con listas o matrices de adyacencia, según el contrato de cada ejercicio. No se requieren bibliotecas externas ni estructuras no estudiadas en clase. Las referencias a Quickselect y a un max-heap de tamaño `k` son ampliaciones opcionales.
 
-Tampoco se busca repetir de manera aislada:
+Al analizar una operación, distingue entre tiempo de peor caso, tiempo esperado y costo amortizado cuando corresponda. Separa el almacenamiento persistente de una estructura del espacio auxiliar utilizado durante una llamada. En los grafos, V representa el número de vértices y E el de aristas; en colecciones, n representa la cantidad de elementos existentes, salvo indicación contraria. Las operaciones de hashing tienen costo constante esperado bajo las hipótesis habituales sobre dispersión; una llamada individual puede ser más costosa.
 
-```text
-una inserción de arreglo dinámico ya vista
-una traza elemental de Stack o Queue
-una eliminación estándar de BST
-una rotación AVL conocida
-una extracción mínima idéntica a la Semana 7
-un rehashing idéntico a la Semana 9
-un primer duplicado idéntico a la Semana 10
-el BFS utilizado en la Semana 11
-el DFS y las componentes de la Semana 12
-```
-
-Esos problemas ya cumplieron su función introductoria en las lecturas, las actividades y los archivos de cada semana.
-
-La mayoría de los ejercicios de esta lista exige:
-
-```text
-razonar antes de ejecutar
-elegir una estructura a partir del patrón de operaciones
-separar ADT de implementación
-formular invariantes
-coordinar varios invariantes simultáneamente
-reconstruir estados lógicos y físicos
-detectar código que compila pero es incorrecto
-diseñar contraejemplos mínimos
-comparar representaciones
-analizar costos concretos y asintóticos
-distinguir peor caso, costo esperado y costo amortizado
-distinguir correctitud de eficiencia
-analizar tiempo frente a memoria
-diseñar operaciones compuestas
-diseñar pruebas que revelen errores estructurales
-combinar estructuras de distintas semanas
-justificar por qué una estructura es apropiada y otra no.
-```
-
-### Temas acumulados utilizados
-
-#### Semana 1
-
-```text
-arreglos dinámicos
-tamaño lógico
-capacidad
-acceso por índice
-resize
-crecimiento geométrico
-inserción
-eliminación
-desplazamientos
-búsqueda secuencial
-costo amortizado
-```
-
-#### Semana 2
-
-```text
-listas enlazadas
-nodos
-referencias
-recorridos
-modificación local
-costo de localizar frente a costo de modificar
-```
-
-#### Semana 3
-
-```text
-Stack
-Queue
-Deque
-LIFO
-FIFO
-operaciones por extremos
-ArrayDeque
-```
-
-#### Semanas 4 y 5
-
-```text
-BST
-orden
-búsqueda
-inserción
-eliminación
-sucesor
-predecesor
-altura
-casos de eliminación
-invariantes de orden
-```
-
-#### Semana 6
-
-```text
-AVL
-altura almacenada
-factor de balance
-rotaciones
-preservación del orden BST
-O(log n)
-```
-
-#### Semana 7
-
-```text
-Priority Queue
-BinaryHeap
-min-heap
-arreglo como árbol implícito
-parent
-left
-right
-bubbleUp
-trickleDown
-heapify
-extracción del mínimo
-```
-
-#### Semanas 8 y 9
-
-```text
-hashing
-hashCode
-función hash
-bucket
-colisiones
-encadenamiento
-factor de carga
-resize
-rehashing
-costo esperado
-costo amortizado
-```
-
-#### Semana 10
-
-```text
-Map
-Set
-HashMap
-HashSet
-TreeSet
-clave -> valor
-pertenencia
-unicidad
-orden como propiedad adicional
-elección de representación
-```
-
-#### Semana 11
-
-```text
-Graph
-lista de adyacencia
-matriz de adyacencia
-grafo dirigido
-grafo no dirigido
-outEdges
-outDegree
-BFS
-Queue
-seen
-alcanzabilidad
-distancias mínimas en número de aristas
-O(V+E)
-```
-
-#### Semana 12
-
-```text
-DFS
-Stack
-recursión
-WHITE
-GRAY
-BLACK
-pila de llamadas
-camino activo
-retroceso
-DFS iterativo
-componentes conexas
-seen global
-O(V+E)
-```
-
-#### Semana 13
-
-```text
-selección de estructuras
-operaciones dominantes
-invariantes coordinados
-problemas de selección
-min-heap para selección
-max-heap de tamaño k como alternativa
-Quickselect como ampliación conceptual
-sistemas que combinan varias estructuras
-estado derivado almacenado
-tiempo frente a memoria
-complejidad por operación
-```
-
-### Herramientas permitidas
-
-Cuando el enunciado lo permita pueden utilizarse:
-
-```java
-int[]
-boolean[]
-List<T>
-ArrayList<T>
-Deque<T>
-ArrayDeque<T>
-Map<K,V>
-HashMap<K,V>
-Set<T>
-HashSet<T>
-TreeSet<T>
-```
-
-También pueden reutilizarse las implementaciones conceptuales estudiadas de:
-
-```text
-lista enlazada
-BST
-AVL
-BinaryHeap
-Graph con lista de adyacencia
-Graph con matriz de adyacencia
-```
-
-No se requiere utilizar:
-
-```text
-Streams
-Collectors
-Collections.sort como sustitución automática de un problema de selección
-PriorityQueue como sustitución automática cuando el ejercicio pide razonar sobre el heap
-TreeMap
-LinkedHashSet
-ConcurrentHashMap
-GraphStream
-JGraphT
-```
-
-Tampoco se requiere estudiar ni implementar como contenido obligatorio:
-
-```text
-Red-Black Tree
-B-Tree
-Fibonacci Heap
-Binomial Heap
-Median of Medians
-componentes fuertemente conexas
-ordenamiento topológico
-Dijkstra
-Bellman-Ford
-Prim
-Kruskal
-Union-Find
-```
-
-Los ejercicios de la sección C son ampliaciones opcionales. Introducen ideas nuevas únicamente cuando pueden analizarse utilizando los conceptos disponibles hasta la Semana 13.
+Usa nombres de métodos y estructuras consistentes con los archivos de la semana. Cuando un ejercicio introduzca un contrato distinto del original de `ServiceSystem`, debe quedar explícito. No se proporcionan soluciones de los métodos pendientes de implementación.
 
 ### A. Consolidación esencial
 
-#### Ejercicio 1. Elegir la estructura antes de escribir código
+#### Ejercicio 1. Seleccionar una estructura a partir de una carga de trabajo
 
-Se deben diseñar diez componentes independientes.
+Una aplicación tendrá las siguientes necesidades. Cada caso es independiente:
 
-Sistema A:
+| Caso | Necesidad dominante | Restricción adicional |
+|---|---|---|
+| A | Procesar eventos por orden de llegada | No se necesita buscar eventos antiguos |
+| B | Deshacer la acción más reciente | Debe permitirse rehacer |
+| C | Consultar pertenencia por identificador | El orden no importa |
+| D | Consultar sucesor y predecesor | Mantener identificadores ordenados |
+| E | Extraer repetidamente el trabajo de menor prioridad | No se requiere consultar trabajos por posición |
+| F | Consultar registros por clave | Cada clave tiene un valor asociado |
+| G | Modificar una secuencia cerca de un nodo ya localizado | Las referencias permanecen válidas |
+| H | Recorrer vecinos de un grafo disperso | V = 100 000, grado promedio cercano a 4 |
+| I | Consultar millones de veces `hasEdge(u,v)` en un grafo denso | V = 400 |
+| J | Consultar por id y extraer por prioridad | Ninguna estructura única favorece ambas operaciones |
 
-```text
-se reciben eventos
-deben procesarse exactamente en orden de llegada
-```
+1. Para cada caso, identifica el ADT y una representación apropiada.
+2. Indica el invariante principal y la operación que resulta favorecida.
+3. Formula el costo relevante y señala si es de peor caso, esperado o amortizado.
+4. Propón una alternativa y explica qué se pierde o encarece con ella.
+5. En J, propone dos estructuras coordinadas y un invariante que relacione sus contenidos.
+6. Explica por qué conocer solamente una tabla de complejidades no basta para seleccionar una estructura.
 
-Sistema B:
+Concluye con una tabla que reúna operación dominante, representación, propiedad conservada, costo y principal limitación de cada elección.
 
-```text
-se reciben comandos
-se necesita deshacer siempre el comando más reciente
-```
+#### Ejercicio 2. Costos y contratos de operaciones compuestas
 
-Sistema C:
+Considera un sistema de trabajos que mantiene un heap de prioridad, un conjunto de ids atendidos y un acumulador de minutos. Supón que se atiende primero la menor prioridad numérica y, en caso de empate, el menor id. Los ids de tickets pendientes pueden repetirse, como ocurre en el contrato del archivo original.
 
-```text
-se almacenan códigos únicos
-se consulta pertenencia con mucha frecuencia
-el orden no importa
-```
+Se ejecuta esta secuencia:
 
-Sistema D:
+| Paso | Operación |
+|---:|---|
+| 1 | agregar ticket (id 8, prioridad 3, 9 min) |
+| 2 | agregar ticket (id 4, prioridad 1, 5 min) |
+| 3 | agregar ticket (id 6, prioridad 2, 7 min) |
+| 4 | atender el siguiente ticket |
+| 5 | agregar ticket (id 4, prioridad 1, 11 min) |
+| 6 | atender el siguiente ticket |
+| 7 | consultar pendientes y minutos acumulados |
 
-```text
-se almacenan códigos únicos
-se necesita recorrerlos de menor a mayor
-```
-
-Sistema E:
-
-```text
-se reciben trabajos con prioridad
-se elimina repetidamente el de menor prioridad numérica
-```
-
-Sistema F:
-
-```text
-se almacenan pares
-código -> nota
-se realizan muchas búsquedas exactas por código
-```
-
-Sistema G:
-
-```text
-se almacenan claves ordenadas
-se necesita sucesor y predecesor
-y se exige altura O(log n)
-```
-
-Sistema H:
-
-```text
-se conocen referencias directas a nodos
-y se realizan muchas modificaciones locales
-```
-
-Sistema I:
-
-```text
-se representan 100000 vértices
-cada vértice tiene en promedio 4 vecinos
-se recorren vecinos constantemente
-```
-
-Sistema J:
-
-```text
-V = 400
-el grafo es denso
-se realizan millones de consultas hasEdge(u,v)
-```
-
-Para cada sistema:
-
-1. identifica la operación dominante,
-2. indica el ADT requerido,
-3. elige una representación concreta,
-4. formula el invariante principal,
-5. indica el costo de la operación dominante,
-6. indica una propiedad que tu elección mantiene,
-7. indica una propiedad que deliberadamente no mantiene,
-8. propone una alternativa razonable,
-9. explica qué costo o propiedad empeora con la alternativa,
-10. indica si tu argumento utiliza peor caso, costo esperado o costo amortizado.
-
-Concluye:
-
-> ¿Por qué preguntar "cuál es la mejor estructura de datos" no tiene sentido sin conocer antes el patrón de operaciones?.
-
-#### Ejercicio 2. Una tabla de costos no sustituye el razonamiento
-
-Considera estas operaciones conceptuales:
-
-```text
-ArrayList.get(i)
-ArrayList.add(0,x)
-DLList.addAfter(node,x)
-Stack.push(x)
-Queue.remove()
-AVL.find(x)
-BinaryHeap.add(x)
-BinaryHeap.removeMin()
-HashSet.contains(x)
-TreeSet.contains(x)
-GraphList.outEdges(v)
-GraphMatrix.hasEdge(u,v)
-BFS(source)
-DFS(source)
-```
-
-Construye una tabla con:
-
-| Operación | Invariante que utiliza | Mejor caso relevante | Peor caso | Esperado/amortizado si aplica | Memoria auxiliar |
-|---|---|---:|---:|---|---|
-
-Después responde:
-
-1. ¿qué operaciones dependen de la altura de una estructura?,
-2. ¿qué operaciones dependen del grado de un vértice?,
-3. ¿qué operaciones dependen de una política FIFO o LIFO?,
-4. ¿cuáles dependen de hashing?,
-5. ¿cuáles tienen una cota amortizada relevante?,
-6. ¿cuáles tienen una cota esperada relevante?,
-7. ¿qué dos operaciones pueden tener el mismo `O(log n)` pero utilizar invariantes completamente distintos?,
-8. ¿qué dos recorridos tienen el mismo `O(V+E)` pero producen órdenes diferentes?,
-9. ¿por qué dos operaciones con la misma notación asintótica pueden realizar cantidades concretas de trabajo muy distintas?,
-10. ¿por qué una tabla de complejidades memorizada no permite elegir correctamente una estructura sin conocer las operaciones del problema?.
+1. Reconstruye el estado lógico del sistema después de cada paso.
+2. Diferencia el contenido lógico del heap de su disposición física como arreglo.
+3. Explica qué operaciones son compuestas y qué invariantes deben conservar al finalizar.
+4. Identifica una operación cuya respuesta se calcula desde otra estructura sin mantener un campo redundante.
+5. Describe un defecto que preserve el invariante del heap pero rompa la correctitud global.
+6. Explica por qué un id atendido no debe aceptarse nuevamente según el contrato original, aunque el mismo id sí pudo haber estado pendiente más de una vez antes de ser atendido.
+7. Establece una cota de tiempo para agregar y atender tickets, indicando las hipótesis del análisis.
 
 ### B. Retos integradores
 
-#### Reto 1. Agenda de trabajos con cuatro estructuras coordinadas
+#### Reto 1. Agenda de trabajos con índices coordinados
 
-Se desea implementar un sistema de trabajos con:
+Un sistema registra trabajos con los campos `id`, `priority`, `owner` y `minutes`. Debe permitir agregar nuevos trabajos, extraer el de menor prioridad (desempate por menor id), consultar existencia por id y conocer cuántos trabajos pendientes pertenecen a cada responsable. Los ids pendientes y atendidos deben ser globalmente únicos.
 
-```text
-id
-priority
-owner
-minutes
-```
+Se proponen un min-heap, un `HashMap<Integer,Task>` y un `HashMap<String,Integer>` para contar trabajos por responsable, además de un acumulador de minutos pendientes.
 
-Requisitos:
+1. Define el contrato de cada operación pública, incluidos rechazos y consultas vacías.
+2. Formula el invariante del heap y la correspondencia exacta entre heap y mapa por id.
+3. Formula los invariantes de las frecuencias por responsable y del acumulador.
+4. Diseña conceptualmente `addTask` y `removeNext` sin escribir la implementación del heap.
+5. Identifica todas las estructuras que deben cambiar para cada operación aceptada.
+6. Construye dos contraejemplos mínimos en los que una actualización incompleta deje un estado global incorrecto.
+7. Explica qué información persistente adicional hace falta para impedir la reutilización de un id ya atendido.
+8. Analiza tiempo y almacenamiento persistente, distinguiendo costos esperados y amortizados.
+9. Propón pruebas de propiedades que detecten divergencias entre las estructuras.
 
-```text
-1. agregar un trabajo nuevo
-2. extraer el trabajo con menor priority
-3. si priority empata, atender menor id
-4. consultar en O(1) esperado si un id existe
-5. consultar cuántos trabajos pertenecen a cada owner
-6. listar los ids de un owner no necesita estar ordenado
-```
+#### Reto 2. El índice por posición queda desincronizado
 
-Se propone mantener:
-
-```text
-BinaryHeap<Ticket> heap
-HashMap<Integer,Ticket> byId
-HashMap<String,Integer> countByOwner
-int totalPendingMinutes
-```
-
-No escribas primero el código.
-
-1. explica qué consulta resuelve cada estructura,
-2. formula el invariante del heap,
-3. formula el invariante entre `heap` y `byId`,
-4. formula el invariante de `countByOwner`,
-5. formula el invariante de `totalPendingMinutes`,
-6. diseña conceptualmente `addTicket`,
-7. diseña conceptualmente `removeNext`,
-8. identifica todas las estructuras que deben actualizarse en cada operación,
-9. construye un ejemplo donde actualizar el heap pero olvidar `byId` deje el sistema inconsistente,
-10. construye otro donde `countByOwner` quede incorrecto,
-11. determina el costo de cada operación,
-12. identifica qué parte es O(1) esperado y qué parte es O(log n),
-13. explica por qué mantener información redundante puede acelerar consultas,
-14. explica qué nuevos riesgos de correctitud introduce esa redundancia,
-15. diseña tres invariantes que podrían comprobarse mediante assertions en una versión de depuración.
-
-No utilices `java.util.PriorityQueue`.
-
-#### Reto 2. El índice rápido quedó desincronizado
-
-Se mantiene una colección de estudiantes:
+Se mantiene:
 
 ```java
 List<Student> students;
 Map<Integer,Integer> positionById;
 ```
 
-La intención es que:
+El mapa asocia cada id con la posición actual del estudiante dentro de la lista. Supón que los ids son únicos y que la lista es un `ArrayList`.
 
-```text
-positionById[id]
-```
-
-indique la posición actual del estudiante dentro de `students`.
-
-Un estudiante implementa:
+Un programador implementa:
 
 ```java
 void removeAt(int i) {
@@ -495,159 +101,60 @@ void removeAt(int i) {
 }
 ```
 
-y no actualiza el Map.
+1. Formula el invariante de correspondencia en ambas direcciones.
+2. Construye el ejemplo más pequeño en el que una consulta por id retorne una posición incorrecta.
+3. Explica por qué cada estructura puede conservar individualmente sus propiedades internas mientras falla el sistema completo.
+4. Diseña una reparación que preserve el orden de la lista y analiza su costo.
+5. Propón otra representación si se permite cambiar el orden al eliminar.
+6. Compara los costos de búsqueda y eliminación de ambas alternativas.
+7. Indica qué pruebas deberían ejecutarse después de cada eliminación.
 
-1. formula el invariante entre la lista y el Map,
-2. construye el ejemplo mínimo donde el error sea observable,
-3. explica por qué `students` puede seguir siendo una lista válida,
-4. explica por qué el sistema completo ya es incorrecto,
-5. determina qué posiciones cambian al eliminar en el medio,
-6. diseña una reparación correcta,
-7. analiza su costo,
-8. explica por qué el Map no convierte mágicamente la eliminación indexada en `O(1)`,
-9. propone una representación alternativa si las eliminaciones arbitrarias fueran extremadamente frecuentes,
-10. relaciona el problema con:
-   - desplazamientos de la Semana 1,
-   - referencias de la Semana 2,
-   - información redundante almacenada en AVL.
+#### Reto 3. Historial de cambios con deshacer, rehacer y unicidad
 
-#### Reto 3. Un historial con deshacer, rehacer y unicidad
+Una aplicación mantiene operaciones reversibles y documentos abiertos. Se exige que `undo` revierta la operación aplicada más reciente; `redo` reaplique la última deshecha; `open(id)` rechace un documento ya abierto; y `close(id)` retire un documento del conjunto de abiertos.
 
-Se diseña un editor con:
+1. Selecciona las estructuras auxiliares y justifica cada elección.
+2. Determina qué ocurre con el historial de rehacer después de una nueva edición.
+3. Traza `edit A`, `edit B`, `undo`, `edit C`, `redo` e indica qué operaciones tienen éxito.
+4. Formula los invariantes de ambas pilas y del conjunto de documentos abiertos.
+5. Explica qué errores introduciría reemplazar la pila de deshacer por una cola FIFO.
+6. Analiza el costo de las operaciones y distingue los requisitos de orden de llegada, orden de deshacer y orden de visualización.
+7. Extiende el contrato para listar documentos en orden creciente e identifica el cambio de representación necesario.
 
-```text
-undo
-redo
-documentos abiertos
-```
+#### Reto 4. Frecuencias y cambios de prioridad
 
-Requisitos:
+Se recibe un flujo de enteros. Se desea conocer la frecuencia de cada valor, la cantidad de valores diferentes y un valor de frecuencia máxima. No es necesario conservar la secuencia original. El número de valores diferentes es u y se permite almacenar O(u) estados persistentes, pero no volver a recorrer todas las u claves en cada inserción.
 
-```text
-undo
-    revierte la operación más reciente
+1. Diseña una representación principal para las frecuencias.
+2. Decide cómo mantener el número de claves diferentes en tiempo constante.
+3. Propón una forma de consultar la frecuencia máxima sin recorrer todo el mapa en cada consulta.
+4. Si utilizas un heap, explica qué ocurre con la prioridad de una clave cuando aumenta su frecuencia.
+5. Distingue entre actualizar una entrada existente y agregar una nueva entrada potencialmente obsoleta.
+6. Explica por qué una estrategia de duplicar entradas de heap puede superar el presupuesto persistente O(u) después de muchas actualizaciones.
+7. Propón una política que cumpla el presupuesto, o explica qué operación adicional exige a la estructura de prioridad elegida.
+8. Formula invariantes y costos para tu propuesta; aclara cualquier operación que pueda costar O(u).
+9. Compara con la alternativa sencilla de mantener solo un mapa y buscar el máximo cuando se solicite.
 
-redo
-    reaplica la operación más recientemente deshecha
+#### Reto 5. Tres cargas de trabajo sobre un conjunto ordenable
 
-open(id)
-    no permite abrir dos veces el mismo documento
+Se almacenan identificadores únicos.
 
-close(id)
-    elimina el documento del conjunto de abiertos
-```
+| Carga | Consultas de pertenencia | Inserciones | Predecesor y sucesor | Recorridos ordenados |
+|---|---:|---:|---:|---:|
+| A | 90 % | 10 % | 0 % | 0 % |
+| B | 40 % | 20 % | 40 % | 0 % |
+| C | 20 % | 10 % | 0 % | 70 % |
 
-1. elige estructuras para `undo`, `redo` y `openDocuments`,
-2. justifica cada elección,
-3. formula un invariante para cada estructura,
-4. explica qué debe ocurrir con `redo` después de ejecutar una operación nueva,
-5. construye una secuencia:
-   ```text
-   edit A
-   edit B
-   undo
-   edit C
-   ```
-   y determina los estados de ambas pilas,
-6. explica por qué Queue sería incorrecta para `undo`,
-7. explica por qué TreeSet sería innecesario si el orden de documentos abiertos no importa,
-8. determina costos esperados,
-9. diseña una versión donde además se necesite listar documentos en orden creciente de id,
-10. identifica qué estructura cambiarías y qué costo aparece.
+1. Compara `HashSet`, `TreeSet` y AVL propio para cada carga.
+2. Justifica la elección desde las operaciones disponibles, no solo desde una cifra de complejidad.
+3. Explica qué soporte adicional se necesitaría para obtener predecesor y sucesor usando una tabla hash.
+4. Distingue O(1) esperado de O(log n) garantizado para las implementaciones apropiadas.
+5. Estudia cómo cambiaría tu respuesta si las actualizaciones fueran mucho más frecuentes.
+6. Define un experimento reproducible para comparar tus alternativas, incluyendo tamaños, distribuciones de claves y métricas.
 
-#### Reto 4. Un sistema de frecuencias con memoria limitada
+#### Reto 6. Heap válido con una política de prioridad equivocada
 
-Se recibe una secuencia de enteros.
-
-Se desea mantener en todo momento:
-
-```text
-frecuencia de cada valor visto
-cantidad de valores distintos
-valor con mayor frecuencia actual
-```
-
-Condiciones:
-
-```text
-no se permite recorrer toda la historia después de cada inserción
-el orden de llegada no necesita conservarse
-```
-
-Diseña una solución usando estructuras estudiadas.
-
-1. identifica qué información puede mantener un `Map<Integer,Integer>`,
-2. determina cómo obtener la cantidad de valores distintos en `O(1)`,
-3. explica por qué recalcular el máximo recorriendo todo el Map después de cada inserción puede ser costoso,
-4. propone una estrategia adicional para mantener el máximo,
-5. si eliges un heap, explica qué ocurre cuando cambia la frecuencia de una clave ya presente,
-6. identifica el problema de claves obsoletas si insertas una nueva pareja `(frequency,value)` en cada actualización,
-7. diseña una estrategia para detectar entradas obsoletas al extraer,
-8. formula los invariantes coordinados,
-9. analiza tiempo y memoria,
-10. compara con una solución que simplemente recorra el Map al final.
-
-No es necesario implementar una operación de `decreaseKey` o `increaseKey`.
-
-#### Reto 5. AVL, HashSet o TreeSet bajo tres cargas de trabajo
-
-Se almacenan identificadores distintos.
-
-Carga A:
-
-```text
-90 % contains
-10 % add
-no importa el orden
-```
-
-Carga B:
-
-```text
-40 % contains
-20 % add
-20 % predecessor
-20 % successor
-```
-
-Carga C:
-
-```text
-20 % contains
-10 % add
-70 % recorrido completo ordenado
-```
-
-Compara:
-
-```text
-HashSet
-TreeSet
-AVL propio
-```
-
-Para cada carga:
-
-1. elige una estructura,
-2. justifica el costo dominante,
-3. indica qué propiedad adicional ofrece TreeSet/AVL,
-4. explica cuándo esa propiedad no compensa su costo,
-5. distingue O(1) esperado de O(log n) garantizado bajo el modelo estudiado,
-6. explica por qué HashSet no puede responder sucesor eficientemente,
-7. explica por qué un heap tampoco sustituye a un árbol ordenado,
-8. propone qué cambiaría si se necesitara solamente el mínimo.
-
-#### Reto 6. El heap es correcto, pero el comparador no representa el requisito
-
-Un sistema de tareas necesita:
-
-```text
-mayor prioridad numérica primero
-si hay empate:
-    menor id primero
-```
-
-Un estudiante reutiliza:
+El requisito exige atender primero la **mayor** prioridad numérica y desempatar por menor id. Un programador reutiliza:
 
 ```java
 boolean less(Task a, Task b) {
@@ -658,66 +165,31 @@ boolean less(Task a, Task b) {
 }
 ```
 
-y construye un min-heap sobre ese comparador.
+1. Construye tres tickets que permitan observar un orden de atención contrario al contrato.
+2. Distingue invariante estructural respecto del comparador utilizado y correctitud semántica respecto del requisito.
+3. Especifica conceptualmente la relación de prioridad correcta.
+4. Explica por qué la reparación no exige reemplazar `bubbleUp` ni `trickleDown` si ambos respetan la relación elegida.
+5. Explica qué ocurre si se permite empatar también el id.
+6. Compara orden determinista, estabilidad de llegada y unicidad de identificadores.
+7. Propón pruebas que detecten tanto un comparador equivocado como una reparación incorrecta del heap.
 
-1. explica qué orden implementa realmente,
-2. construye tres tareas que hagan visible el error,
-3. distingue:
-   - heap estructuralmente válido,
-   - política de prioridad incorrecta,
-4. corrige conceptualmente el comparador,
-5. explica por qué `bubbleUp` y `trickleDown` no necesitan cambiar si usan siempre el comparador,
-6. formula el invariante correcto en términos de la relación elegida,
-7. explica por qué la correctitud de una estructura depende también del contrato semántico del comparador,
-8. relaciona esta idea con el invariante de orden de BST.
+#### Reto 7. Rehashing correcto, contador incorrecto
 
-#### Reto 7. Rehashing correcto, metadata incorrecta
+Una tabla hash por encadenamiento conserva buckets, capacidad y un campo `size` que representa el número de claves almacenadas. Después de un `resize`, todas las claves siguen en el bucket correcto, pero `size` se establece en cero y nunca se restaura.
 
-Una tabla hash con encadenamiento mantiene:
+1. Formula el invariante entre `size` y el conjunto de entradas presentes.
+2. Construye una ejecución con cinco claves que produzca la inconsistencia.
+3. Identifica qué consultas pueden seguir devolviendo respuestas correctas.
+4. Explica qué decisiones posteriores de crecimiento o estadísticas pueden resultar incorrectas.
+5. Distingue reinserción física de una clave existente y aumento lógico del tamaño.
+6. Diseña una reparación que no altere indebidamente el número de elementos.
+7. Justifica el tiempo del redimensionamiento y el costo amortizado de una secuencia de inserciones bajo crecimiento geométrico.
 
-```text
-table
-size
-capacity
-```
+#### Reto 8. Nombres externos e identificadores internos en una red
 
-Durante `resize()` se reconstruyen correctamente todos los buckets usando la nueva capacidad, pero el estudiante ejecuta:
+Una red no dirigida de colaboración utiliza nombres de personas, pero el grafo almacena ids enteros compactos. El sistema debe responder alcanzabilidad, distancia mínima en número de aristas, componentes conexas y resultados expresados nuevamente mediante nombres.
 
-```text
-size = 0
-```
-
-y nunca vuelve a incrementarlo porque considera que las entradas "ya existían".
-
-1. explica qué parte física queda correcta,
-2. explica qué parte lógica queda incorrecta,
-3. construye un ejemplo con cinco claves,
-4. muestra el estado antes y después de resize,
-5. formula el invariante entre `size` y el contenido lógico,
-6. determina qué operaciones posteriores pueden fallar aunque `contains` siga funcionando,
-7. explica por qué reinserción física no equivale a nueva inserción lógica,
-8. relaciona el defecto con:
-   - tamaño/capacidad de Semana 1,
-   - rehashing de Semana 9,
-   - invariantes coordinados de Semana 13,
-9. analiza el costo del resize,
-10. indica qué parte del costo global es amortizada.
-
-#### Reto 8. Nombres externos, ids internos y dos recorridos de grafo
-
-Una red de colaboración utiliza nombres:
-
-```text
-"ana"
-"beto"
-"carla"
-"diego"
-"elena"
-"fabio"
-"gina"
-```
-
-Se desea mantener:
+Se mantienen:
 
 ```java
 Map<String,Integer> nameToId;
@@ -725,410 +197,187 @@ List<String> idToName;
 Graph graph;
 ```
 
-Requisitos:
+1. Especifica el invariante de correspondencia entre los nombres y sus ids.
+2. Distingue qué operaciones requieren BFS y cuáles permiten BFS o DFS.
+3. Elige una representación de grafo adecuada para una red dispersa.
+4. Diseña el manejo de nombres inexistentes y de personas aisladas.
+5. Explica qué ocurre si se elimina un nombre del arreglo de ids sin actualizar el grafo.
+6. Analiza por separado el costo del mapeo esperado y el costo del recorrido.
+7. Construye un ejemplo donde DFS encuentre primero un camino más largo que el mínimo.
+8. Diseña pruebas que validen tanto las respuestas del grafo como la traducción de ids a nombres.
 
-```text
-A. saber si dos personas están conectadas por algún camino
-B. obtener el número mínimo de relaciones desde una persona hasta otra
-C. listar las componentes conexas
-D. presentar los resultados nuevamente con nombres
-```
+#### Reto 9. Componentes bajo inserciones de aristas
 
-1. formula el invariante entre `nameToId` e `idToName`,
-2. decide lista o matriz de adyacencia para un grafo disperso,
-3. elige BFS o DFS para A,
-4. elige BFS o DFS para B,
-5. elige BFS o DFS para C,
-6. explica por qué una misma representación admite ambos recorridos,
-7. diseña el estado auxiliar de cada operación,
-8. analiza el costo del mapeo de nombres,
-9. analiza el costo de cada recorrido,
-10. explica por qué `HashMap` no sustituye al `Graph`,
-11. explica por qué BFS y DFS pueden responder A,
-12. explica por qué DFS no garantiza la respuesta correcta para B si se toma el primer camino encontrado,
-13. construye un grafo pequeño donde DFS encuentre primero un camino más largo.
+Se tiene un grafo no dirigido con V vértices. Inicialmente se calcula un identificador de componente para cada vértice. Luego se agregan aristas y nunca se eliminan.
 
-#### Reto 9. Grafo dinámico: ¿recalcular o mantener información?
+1. Explica cuándo una inserción deja intacto el número de componentes y cuándo lo reduce exactamente en uno.
+2. Analiza la estrategia de recomputar todas las componentes después de cada arista nueva.
+3. Propón una estrategia de mantenimiento simple utilizando el arreglo de componentes y recorridos ya estudiados.
+4. Explica cómo cambia el costo si una fusión obliga a renombrar muchos vértices.
+5. Formula un invariante sobre las etiquetas de componentes después de cada actualización.
+6. Compara los costos acumulados de ambas estrategias para q inserciones.
+7. Indica qué operaciones abstractas serían útiles en una estructura especializada futura, sin implementarla.
 
-Se tiene un grafo no dirigido de `V` vértices.
+#### Reto 10. Profundidad de DFS y memoria disponible
 
-Inicialmente se calcula:
+Compara dos grafos dirigidos sobre V vértices, con exactamente V - 1 aristas en cada uno: A es una cadena desde 0 hasta V - 1 y B es una estrella dirigida desde 0 hacia todos los demás vértices.
 
-```text
-componentId[v]
-```
+1. Determina la profundidad máxima de llamadas recursivas desde 0 en cada caso.
+2. Explica por qué sus tiempos de recorrido tienen el mismo orden asintótico.
+3. Compara el riesgo práctico de desbordar la pila de llamadas.
+4. Explica las diferencias entre una pila explícita de ids y una pila de marcos que conserva el siguiente vecino por examinar.
+5. Construye un grafo pequeño en que marcar al retirar origine inserciones redundantes.
+6. Distingue correctitud de alcanzabilidad, reproducción fiel de DFS y uso de memoria.
+7. Establece las cotas temporales y espaciales para las variantes que elijas, justificando cuándo pueden repetirse ids.
 
-para todos los vértices.
+#### Reto 11. Una eliminación compuesta con costo oculto
 
-Después se agregan aristas nuevas, pero nunca se eliminan.
-
-Un estudiante propone volver a ejecutar un recorrido completo después de cada nueva arista.
-
-1. determina el costo de una recomputación completa,
-2. explica cuándo una nueva arista no cambia el número de componentes,
-3. explica cuándo puede reducirlo en uno,
-4. identifica qué información de `componentId` permitiría detectar conceptualmente ambos casos,
-5. analiza el problema de actualizar todos los ids de una componente después de fusionar dos componentes,
-6. compara:
-   - recomputar siempre,
-   - mantener metadata incremental simple,
-7. explica qué compromiso tiempo/memoria aparece,
-8. indica por qué una solución óptima para muchas actualizaciones conduciría a una estructura no estudiada todavía,
-9. sin nombrar ni implementar esa estructura, explica qué operaciones abstractas necesitaríamos.
-
-El objetivo es reconocer el límite de las estructuras disponibles, no introducir un algoritmo nuevo.
-
-#### Reto 10. DFS recursivo frente a iterativo bajo restricciones de memoria
-
-Se tienen dos grafos con el mismo número de vértices y aristas.
-
-Grafo A:
-
-```text
-0 -> 1 -> 2 -> ... -> V-1
-```
-
-Grafo B:
-
-```text
-0 -> 1
-0 -> 2
-...
-0 -> V-1
-```
-
-Se exige recorrer todos los alcanzables.
-
-1. compara la profundidad máxima del DFS recursivo,
-2. compara el tiempo asintótico,
-3. compara el espacio lógico de visitados,
-4. explica por qué el riesgo de `StackOverflowError` es muy distinto,
-5. diseña un DFS iterativo con `Deque`,
-6. explica qué parte de la pila pasa de implícita a explícita,
-7. compara marcar al `push` frente a marcar al `pop`,
-8. construye un grafo donde marcar al `pop` produzca inserciones duplicadas,
-9. explica por qué el algoritmo puede seguir siendo correcto,
-10. distingue:
-   - memoria asintótica,
-   - límite práctico de la pila de ejecución,
-   - trabajo redundante.
-
-#### Reto 11. Un sistema parece O(1), pero esconde una operación lineal
-
-Se mantiene:
+Un sistema mantiene:
 
 ```java
 Map<Integer,Student> byId;
 List<Student> orderedByArrival;
 ```
 
-Un método:
+La lista es un `ArrayList` y contiene las mismas referencias almacenadas en el mapa. El método elimina primero por id en el mapa y después busca y elimina el mismo objeto en la lista.
 
-```java
-boolean removeStudent(int id) {
-    Student s = byId.remove(id);
-    if (s == null) return false;
-    orderedByArrival.remove(s);
-    return true;
-}
-```
+1. Analiza el costo esperado de la eliminación por clave en el mapa.
+2. Analiza por separado la búsqueda y el desplazamiento en la lista.
+3. Obtén el costo asintótico de la operación compuesta.
+4. Propón una alternativa que conserve estrictamente el orden de llegada.
+5. Propón otra que permita cambiar ese orden a cambio de eliminar más rápido.
+6. Especifica los invariantes que cada alternativa debe conservar.
+7. Diseña una prueba que detecte la ausencia de actualización de una de las representaciones.
 
-Supón que `ArrayList.remove(Object)` debe buscar el objeto.
+#### Reto 12. Pruebas de propiedades entre estructuras distintas
 
-1. analiza el costo de `byId.remove(id)`,
-2. analiza el costo de localizar `s` en la lista,
-3. analiza el costo de desplazar después de eliminar,
-4. obtiene el costo total,
-5. explica por qué "usar HashMap hace remove O(1)" es una afirmación incorrecta para la operación compuesta,
-6. propone una representación alternativa si conservar el orden de llegada fuera obligatorio,
-7. propone otra si el orden de llegada dejara de importar,
-8. identifica los nuevos invariantes de cada alternativa,
-9. explica por qué la complejidad de un método debe analizar todas las estructuras que modifica.
+Una biblioteca educativa contiene un arreglo dinámico, un AVL, un heap binario, una tabla hash por encadenamiento y un grafo no dirigido con listas de adyacencia.
 
-#### Reto 12. La batería de pruebas debe revelar invariantes rotos
+Se sospechan estos defectos:
 
-Se recibe un repositorio desconocido que implementa:
+| Estructura o algoritmo | Defecto potencial |
+|---|---|
+| Arreglo dinámico | Un redimensionamiento omite el último elemento |
+| AVL | Una rotación deja una altura almacenada incorrecta |
+| Heap | `removeMin` devuelve bien el mínimo, pero rompe el heap restante |
+| Tabla hash | Rehashing deja una clave en un bucket incorrecto |
+| Grafo | Una inserción no dirigida modifica solo una lista |
+| BFS | El mismo vértice puede encolarse innecesariamente varias veces |
+| DFS | Se marca `BLACK` antes de completar el procesamiento de los vecinos |
 
-```text
-DynamicArray
-AVL
-BinaryHeap
-HashSet conceptual
-Graph con lista de adyacencia
-```
+1. Para cada defecto, diseña un estado inicial pequeño y la mínima secuencia de operaciones que podría revelarlo.
+2. Identifica el invariante que se intenta falsar.
+3. Separa observaciones de salida pública de inspecciones de estado permitidas en una versión de pruebas.
+4. Explica por qué una única salida final correcta no demuestra la preservación de los invariantes.
+5. Propón una propiedad que pueda verificarse después de cada operación en vez de esperar al final.
 
-Solo puedes ejecutar un número pequeño de pruebas.
-
-Diseña una batería que revele al menos un posible defecto en cada categoría:
-
-```text
-DynamicArray
-    resize pierde un elemento
-
-AVL
-    una rotación conserva BST pero deja altura incorrecta
-
-BinaryHeap
-    removeMin devuelve el mínimo pero deja el heap roto
-
-HashSet
-    resize conserva size pero ubica una clave en bucket incorrecto
-
-Graph
-    addUndirectedEdge agrega solamente una dirección
-
-BFS
-    marca al retirar y encola repetidamente
-
-DFS
-    marca BLACK antes de terminar vecinos
-```
-
-Para cada prueba indica:
-
-1. estado inicial mínimo,
-2. secuencia mínima de operaciones,
-3. resultado observable,
-4. invariante que la prueba intenta falsar,
-5. por qué un `main()` que solo verifica una salida final podría no detectar el defecto.
-
-Concluye:
-
-> ¿Por qué probar propiedades internas mediante estados pequeños puede ser más informativo que probar solamente entradas grandes?.
-
-#### Reto 13. Mismo orden asintótico, distinto trabajo real
+#### Reto 13. Misma cota, diferente cantidad de trabajo
 
 Compara estas situaciones:
 
-```text
-A. add(0,x) en un ArrayList con n = 100000
-B. add(n,x) con capacidad disponible
-C. AVL.find(x) con altura 17
-D. BinaryHeap.add(x) cuando no sube
-E. BinaryHeap.add(x) cuando sube hasta la raíz
-F. HashSet.contains(x) en bucket de longitud 1
-G. HashSet.contains(x) en bucket de longitud 25
-H. BFS sobre un grafo con V=100000, E=100005
-I. BFS sobre V=100000, E=9000000
-```
+| Caso | Operación y condición |
+|---|---|
+| A | Insertar en la posición inicial de un `ArrayList` con n = 100 000 |
+| B | Agregar al final de ese arreglo con capacidad disponible |
+| C | Buscar en un AVL de altura 17 |
+| D | Insertar en un heap sin realizar intercambios |
+| E | Insertar en un heap y ascender hasta la raíz |
+| F | Buscar en un bucket de longitud 1 |
+| G | Buscar en un bucket de longitud 25 |
+| H | BFS con V = 100 000 y E = 100 005 |
+| I | BFS con V = 100 000 y E = 9 000 000 |
 
-1. indica la cota asintótica relevante,
-2. estima qué trabajo concreto domina,
-3. identifica casos cercanos al mejor comportamiento,
-4. identifica casos cercanos al peor comportamiento,
-5. explica por qué `O(log n)` no significa realizar exactamente `log n` intercambios,
-6. explica por qué `O(V+E)` puede describir recorridos con cantidades muy diferentes de trabajo,
-7. distingue análisis asintótico de traza concreta,
-8. explica qué información adicional necesitas para estimar tiempo real.
+1. Indica la cota asintótica adecuada para cada situación.
+2. Identifica qué operaciones elementales dominan el trabajo real.
+3. Da una estimación de conteos, sin confundirlos con segundos de ejecución.
+4. Explica por qué dos costos expresados como O(log n) pueden implicar números de comparaciones muy distintos.
+5. Explica por qué O(V + E) puede representar recorridos con cargas muy distintas.
+6. Propón un diseño experimental que controle calentamiento, tamaños y distribución de entradas.
 
-#### Reto 14. Diseñar un índice doble sin inconsistencias
+#### Reto 14. Dos índices sobre libros que pueden divergir
 
-Se almacenan objetos:
-
-```text
-Book {
-    isbn
-    year
-    title
-}
-```
-
-Requisitos:
-
-```text
-buscar por isbn rápidamente
-recorrer por year de menor a mayor
-no permitir dos libros con el mismo isbn
-```
-
-Se propone:
+Un catálogo almacena libros con `isbn`, `year` y `title`. Debe buscar rápidamente por ISBN, recorrer libros por año e impedir ISBN duplicados. Se proponen:
 
 ```text
 HashMap<String,Book> byIsbn
-AVL<Book> byYear
+AVL<Book> byYear, ordenado por (year, isbn)
 ```
 
-donde el AVL ordena por:
+1. Formula el invariante entre ambos índices y la política de unicidad.
+2. Diseña conceptualmente `addBook`, `removeByIsbn` y una operación que cambie el año de publicación.
+3. Demuestra con un contraejemplo por qué modificar `year` directamente dentro de un objeto ya indexado puede romper el orden del AVL.
+4. Analiza los costos esperados y de peor caso de las operaciones compuestas.
+5. Distingue entre recuperación ante un fallo lógico de validación y una interrupción inesperada a mitad de una actualización.
+6. Propón qué estado debería observarse antes y después de cada operación para detectar inconsistencias.
+7. Explica qué restricciones necesitaría el sistema para garantizar atomicidad; no es necesario implementar transacciones.
 
-```text
-(year, isbn)
-```
+#### Reto 15. Arquitectura integrada de una plataforma académica
 
-1. explica por qué hacen falta dos índices,
-2. formula el invariante entre ambos,
-3. diseña conceptualmente `addBook`,
-4. diseña `removeByIsbn`,
-5. explica qué ocurre si se actualiza el `year` de un libro,
-6. demuestra por qué modificar `year` en el objeto sin reubicarlo en AVL rompe el invariante,
-7. determina el costo de cada operación,
-8. construye una ejecución donde un índice se actualiza y el otro no,
-9. diseña una estrategia de recuperación si la segunda actualización falla,
-10. explica por qué la integración de estructuras introduce problemas parecidos a mantener índices en un sistema real.
+Una plataforma académica debe administrar estudiantes, cursos, solicitudes de matrícula, historial de atención y relaciones de prerrequisitos. Además, debe listar determinados identificadores en orden, permitir deshacer la última modificación administrativa y analizar una red no dirigida de colaboración.
 
-No es necesario implementar transacciones.
+Las operaciones son: buscar estudiantes por código; impedir duplicados; atender solicitudes por prioridad; saber si una solicitud fue atendida; acumular minutos; representar relaciones entre cursos; consultar alcanzabilidad; obtener grupos conectados en la red de colaboración; listar códigos ordenados; y deshacer cambios recientes.
 
-#### Reto 15. Diseño final: elegir una arquitectura de estructuras
+1. Identifica los ADT y las representaciones necesarias para atender todas las operaciones.
+2. Define qué información constituye estado primario y qué información es derivada o histórica.
+3. Formula al menos cinco invariantes, incluyendo tres que relacionen estructuras diferentes.
+4. Propón el contrato de una inserción, una eliminación, una atención y una operación de deshacer.
+5. Establece cómo se tratarán identificadores repetidos y solicitudes inválidas.
+6. Diseña una secuencia de al menos ocho operaciones que permita comprobar el estado global.
+7. Construye dos contraejemplos de inconsistencias producidas por actualizaciones incompletas.
+8. Analiza tiempo y espacio de las operaciones, diferenciando costos esperados, amortizados y de peor caso.
+9. Explica qué estructuras reutilizan BFS, DFS, `Map`, `Set`, heaps y pilas.
+10. Identifica un requisito que obligaría a cambiar una representación elegida.
+11. Presenta una tabla final con necesidad, ADT, representación, invariante, operación dominante y costo.
 
-Debes diseñar el núcleo de una plataforma académica que mantiene:
-
-```text
-estudiantes
-cursos
-solicitudes
-prerrequisitos
-```
-
-Operaciones:
-
-```text
-1. buscar estudiante por código
-2. impedir códigos duplicados
-3. mantener solicitudes de matrícula por prioridad
-4. conocer si una solicitud ya fue atendida
-5. obtener cantidad total de minutos de atención
-6. representar prerrequisitos entre cursos
-7. determinar qué cursos son alcanzables desde un curso dado
-8. detectar grupos desconectados en una versión no dirigida de una red de colaboración
-9. listar ciertos códigos en orden creciente
-10. permitir deshacer la última modificación administrativa
-```
-
-Solo puedes elegir entre estructuras estudiadas en las Semanas 1 a 13.
-
-Entrega un diseño, no una implementación completa.
-
-Para cada operación:
-
-1. elige un ADT,
-2. elige una representación,
-3. justifica la elección,
-4. formula el invariante relevante,
-5. determina la complejidad,
-6. indica si la cota es peor caso, esperada o amortizada.
-
-Después:
-
-7. identifica qué estructuras contienen información redundante,
-8. formula al menos tres invariantes que relacionen estructuras distintas,
-9. construye un ejemplo de inconsistencia entre dos índices,
-10. identifica qué operación sería la más costosa,
-11. indica qué requisito cambiaría tu elección de representación,
-12. explica qué parte del sistema reutiliza BFS,
-13. explica qué parte reutiliza DFS,
-14. explica dónde HashSet es preferible a TreeSet,
-15. explica dónde AVL/TreeSet es preferible a HashSet,
-16. explica dónde un BinaryHeap es preferible a un BST,
-17. explica por qué ninguna estructura estudiada es universalmente mejor que las demás.
-
-Concluye con una tabla:
-
-| Necesidad | ADT | Representación | Invariante | Costo |
-|---|---|---|---|---|
+No se pide una implementación completa ni el uso de bibliotecas externas.
 
 ### C. Ampliaciones opcionales
 
-#### Ampliación 1. Selección con max-heap de tamaño `k`
+#### Ampliación 1. Selección con max-heap de tamaño k
 
-Sin utilizar la solución de `kthSmallest(...)` trabajada en clase, diseña otra estrategia para obtener el `k`-ésimo menor de un flujo de `n` enteros.
+Se recibe una secuencia de n enteros y se desea calcular el k-ésimo menor conservando como máximo O(k) elementos auxiliares. No se puede ordenar todo el flujo ni conservar la entrada completa.
 
-Restricciones:
+1. Explica qué representan los elementos del max-heap después de procesar cada prefijo.
+2. Formula un invariante que admita valores repetidos.
+3. Especifica qué debe ocurrir cuando el valor entrante es mayor, igual o menor que la raíz.
+4. Demuestra que el resultado final es el k-ésimo menor contando multiplicidades.
+5. Analiza tiempo y espacio utilizando una cota válida también para k = 1.
+6. Compara el costo con construir un min-heap de n elementos cuando la entrada sí puede almacenarse.
+7. Explica para qué relaciones entre k y n puede convenir cada alternativa.
 
-```text
-solo puedes conservar O(k) elementos auxiliares
-no puedes ordenar todo el flujo
-```
+#### Ampliación 2. Quickselect y el efecto de los duplicados
 
-Utiliza conceptualmente un:
+Se desea seleccionar el elemento de rango k mediante particiones, sin ordenar completamente el arreglo. Utiliza como ejemplo `[11, 4, 8, 2, 15, 7, 3, 10]` y pivote 7.
 
-```text
-max-heap de tamaño k
-```
+1. Realiza una partición correcta e indica la posición definitiva del pivote.
+2. Determina qué región puede descartarse para encontrar el tercer menor.
+3. Justifica por qué no es necesario ordenar la región descartada.
+4. Construye una secuencia de pivotes que provoque un comportamiento desfavorable.
+5. Explica el problema de usar una partición de dos vías con un arreglo de elementos iguales.
+6. Compara conceptualmente una partición de dos vías y una de tres vías.
+7. Formula el resultado del k-ésimo menor con duplicados usando conteos de valores estrictamente menores y menores o iguales.
+8. Compara tiempos, espacio y modificación de entrada frente a las estrategias basadas en heaps.
 
-1. explica qué representa la raíz,
-2. indica qué hacer con los primeros `k` elementos,
-3. indica qué hacer cuando llega un valor mayor o igual que la raíz,
-4. indica qué hacer cuando llega un valor menor,
-5. formula el invariante del heap,
-6. demuestra por qué al final la raíz es el `k`-ésimo menor,
-7. analiza tiempo,
-8. analiza espacio,
-9. compara con un min-heap de los `n` elementos,
-10. determina para qué relaciones entre `k` y `n` puede ser atractiva esta estrategia.
+No se requiere implementar Quickselect.
 
-#### Ampliación 2. Quickselect como selección parcial
+#### Ampliación 3. Tres índices y la cardinalidad de los responsables
 
-Se desea obtener el elemento de rango `k` sin ordenar completamente.
+Un sistema mantiene tareas con `id`, `priority` y `owner`. Debe buscar por id, extraer la tarea de mayor prioridad y listar responsables ordenados sin repetidos.
 
-Considera el arreglo:
-
-```text
-[11, 4, 8, 2, 15, 7, 3, 10]
-```
-
-y una operación conceptual:
+Se propone mantener:
 
 ```text
-partition(a, left, right, pivot)
+HashMap<Integer,Task> byId
+BinaryHeap<Task> heap
+TreeSet<String> owners
 ```
 
-que deja el pivote en su posición final y coloca:
-
-```text
-menores a la izquierda
-mayores a la derecha
-```
-
-1. realiza manualmente una partición con pivote `7`,
-2. determina la posición final del pivote,
-3. si buscamos el 3.er menor, indica qué región puede descartarse,
-4. explica por qué no necesitamos ordenar la región descartada,
-5. repite conceptualmente hasta localizar la posición,
-6. compara con Quicksort,
-7. explica por qué Quickselect puede tener O(n) esperado,
-8. construye intuitivamente una secuencia de pivotes desfavorables,
-9. explica por qué puede degradarse a O(n^2),
-10. compara con la estrategia basada en heap.
-
-No se requiere implementar Quickselect completo.
-
-#### Ampliación 3. Tres índices para una misma colección
-
-Se mantienen objetos:
-
-```text
-Task {
-    id
-    priority
-    owner
-}
-```
-
-Requisitos:
-
-```text
-consultar por id
-extraer por prioridad
-listar owners ordenados sin repetidos
-```
-
-Se propone mantener simultáneamente:
-
-```text
-HashMap<Integer,Task>
-BinaryHeap<Task>
-TreeSet<String>
-```
-
-1. explica la responsabilidad de cada estructura,
-2. formula un invariante entre Map y heap,
-3. formula un invariante entre Map y TreeSet,
-4. identifica un problema: un owner puede tener varias tareas,
-5. demuestra por qué eliminar una tarea no siempre permite eliminar su owner del TreeSet,
-6. propone metadata adicional para saber cuántas tareas tiene cada owner,
-7. formula el nuevo invariante,
-8. diseña `addTask`,
-9. diseña conceptualmente `removeNext`,
-10. analiza los costos,
-11. identifica cuántas estructuras deben cambiar en la peor operación,
-12. explica por qué agregar un índice acelera una consulta pero aumenta el costo y la complejidad de las actualizaciones.
+1. Identifica la responsabilidad de cada índice.
+2. Formula un invariante de correspondencia entre el mapa y el heap.
+3. Construye un contraejemplo donde retirar una tarea no permite retirar a su responsable del conjunto.
+4. Propón un contador de tareas pendientes por responsable y formula su invariante.
+5. Diseña conceptualmente las operaciones de inserción y extracción.
+6. Identifica qué estructuras deben modificarse en cada operación aceptada.
+7. Analiza las complejidades con hashing y árbol ordenado.
+8. Explica cuándo vale la pena mantener un índice adicional y qué riesgos introduce.
 
