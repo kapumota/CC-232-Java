@@ -1,5 +1,5 @@
 /*
- * CC-232 - Semana 8, viernes: Fenwick Tree (Binary Indexed Tree).
+ * CC-232 - Semana 8: Fenwick Tree (Binary Indexed Tree).
  * Invariante: tree[i] guarda la suma de un bloque que termina en i.
  */
 import java.util.Arrays;
