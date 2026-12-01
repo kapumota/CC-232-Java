@@ -1,5 +1,5 @@
 /*
- * CC-232 - Semana 12, ampliación: arreglo de sufijos circulares.
+ * CC-232 - Semana 12: arreglo de sufijos circulares.
  *
  * Reescritura didáctica inspirada en CircularSuffixArray de Algorithms,
  * Sedgewick y Wayne. Solo se ordenan índices, no se crean todas las
