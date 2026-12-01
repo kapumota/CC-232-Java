@@ -1,5 +1,5 @@
 /*
- * CC-232 - Semana 10, viernes: actualización de rango con Lazy Propagation.
+ * CC-232 - Semana 10: actualización de rango con Lazy Propagation.
  * Invariante: tree[node] incluye el efecto de lazy[node] sobre su segmento.
  */
 public class Semana10_SegmentTreeLazy1 {
