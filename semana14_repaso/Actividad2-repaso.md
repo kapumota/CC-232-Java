@@ -1,4 +1,4 @@
-### Actividad de la Semana 14 - Viernes
+### Actividad 2 - repaso
 
 Esta actividad cierra el curso integrando `Map`, listas, `Graph`, BFS, DFS/Stack y estado auxiliar.
 
