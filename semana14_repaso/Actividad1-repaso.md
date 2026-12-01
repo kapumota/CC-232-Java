@@ -1,4 +1,4 @@
-### Actividad de la Semana 14 - Lunes
+### Actividad 1 - repaso
 
 Esta actividad corresponde al repaso final de selección de estructuras e invariantes coordinados.
 
