@@ -1,5 +1,5 @@
 /*
- * CC-232 - Semana 9, lunes: factor de carga y nueva capacidad.
+ * CC-232 - Semana 9: factor de carga y nueva capacidad.
  * Basado en el redimensionamiento de ChainedHashTable de Pat Morin.
  */
 public class Semana09_Rehashing0 {
