@@ -1,5 +1,5 @@
 /*
- * CC-232 - Semana 12, lunes: orden lexicográfico de sufijos.
+ * CC-232 - Semana 12: orden lexicográfico de sufijos.
  * Implementación introductoria O(n^2 log n), no SA-IS.
  */
 import java.util.Arrays;
