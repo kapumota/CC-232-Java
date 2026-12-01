@@ -1,5 +1,5 @@
 /*
- * CC-232 - Semana 11, viernes: Sparse Table para Range Minimum Query.
+ * CC-232 - Semana 11: Sparse Table para Range Minimum Query.
  * Preprocesamiento O(n log n), consulta O(1), sin actualizaciones.
  */
 public class Semana11_SparseTable1 {
