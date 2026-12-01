@@ -1,5 +1,5 @@
 /*
- * CC-232 - Semana 1, viernes: ArrayStack indexado.
+ * CC-232 - Semana 1: ArrayStack indexado.
  * Adaptación didáctica de Open Data Structures, Pat Morin.
  * Complejidades: get/set O(1), add/remove O(n) por desplazamientos.
  */
