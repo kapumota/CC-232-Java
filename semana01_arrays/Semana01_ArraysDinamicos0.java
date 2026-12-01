@@ -1,5 +1,5 @@
 /*
- * CC-232 - Semana 1, lunes: ArrayStack y crecimiento dinámico.
+ * CC-232 - Semana 1: ArrayStack y crecimiento dinámico.
  * Adaptación didáctica de Open Data Structures, Pat Morin.
  * Invariante: 0 <= n <= a.length y los elementos ocupan a[0..n-1].
  */
