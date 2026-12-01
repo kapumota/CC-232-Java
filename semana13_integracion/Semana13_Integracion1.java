@@ -1,5 +1,5 @@
 /*
- * CC-232 - Semana 13, viernes: sistema integrador.
+ * CC-232 - Semana 13: sistema integrador.
  * Combina cola de prioridad, hashing y consultas acumuladas.
  */
 import java.util.ArrayList;
