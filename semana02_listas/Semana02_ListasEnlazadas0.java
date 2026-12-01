@@ -1,5 +1,5 @@
 /*
- * CC-232 - Semana 2, lunes: SLList como pila y cola.
+ * CC-232 - Semana 2: SLList como pila y cola.
  * Adaptación didáctica de Open Data Structures, Pat Morin.
  * Invariante: n==0 implica head==null y tail==null.
  */
