@@ -1,5 +1,5 @@
 /*
- * CC-232 - Semana 9, lunes: representación de Segment Tree.
+ * CC-232 - Semana 9: representación de Segment Tree.
  * Implementación docente de un algoritmo estándar.
  */
 public class Semana09_SegmentTree0 {
