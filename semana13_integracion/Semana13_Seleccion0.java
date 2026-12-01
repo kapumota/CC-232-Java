@@ -1,5 +1,5 @@
 /*
- * CC-232 - Semana 13, lunes: selección de estructuras e invariantes.
+ * CC-232 - Semana 13: selección de estructuras e invariantes.
  * Cada método exige elegir una estructura ya estudiada y justificar su costo.
  */
 import java.util.ArrayDeque;
