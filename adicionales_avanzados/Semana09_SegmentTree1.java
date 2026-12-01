@@ -1,5 +1,5 @@
 /*
- * CC-232 - Semana 9, viernes: Segment Tree para suma.
+ * CC-232 - Semana 9: Segment Tree para suma.
  * Invariante: tree[node] es la suma exacta del segmento [left,right].
  */
 public class Semana09_SegmentTree1 {
