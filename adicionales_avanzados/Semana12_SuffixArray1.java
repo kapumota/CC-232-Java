@@ -1,5 +1,5 @@
 /*
- * CC-232 - Semana 12, viernes: búsqueda y LCP sobre un Suffix Array.
+ * CC-232 - Semana 12: búsqueda y LCP sobre un Suffix Array.
  * Construcción simple para concentrar la sesión en las consultas.
  */
 import java.util.Arrays;
