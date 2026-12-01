@@ -1,5 +1,5 @@
 /*
- * CC-232 - Semana 12, ampliación: transformación de Burrows-Wheeler.
+ * CC-232 - Semana 12: transformación de Burrows-Wheeler.
  *
  * Reescritura didáctica inspirada en el proyecto Burrows-Wheeler de
  * Algorithms, Sedgewick y Wayne. Trabaja con String y arreglos normales,
