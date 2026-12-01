@@ -1,5 +1,5 @@
 /*
- * CC-232 - Semana 10, lunes: idea de Lazy Propagation.
+ * CC-232 - Semana 10: idea de Lazy Propagation.
  * Invariante: lazy[node] representa un incremento pendiente para todo el nodo.
  */
 import java.util.Arrays;
