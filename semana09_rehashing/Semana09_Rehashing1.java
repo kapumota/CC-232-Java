@@ -1,5 +1,5 @@
 /*
- * CC-232 - Semana 9, viernes: rehashing: ChainedHashTable y redimensionamiento.
+ * CC-232 - Semana 9: rehashing: ChainedHashTable y redimensionamiento.
  * Adaptación didáctica de Open Data Structures, Pat Morin.
  * Invariante: t.length==2^d y n es la suma de tamaños de los buckets.
  */
