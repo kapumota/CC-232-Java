@@ -1,5 +1,5 @@
 /*
- * CC-232 - Semana 4, lunes: búsqueda e inserción en un BST.
+ * CC-232 - Semana 4: búsqueda e inserción en un BST.
  * Adaptación didáctica de BinarySearchTree de Pat Morin.
  */
 public class Semana04_BST0 {
