@@ -1,5 +1,5 @@
 /*
- * CC-232 - Semana 3, ampliación: cola aleatoria.
+ * CC-232 - Semana 3: cola aleatoria.
  *
  * Reescritura didáctica inspirada en RandomizedQueue de Algorithms,
  * Sedgewick y Wayne. Solo usa la biblioteca estándar de Java.
