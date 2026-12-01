@@ -1,5 +1,5 @@
 /*
- * CC-232 - Semana 6, demostración: A* para el rompecabezas de 8 piezas.
+ * CC-232 - Semana 6: A* para el rompecabezas de 8 piezas.
  *
  * Inspirado en el proyecto 8 Puzzle de Algorithms, Sedgewick y Wayne.
  * Esta versión fue reescrita para ser autocontenida y emplea un min-heap
