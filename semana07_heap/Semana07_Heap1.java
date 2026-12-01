@@ -1,5 +1,5 @@
 /*
- * CC-232 - Semana 7, viernes: trickleDown, remove y heapify.
+ * CC-232 - Semana 7: trickleDown, remove y heapify.
  * Adaptación didáctica de BinaryHeap de Pat Morin.
  */
 import java.util.Arrays;
