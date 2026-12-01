@@ -1,5 +1,5 @@
 /*
- * CC-232 - Semana 3, lunes: pila enlazada.
+ * CC-232 - Semana 3: pila enlazada.
  * Basado en las operaciones push/pop de SLList de Pat Morin.
  */
 public class Semana03_PilasColas0 {
