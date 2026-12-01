@@ -1,5 +1,5 @@
 /*
- * CC-232 - Semana 8,  hashing multiplicativo.
+ * CC-232 - Semana 8:  hashing multiplicativo.
  * Adaptación didáctica de ChainedHashTable de Pat Morin.
  */
 public class Semana08_Hashing0 {
