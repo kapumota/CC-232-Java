@@ -1,5 +1,5 @@
 /*
- * CC-232 - Semana 8, viernes: tabla hash con encadenamiento separado.
+ * CC-232 - Semana 8: tabla hash con encadenamiento separado.
  * Adaptación didáctica de ChainedHashTable de Pat Morin.
  *
  * Invariante: cada elemento se encuentra en el bucket indicada por hash(x)
