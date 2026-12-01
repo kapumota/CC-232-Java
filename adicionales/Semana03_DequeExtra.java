@@ -1,5 +1,5 @@
 /*
- * CC-232 - Semana 3, ampliación: deque enlazado.
+ * CC-232 - Semana 3: ampliación: deque enlazado.
  *
  * Reescritura didáctica inspirada en el ejercicio Deque de Algorithms,
  * Sedgewick y Wayne. No usa algs4.jar ni dependencias externas.
