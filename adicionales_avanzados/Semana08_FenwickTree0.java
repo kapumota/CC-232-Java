@@ -1,5 +1,5 @@
 /*
- * CC-232 - Semana 8, lunes: prefix sums.
+ * CC-232 - Semana 8: prefix sums.
  * Implementación docente de un algoritmo estándar.
  */
 import java.util.Arrays;
