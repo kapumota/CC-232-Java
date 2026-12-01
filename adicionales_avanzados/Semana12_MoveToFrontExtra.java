@@ -1,5 +1,5 @@
 /*
- * CC-232 - Semana 12, ampliación: codificación Move-to-Front.
+ * CC-232 - Semana 12: codificación Move-to-Front.
  *
  * Reescritura didáctica inspirada en MoveToFront de Algorithms,
  * Sedgewick y Wayne. Opera sobre texto y posiciones enteras para evitar
