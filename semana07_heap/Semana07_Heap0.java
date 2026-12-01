@@ -1,5 +1,5 @@
 /*
- * CC-232 - Semana 7, lunes: BinaryHeap y bubbleUp.
+ * CC-232 - Semana 7: BinaryHeap y bubbleUp.
  * Adaptación didáctica de Open Data Structures, Pat Morin.
  * Invariante min-heap: a[parent(i)] <= a[i] para todo i>0.
  */
