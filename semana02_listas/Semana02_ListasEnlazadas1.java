@@ -1,5 +1,5 @@
 /*
- * CC-232 - Semana 2, viernes: DLList con nodo centinela.
+ * CC-232 - Semana 2: DLList con nodo centinela.
  * Adaptación didáctica de Open Data Structures, Pat Morin.
  * Invariante: dummy.next.prev==dummy y dummy.prev.next==dummy.
  */
