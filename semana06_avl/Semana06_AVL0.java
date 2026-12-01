@@ -1,5 +1,5 @@
 /*
- * CC-232 - Semana 6, lunes: alturas y rotaciones AVL.
+ * CC-232 - Semana 6: alturas y rotaciones AVL.
  * Implementación docente basada en la bibliografía de árboles AVL.
  * Invariante AVL: para cada nodo, |height(left)-height(right)| <= 1.
  */
