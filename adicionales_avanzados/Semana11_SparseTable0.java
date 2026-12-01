@@ -1,5 +1,5 @@
 /*
- * CC-232 - Semana 11, lunes: potencias de dos y logaritmos enteros.
+ * CC-232 - Semana 11: potencias de dos y logaritmos enteros.
  * Preparación para Sparse Table de mínimo idempotente.
  */
 import java.util.Arrays;
