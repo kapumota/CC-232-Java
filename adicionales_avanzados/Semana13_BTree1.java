@@ -1,5 +1,5 @@
 /*
- * CC-232 - Semana 13, viernes: split e inserción en BTree simplificado.
+ * CC-232 - Semana 13: split e inserción en BTree simplificado.
  * Adaptación didáctica de BTree de Pat Morin, mantenida completamente en memoria.
  */
 import java.util.Arrays;
